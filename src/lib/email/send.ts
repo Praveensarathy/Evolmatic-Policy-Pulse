@@ -17,6 +17,8 @@ export type DeliverInput = {
   kind: EmailKind;
   /** The reminder day (e.g. 7) when kind is "reminder": part of the unique key. */
   reminderDay?: number;
+  /** The cancel date this email was written for: part of the reminder's unique key. */
+  cancelDate?: string;
   template: { subject: string; body: string };
   values: MergeValues;
   /** The customer's real address, or null when there is none or they opted out. */
@@ -44,10 +46,10 @@ export async function deliver(q: Q, sender: Sender, i: DeliverInput): Promise<Ou
   else if (missing.length) { state = "failed"; error = `Missing value for: ${missing.join(", ")}. Nothing was sent.`; }
 
   const ins = await q.query(
-    `insert into policypulse.notifications (agency_id, policy_id, notice_id, kind, days_left, state, to_email, subject, body, error)
-     values ($1,$2,$3,$4::policypulse.template_kind,$5,$6::policypulse.notification_state,$7,$8,$9,$10)
-     on conflict (notice_id, kind, coalesce(days_left, 0)) do nothing returning id`,
-    [i.agencyId, i.policyId, i.noticeId, i.kind, i.reminderDay ?? null, state, i.customerEmail, subject.text, body.text, error],
+    `insert into policypulse.notifications (agency_id, policy_id, notice_id, kind, days_left, cancel_date, state, to_email, subject, body, error)
+     values ($1,$2,$3,$4::policypulse.template_kind,$5,$6,$7::policypulse.notification_state,$8,$9,$10,$11)
+     on conflict do nothing returning id`,
+    [i.agencyId, i.policyId, i.noticeId, i.kind, i.reminderDay ?? null, i.cancelDate ?? null, state, i.customerEmail, subject.text, body.text, error],
   );
   if (!ins.rowCount) return { outcome: "duplicate" };
   const id = ins.rows[0].id as string;

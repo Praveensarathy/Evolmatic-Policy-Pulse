@@ -1,0 +1,19 @@
+# Calls the daily check every hour. Each agency's own 8:00 and 23:00 are worked out inside the app.
+# Needs two repository secrets: PP_BASE_URL (for example https://your-app.example.com) and PP_CRON_SECRET (same value as CRON_SECRET on the server).
+# GitHub runs scheduled workflows only from the default branch.
+name: Daily check
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call the daily check
+        env:
+          PP_BASE_URL: ${{ secrets.PP_BASE_URL }}
+          PP_CRON_SECRET: ${{ secrets.PP_CRON_SECRET }}
+        run: |
+          test -n "$PP_BASE_URL" && test -n "$PP_CRON_SECRET"
+          curl --fail --show-error --silent --max-time 280 -H "Authorization: Bearer $PP_CRON_SECRET" "$PP_BASE_URL/api/cron/daily"

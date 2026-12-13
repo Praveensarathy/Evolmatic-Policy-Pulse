@@ -3,6 +3,7 @@ import { withUser } from "@/lib/db";
 import { fmtDateTime } from "@/lib/dates";
 import { EMAIL_KIND_LABEL } from "@/lib/status";
 import { Pill } from "@/components/ui";
+import { RunCheck } from "./run-check";
 
 type Row = {
   id: string; kind: string; state: "sent" | "pending" | "failed" | "skipped"; to_email: string | null; sent_to_email: string | null;
@@ -30,6 +31,12 @@ export default async function EmailsPage() {
         <h1 className="text-3xl">Emails</h1>
         <p className="mt-1 text-mute">Every email PolicyPulse wrote, newest first. In safe mode the email goes to your test inbox and the customer&apos;s real address is shown here. The 100 most recent are listed.</p>
       </div>
+      {s.role === "admin" ? (
+        <section className="rounded-md border border-line p-4">
+          <p className="mb-2 text-sm text-mute">PolicyPulse checks every policy each morning from 8:00 (your time) and cancels or renews at 23:00. You can run the morning check now: it never sends the same email twice.</p>
+          <RunCheck />
+        </section>
+      ) : null}
       {rows.length === 0 ? <p className="rounded-md border border-line bg-panel px-3 py-2 text-sm text-mute">No emails yet. They appear here once the daily check runs.</p> : null}
       <ul className="space-y-2">
         {rows.map((r) => {

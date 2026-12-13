@@ -127,6 +127,49 @@ try {
     await ad.getByTestId("test-email-result").getByRole("alert").waitFor();
     assert.match(await ad.getByTestId("test-email-result").innerText(), /not set up on the server/);
   });
+  await check("Run check now: a new notice becomes NOC issued and the heads-up is logged; pressing again adds nothing", async () => {
+    const plus = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
+    await ad.goto(`${BASE}/policies/new`);
+    await ad.locator("input[name=firstName]").fill("Testb");
+    await ad.locator("input[name=lastName]").fill("Checker");
+    await ad.locator("input[name=email]").fill("checker@test.invalid");
+    await ad.locator("input[name=policyNo]").fill(`C-${run}`);
+    await ad.locator("select[name=type]").selectOption("home");
+    await ad.locator("input[name=nextTermEnd]").fill("2040-06-30");
+    await ad.locator("input[name=cancelDate]").fill(plus(10));
+    await ad.locator("input[name=amount]").fill("120");
+    await ad.getByRole("button", { name: /^(Save|Add)/ }).first().click();
+    await ad.waitForURL(/\/policies\/[0-9a-f-]{36}$/);
+    const url = ad.url();
+    assert.match(await ad.locator("main").innerText(), /Active/);
+    await ad.goto(`${BASE}/emails`);
+    await ad.getByRole("button", { name: "Run check now" }).click();
+    await ad.getByTestId("run-result").getByRole("status").waitFor();
+    assert.match(await ad.getByTestId("run-result").innerText(), /Checked 2 policies\. 4 changes and emails\./);
+    await ad.goto(url);
+    assert.match(await ad.locator("main").innerText(), /NOC issued/);
+    assert.match(await ad.locator("main").innerText(), /Notice of cancellation seen/);
+    await ad.goto(`${BASE}/emails`);
+    assert.equal(await ad.locator("li[data-state]").count(), 5);
+    await ad.getByRole("button", { name: "Run check now" }).click();
+    await ad.getByTestId("run-result").getByText(/0 changes and emails/).waitFor();
+    assert.equal(await ad.locator("li[data-state]").count(), 5);
+    await shot(ad, "run-check");
+  });
+  await check("a service rep does not see Run check now", async () => {
+    const rp = await fresh();
+    await login(rp, CSR.email, CSR.pw);
+    await rp.waitForURL(/\/(today|import)$/);
+    await rp.goto(`${BASE}/emails`);
+    await rp.getByRole("heading", { name: "Emails" }).waitFor();
+    assert.equal(await rp.getByRole("button", { name: "Run check now" }).count(), 0);
+  });
+  await check("the scheduler route is closed without the secret (and needs no login)", async () => {
+    const r = await fetch(`${BASE}/api/cron/daily`, { redirect: "manual" });
+    assert.equal(r.status, 401);
+    const r2 = await fetch(`${BASE}/api/cron/daily`, { redirect: "manual", headers: { authorization: "Bearer wrong" } });
+    assert.equal(r2.status, 401);
+  });
   await check("mobile: the log has no sideways scroll", async () => {
     const m = await fresh({ width: 375, height: 800 });
     await login(m, ADMIN.email, ADMIN.pw);

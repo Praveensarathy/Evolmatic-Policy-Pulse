@@ -70,6 +70,6 @@ Never commit real values. `.env.local` is ignored by git.
 - The app connects with the limited database login `policypulse_app` through Supabase's connection pooler (port 6543). It is not the `postgres` superuser.
 - Settings live in Vercel (Project, Settings, Environment Variables): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `DATABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`. No secret is ever committed.
 - New database changes: add a migration file, then apply the same SQL to the hosted project (record it in `docs/ARCHITECTURE.md`).
-- Migrations applied to the hosted project so far: `core_schema`, `agency_timezone_default`, `import_flow` (same SQL as the files in `supabase/migrations`).
+- Migrations applied to the hosted project so far: `core_schema`, `agency_timezone_default`, `import_flow`, `engine` (same SQL as the files in `supabase/migrations`).
 - Test data on the hosted project is labelled (`Test Agency (demo data)`).
 - Before the first real agency: move PolicyPulse to its own Pro Supabase project (see the Decision Log).
