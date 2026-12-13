@@ -15,6 +15,7 @@ Nothing in these docs is invented beyond that. Items that are my proposal are ma
 | 3 | [ARCHITECTURE.md](ARCHITECTURE.md) | Technology, database, daily jobs, email, safe mode, Excel import, security |
 | 4 | [BUILD-PLAN.md](BUILD-PLAN.md) | Step-by-step milestones, "done when" checks, progress tracker |
 | 5 | [TESTING.md](TESTING.md) | What we test and how, mapped to the rules |
+| 6 | [DEVELOPMENT.md](DEVELOPMENT.md) | How to run, test and maintain the project |
 
 Source documents (repo root, do not edit):
 - `PolicyPulse 1_ Problem and Value.html`
@@ -76,6 +77,11 @@ Every decision the owner made, in order. If a decision changes, add a new row. N
 | B5 | Re-uploading a sheet updates existing policies matched by policy number within the agency. |
 | B6 | No fictional people are shipped as data. Test data lives only inside automated tests and is clearly labeled as test data. |
 | B7 | If an agency admin turns on live sending, a confirmation message is shown first. (Suggested to the owner, not refused.) |
+| B8 | The app server talks to PostgreSQL directly, running each request as the signed-in user so the Row-Level Security rules apply. Supabase Auth handles logins. (Chosen in milestone 1 because it works the same locally and in production.) |
+| B9 | The platform admin creates users (agency admin or customer service rep) with a starting password. An agency admin cannot yet create staff accounts themselves. This can be added later if wanted. |
+| B10 | The first platform admin is created with a one-time script (`scripts/create-platform-admin.mjs`), not through the website. |
+| B11 | Cache Components in Next.js is switched off, because every screen is per-user and behind a login. |
+| B12 | The `notices` table gets a `resolved_on` date so a policy can have a new notice later. `notifications` also keeps `sent_to_email` (where it really went), `provider_message_id` and `error`. `status_history` keeps `actor_user_id`. `users` has an `active` flag. These are small additions needed by decisions D5 and D9 and by document 3's own notes.
 
 ## Open items (not blockers; asked when that step is reached)
 

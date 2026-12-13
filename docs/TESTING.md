@@ -81,11 +81,22 @@ All date logic uses fake "today" values passed into the functions, so there is n
 | Next follow-ups list the right customer, email and date | T-D2 |
 | Past follow-ups list what was sent and whether they paid | T-D3 |
 
-## How we run tests (filled in at milestone 1)
+## How we run tests
 
+```bash
+npm run stack:up        # local database (once)
+npm test                # database and unit tests
+npm run typecheck && npx eslint .
+npm run test:e2e        # browser test, see DEVELOPMENT.md for the setup
 ```
-(commands will be added here once the project exists)
-```
+
+## Results so far
+
+| Milestone | Tests |
+|---|---|
+| 1 | 31 database tests (`tests/db.schema.test.ts`), 11 unit tests (`tests/nav.test.ts`), 23 browser checks (`tests/e2e/foundation.e2e.mjs`) |
+
+Covered so far: T-X1 (agency isolation, every table), T-X2 (roles and screens), T-X3 (disabled user and agency), plus migration repeatability, unique key on notifications, safe-mode default, default templates.
 
 ## When a test fails
 

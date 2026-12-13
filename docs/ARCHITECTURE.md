@@ -8,7 +8,7 @@ How the product is built inside. Based on source document 3 plus the Decision Lo
 |---|---|---|
 | Next.js + TypeScript | Screens and server code in one project | Current stable version, App Router |
 | Tailwind CSS | Styling | Use the look of source document 2 |
-| Supabase PostgreSQL | All data, with Row-Level Security per agency | Supabase hosts the PostgreSQL database. Free projects pause when idle (builder checks current limits in official docs). |
+| Supabase PostgreSQL | All data, with Row-Level Security per agency | Supabase hosts the PostgreSQL database. Free projects pause when idle (builder checks current limits in official docs). The Next.js server connects with `pg` and runs each request as the signed-in user (`set local role authenticated`), so the security rules always apply (B8). |
 | Supabase Auth | Logins and roles | Customers never log in |
 | Scheduled jobs | Morning 8:00 and evening 23:00 runs | Supabase scheduled jobs or Vercel Cron. Decided at milestone 7 after checking free-plan limits and time zone handling. |
 | Email service | Sends the five emails | Proposed and approved by the owner at milestone 6. Needs a verified sending domain (SPF and DKIM) so emails do not land in spam. |
@@ -74,6 +74,22 @@ Every table (except where noted) has `agency_id`. **Row-Level Security** makes s
 - `users.role` gains `platform_admin`.
 - `agency_settings.live_sending` (default false) and `agency_settings.test_inbox_email`: safe mode.
 
+### Extra columns added in milestone 1 (B12)
+- `notices.resolved_on`: set when a notice cycle ends, so one open notice per policy is enforced by a partial unique index and a later notice is allowed.
+- `notifications.sent_to_email`, `provider_message_id`, `error`.
+- `status_history.actor_user_id`.
+- `users.active` (so a single user can be switched off).
+- Links between tables carry `agency_id` too (composite keys), so a row can never point at another agency's row.
+
+### Security rules (Row-Level Security), as built
+- Anonymous visitors: no access to anything.
+- Admin and customer service rep: read and write mini-CRM data (customers, policies, notices, invoices) in their own agency. Only the admin deletes.
+- Admin only: edit templates, settings, agency contact details, imports, read `job_runs`.
+- Nobody can change `agencies.active`, create users or write `notifications` through the browser path. Those happen only on the server with the service role.
+- Platform admin reads nothing from agency data through the database rules. The admin page runs on the server with the service role after checking the caller's role.
+- A disabled user or a disabled agency reads nothing.
+- Tests: `tests/db.schema.test.ts` (31 tests).
+
 ### Notes
 - Why `job_runs`: proof the automatic check ran, a way to notice failures or gaps, and support for questions like "did it run this morning?". It is different from `notifications` (each email) and `status_history` (each status change).
 - The "next follow-ups" and "past follow-ups" on the dashboard are calculated from existing tables. They need no extra table.
@@ -117,15 +133,25 @@ Rules:
 - Customers have no accounts and no access.
 - Disabling an agency or user stops their login and their daily jobs.
 
-## 8. Planned code layout (proposal, final at milestone 1)
+## 8. Code layout (as built in milestone 1; later folders are planned)
 
 ```
-src/app/            screens (Next.js App Router)
-src/lib/rules/      pure functions: dates, reminder days, status transitions
-src/lib/email/      merge function, send function, safe mode
-src/lib/import/     spreadsheet reading, column mapping, row checks
-src/lib/jobs/       morning and evening run logic
-supabase/migrations table definitions and Row-Level Security
-tests/              unit (Vitest) and end-to-end (Playwright)
-docs/               this documentation
+src/app/             screens (Next.js App Router): login, (app)/[screen], admin/
+src/lib/db.ts        withUser (security rules apply) and withService (server only)
+src/lib/session.ts   who is signed in, checked on the server for every request
+src/lib/nav.ts       which screens exist and which role may open them
+src/lib/validate.ts  form checks
+src/lib/supabase/    server client, admin client
+src/proxy.ts         refreshes the login cookie, sends signed-out visitors to /login
+src/lib/rules/       (milestone 5) dates, reminder days, status transitions
+src/lib/email/       (milestone 6) merge, send, safe mode
+src/lib/import/      (milestone 3) spreadsheet reading, column mapping, row checks
+src/lib/jobs/        (milestone 7) morning and evening runs
+supabase/migrations/ table definitions and security rules
+scripts/             local stack, dev keys, create-platform-admin
+tests/               database and unit tests (Vitest), browser test (Playwright)
+docs/                this documentation
 ```
+
+## 9. Local development stack
+Local PostgreSQL 16 plus GoTrue (the same login server Supabase uses) so everything can be built and tested without network access to Supabase. See DEVELOPMENT.md. It is never used in production.

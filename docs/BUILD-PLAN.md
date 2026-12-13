@@ -10,8 +10,8 @@ Update this table at the end of every milestone and commit it.
 
 | # | Milestone | Status | Finished on |
 |---|---|---|---|
-| 0 | Documentation | Review | |
-| 1 | Foundation: project, database, logins, platform admin | Not started | |
+| 0 | Documentation | Done | 2026-12-13 |
+| 1 | Foundation: project, database, logins, platform admin | Review | 2026-12-13 |
 | 2 | Mini CRM screens | Not started | |
 | 3 | Excel import | Not started | |
 | 4 | Templates and Settings screens | Not started | |
