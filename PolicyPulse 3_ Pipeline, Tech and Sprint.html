@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PolicyPulse 3: Pipeline, Tech and Sprint</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE a build plan a developer can start from tomorrow
+   IDEA follow one policy through the daily check, then the exact rules, tables, screens and 15 days of work
+   PICTURE an 8-step pipeline you can play, a status map, wireframes, a sprint board with tick boxes
+   COLOUR white, ink, teal for paid/ok, amber for notice, red for cancelled, violet for reinstated
+   TYPE Source Serif 4 600 + Inter */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f171b);--ink:light-dark(#10151a,#eef2f4);--mute:light-dark(#4a5560,#a9b6bf);--red:light-dark(#c81e1e,#ff6b6b);--green:light-dark(#157a4a,#4ed19a);--amber:light-dark(#b45309,#f0a640);--slate:light-dark(#2e6f8e,#7fb6d1);--violet:light-dark(#6b46c1,#b79cf5);--panel:light-dark(#eaf0f3,#17252d);--line:light-dark(#cdd6dc,#2c3c46);--card:light-dark(#ffffff,#12212a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:20px}
+p{margin:0 0 10px;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.note{font-size:13px;color:var(--mute)}
+.alt{background:var(--panel)}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.tab{display:inline-block;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;padding:4px 10px;margin-bottom:14px}
+.top{border-bottom:1px solid var(--line)}
+.top h1{font-size:clamp(32px,4.6vw,50px);max-width:24ch}
+.lede{font-size:17px;color:var(--mute);margin-top:12px}
+.docs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.docs a,.docs span{font-size:14px;font-weight:600;padding:8px 12px;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.docs span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px}
+.nav a{color:var(--slate);font-weight:600;text-decoration:none;padding:6px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);white-space:nowrap}
+.pill{display:inline-block;background:var(--c);color:var(--bg);font-weight:700;font-size:12px;padding:2px 8px;white-space:nowrap}
+/* pipeline */
+.line{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:20px;position:relative}
+.fillbar{height:4px;background:var(--line);margin-top:16px;position:relative}
+.fillbar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);transition:width .4s}
+.st{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;min-height:92px}
+.st .dot{width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:14px}
+.st b{font-size:14px;line-height:1.2}.st small{font-size:12px;color:var(--mute);line-height:1.2}
+.st.past .dot{background:var(--slate);color:var(--bg)}
+.st.on{border:2px solid var(--ink)}.st.on .dot{background:var(--ink);color:var(--bg)}
+@media(max-width:1000px){.line{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.line{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.detail{border:2px solid var(--ink);background:var(--card);padding:18px;margin-top:14px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.detail h3{margin-bottom:8px}
+.ex{background:var(--panel);padding:10px 12px;font-size:14px;margin-top:10px}
+.kk div{border-top:1px solid var(--line);padding:8px 0;font-size:14px}
+.kk span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+@media(max-width:820px){.detail{grid-template-columns:minmax(0,1fr)}}
+.ctrl{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+/* status map */
+.map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch;margin:20px 0}
+.node{border:2px solid var(--c);padding:12px;background:var(--card);text-align:center}
+.node b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:19px}
+.node span{font-size:13px;color:var(--mute)}
+@media(max-width:820px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* tech */
+@media(max-width:700px){#techT thead{display:none}#techT tr{display:block;border-bottom:2px solid var(--line);padding:6px 0}#techT td{display:block;border:0;padding:3px 10px}#techT td::before{content:attr(data-l)": ";font-weight:700;font-size:12px;color:var(--mute)}}
+/* code */
+.code{position:relative;background:var(--ink);color:var(--bg);padding:14px;margin:0;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+.cwrap{position:relative}
+.cwrap button{position:absolute;top:8px;right:8px;min-height:32px;padding:0 10px;border:1px solid var(--bg);background:transparent;color:var(--bg);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+details.tb{border:1px solid var(--line);background:var(--card);margin-bottom:6px}
+details.tb summary{cursor:pointer;padding:10px 12px;font-weight:600}
+details.tb p{padding:0 12px 10px;margin:0;font-size:14px;color:var(--mute)}
+/* wireframes */
+.wfs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+@media(max-width:860px){.wfs{grid-template-columns:minmax(0,1fr)}}
+.wf{border:2px solid var(--ink);background:var(--card)}
+.wf>h3{font-size:16px;padding:8px 12px;border-bottom:2px solid var(--ink);background:var(--panel)}
+.wf .in{padding:12px;display:grid;gap:8px}
+.bx{border:2px dashed var(--mute);padding:8px 10px;font-size:13px;color:var(--mute);min-height:34px;display:flex;align-items:center}
+.bx.solid{border-style:solid;background:var(--panel);color:var(--ink);font-weight:600}
+.row{display:grid;gap:8px}.r2{grid-template-columns:repeat(2,minmax(0,1fr))}.r3{grid-template-columns:repeat(3,minmax(0,1fr))}.r5{grid-template-columns:repeat(5,minmax(0,1fr))}
+/* sprint */
+.prog{height:12px;background:var(--line);margin:14px 0 6px}.prog i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.wk{margin-top:24px}
+.wk>h3{margin-bottom:10px}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:1100px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.days{grid-template-columns:minmax(0,1fr)}}
+.day{border:1px solid var(--line);background:var(--card);padding:12px;display:flex;flex-direction:column;gap:6px}
+.day.buf{border:2px dashed var(--amber)}
+.day label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:600;font-size:15px;line-height:1.25}
+.day input{width:22px;height:22px;flex:none;accent-color:var(--green);margin-top:1px}
+.day .dn{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.day ul{margin:0;padding-left:18px;font-size:14px}
+.day .done{margin-top:auto;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:6px}
+.day.ticked{background:var(--panel)}
+.check{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.check li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--green)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+  <span class="tab">Evolmatic PolicyPulse · Document 3 of 3</span>
+  <h1>How it works inside, and the 15-day plan to build it</h1>
+  <p class="lede">The daily pipeline, the exact status rules, the technology, the database, the screens as wireframes and a 3-week plan for one developer. Written so a developer can start without asking for anything else.</p>
+  <div class="docs" id="docs"><a href="#" data-doc="1">1. Problem and value</a><a href="#" data-doc="2">2. Screens and users</a><span>3. Pipeline, tech and sprint</span></div>
+  <nav class="nav" aria-label="Sections"><a href="#pipe">Pipeline</a><a href="#rules">Status rules</a><a href="#edge">Edge cases</a><a href="#tech">Technology</a><a href="#data">Database</a><a href="#wire">Wireframes</a><a href="#sprint">Sprint plan</a><a href="#done">Done and risks</a></nav>
+</div></header>
+
+<section class="band" id="pipe"><div class="wrap">
+  <h2>The pipeline: eight steps, run every day for every agency</h2>
+  <p style="margin-top:8px">Click a step, or press Play. Each step shows what happens, a real example, the technology and the sprint day it is built.</p>
+  <div class="fillbar"><i id="fill"></i></div>
+  <div class="line" id="line"></div>
+  <div class="detail" aria-live="polite">
+    <div><h3 id="dT"></h3><p id="dB"></p><div class="ex" id="dE"></div></div>
+    <div class="kk" id="dK"></div>
+  </div>
+  <div class="ctrl"><button class="btn" id="prev">◀ Back</button><button class="btn main" id="play">Play</button><button class="btn" id="next">Next ▶</button></div>
+</div></section>
+
+<section class="band alt" id="rules"><div class="wrap">
+  <h2>Status rules: the only five states and how a policy moves between them</h2>
+  <div class="map">
+    <div class="node" style="--c:var(--slate)"><b>Active</b><span>No notice</span></div>
+    <div class="node" style="--c:var(--amber)"><b>NOC issued</b><span>Will end on the cancel date</span></div>
+    <div class="node" style="--c:var(--green)"><b>Renewed</b><span>Paid in time</span></div>
+    <div class="node" style="--c:var(--red)"><b>Cancelled</b><span>Ended, unpaid</span></div>
+    <div class="node" style="--c:var(--violet)"><b>Reinstated</b><span>Restored after payment</span></div>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>From</th><th>When</th><th>To</th><th>Email sent</th></tr></thead>
+    <tbody id="trans"></tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">PolicyPulse changes the status only inside its own CRM tables and emails the customer. It never cancels, renews or reinstates anything at the insurer. Renewed and Reinstated stay visible as statuses for the demo.</p>
+</div></section>
+
+<section class="band" id="edge"><div class="wrap">
+  <h2>Edge cases: what the system does when real life gets messy</h2>
+  <p style="margin-top:8px">Each row becomes a test in sprint days 6 and 11. Rows marked "My call" are my proposal; confirm them with the first agency.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Situation</th><th>What PolicyPulse does</th></tr></thead>
+    <tbody id="edgeT"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band alt" id="tech"><div class="wrap">
+  <h2>Technology: simple on purpose</h2>
+  <p style="margin-top:8px">No AI is needed in version 1: the emails are fixed templates, which is also what agencies can review and approve. AI can come later.</p>
+  <div class="scroll"><table id="techT"><thead><tr><th>Technology</th><th>What it does</th><th>Notes</th></tr></thead><tbody id="techB"></tbody></table></div>
+</div></section>
+
+<section class="band" id="data"><div class="wrap">
+  <h2>Database: 12 tables</h2>
+  <p style="margin-top:8px">Every table has an agency_id, and Row-Level Security makes sure one agency can never see another's data. Open a table to see its main columns.</p>
+  <div id="tables" style="margin-top:14px"></div>
+  <div class="two">
+    <div><h3 style="margin-bottom:8px">A policy record the engine reads</h3><div class="cwrap"><pre class="code" id="c1"></pre><button data-copy="c1">Copy</button></div></div>
+    <div><h3 style="margin-bottom:8px">A decision the engine writes</h3><div class="cwrap"><pre class="code" id="c2"></pre><button data-copy="c2">Copy</button></div></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="wire"><div class="wrap">
+  <h2>Wireframes: the four screens that matter most</h2>
+  <p style="margin-top:8px">Boxes show where things go. The clickable version with real data is on page 2.</p>
+  <div class="wfs">
+    <div class="wf"><h3>Today (home)</h3><div class="in">
+      <div class="bx solid">Demo date and buttons: Run check now · Next day · Reset</div>
+      <div class="row r5"><div class="bx">Ends ≤3 days</div><div class="bx">NOC issued</div><div class="bx">Renewed</div><div class="bx">Cancelled</div><div class="bx">Reinstated</div></div>
+      <div class="bx solid">Needs attention</div>
+      <div class="bx">Table: customer · status · ends in · invoice paid? · emails sent</div>
+      <div class="bx">Latest emails (4)</div></div></div>
+    <div class="wf"><h3>Policy detail</h3><div class="in">
+      <div class="bx solid">Customer name · status pill · back link</div>
+      <div class="row r2"><div class="bx" style="min-height:80px">Policy facts: number, type, cancel date, next term end</div><div class="bx" style="min-height:80px">Invoice: amount, status, [Mark paid] [Pause reminders]</div></div>
+      <div class="bx solid">Timeline</div>
+      <div class="bx">Every status change and email, newest first, with date and time</div></div></div>
+    <div class="wf"><h3>Templates (admin)</h3><div class="in">
+      <div class="bx solid">Tabs: NOC heads-up · Reminder · Renewed · Cancelled · Reinstated</div>
+      <div class="row r2"><div class="bx" style="min-height:140px">Subject field and text area; list of merge fields below</div><div class="bx" style="min-height:140px">Preview with a chosen policy: To, subject, body</div></div></div></div>
+    <div class="wf"><h3>Settings (admin)</h3><div class="in">
+      <div class="bx solid">Reminder days: chips 10 · 7 · 5 · 3 · 2 · 1</div>
+      <div class="bx">Switch: send a heads-up email when a NOC is found</div>
+      <div class="bx">Switch: ask staff to approve before the cancellation email (open decision)</div>
+      <div class="bx">Agency name, phone, time zone, reply-to address</div></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="sprint"><div class="wrap">
+  <h2>Sprint plan: 15 working days, one developer</h2>
+  <p style="margin-top:8px">Weeks 1 and 2 build the product. Week 3 hardens it and holds a buffer day. Tick each day when its "done when" is true. Ticks are saved in this browser.</p>
+  <div class="prog" aria-hidden="true"><i id="progI"></i></div><p class="note" id="progT"></p>
+  <div id="weeks"></div>
+</div></section>
+
+<section class="band alt" id="done"><div class="wrap">
+  <h2>Definition of done, risks and open decisions</h2>
+  <div class="two">
+    <div><h3>Done means all of these are true</h3><ul class="check" id="dod"></ul></div>
+    <div><h3 style="margin-bottom:8px">Risks and what to do</h3><div class="scroll"><table><tbody id="risks"></tbody></table></div></div>
+  </div>
+  <h3 style="margin:26px 0 8px">Decisions still open (ask the first agency)</h3>
+  <div class="scroll"><table><tbody id="open"></tbody></table></div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LINKS={1:'https://claude.ai/artifact/8TM4YTGsyLJWSHN93nqxQG',2:'https://claude.ai/artifact/MVjsberkJrwqww2iLGPF8g'};
+document.querySelectorAll('#docs a').forEach(a=>{const u=LINKS[a.dataset.doc];if(u){a.href=u;}else{a.removeAttribute('href');a.style.opacity=.6;}});
+const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+
+/* pipeline */
+const st=[
+ {t:'Data in',s:'Mini CRM tables',T:'1. The agency data is in the database',B:'Customers, policies, notices and invoices live in PolicyPulse\'s own small CRM. Staff add a notice and mark invoices paid there. Later, a CSV import or a connector to a real CRM fills the same tables.',E:'Example: Dana Carter, auto policy AU-48213, notice with cancel date 15 Dec, invoice INV-201 unpaid.',K:[['Technology','Supabase PostgreSQL'],['Tables','customers, policies, notices, invoices'],['Built in sprint','Days 2 to 4']]},
+ {t:'Morning check',s:'8:00 agency time',T:'2. A scheduled job wakes up every morning',B:'For each agency the job loads every policy with an open notice and works out how many days are left until the cancel date, in the agency\'s own time zone. It records a job run so staff can see it happened.',E:'Example: 7 Dec, Dana\'s cancel date is 15 Dec, so 8 days left.',K:[['Technology','Scheduled job calling a server function'],['Tables','job_runs, agency_settings'],['Built in sprint','Day 8']]},
+ {t:'New notice?',s:'First time seen',T:'3. New notices are recognised',B:'A policy with a notice and status Active is new. It becomes NOC issued, a history row is written, and the heads-up email is queued if that setting is on.',E:'Example: Ben Foster\'s notice appears in the CRM overnight, so status changes Active to NOC issued.',K:[['Technology','TypeScript status rules, one file'],['Tables','status_history, notifications'],['Built in sprint','Days 6 and 8']]},
+ {t:'Payment check',s:'Before every send',T:'4. The invoice is checked before anything is sent',B:'The engine reads the invoice flag right before each email, so a customer who just paid never gets a reminder. Paid before the cancel date means Renewed. Paid after cancellation means Reinstated.',E:'Example: Dana paid at 9:10, the 9:30 run finds the invoice paid and sends the renewed email instead of a reminder.',K:[['Technology','Same job, invoice lookup per policy'],['Tables','invoices'],['Built in sprint','Day 9']]},
+ {t:'Decide',s:'Rules, not guesses',T:'5. Plain rules decide what to send',B:'Is today one of the agency\'s reminder days, and was that reminder already sent for this notice? Is it the cancel date at end of day with no payment? The rules are small functions with unit tests. No AI is involved.',E:'Example: 5 days left, 5 is in the agency\'s list, no reminder sent for day 5 yet, so send a reminder.',K:[['Technology','Pure TypeScript functions with Vitest tests'],['Tables','notifications (unique key stops duplicates)'],['Built in sprint','Day 6']]},
+ {t:'Write email',s:'Template + fields',T:'6. The email is written from the agency\'s template',B:'The template for that situation is loaded and the merge fields are filled from the CRM: first name, policy number, cancel date, days left, amount due, next term end, agency name and phone. A missing field stops the send and logs an error.',E:'Example: "Hello Dana, your auto policy AU-48213 ends in 5 days, on Dec 15, 2026."',K:[['Technology','Own 10-line merge function, no library'],['Tables','email_templates'],['Built in sprint','Days 5 and 7']]},
+ {t:'Send and log',s:'Email service',T:'7. The email is sent, and every email is logged',B:'The email service sends it. The result (sent, failed or skipped with the reason) is saved with the full text. A failed send is retried once and then shown in red for staff to call the customer.',E:'Example: sent 8:00 to dana.carter@example.com, status sent, provider message id saved.',K:[['Technology','Email service chosen on day 7 (developer proposes a free option and asks first)'],['Tables','notifications'],['Built in sprint','Day 7']]},
+ {t:'End of day',s:'23:00 + dashboard',T:'8. End-of-day check, then everything is visible',B:'At 23:00 any policy whose cancel date is today and is still unpaid becomes Cancelled and the cancellation email goes out (or waits for approval if that switch is on). The dashboard, email log and report show it all.',E:'Example: 15 Dec 23:00, Dana unpaid, status Cancelled, email sent, history row written.',K:[['Technology','Second scheduled job; dashboard screens'],['Tables','status_history, job_runs'],['Built in sprint','Days 9 and 10']]}
+];
+const line=$('line');
+line.innerHTML=st.map((x,i)=>`<button class="st" data-k="${i}"><span class="dot">${i+1}</span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></button>`).join('');
+let cur=0,tm=null;
+const show=k=>{cur=(k+st.length)%st.length;const x=st[cur];line.querySelectorAll('.st').forEach((b,i)=>{b.classList.toggle('on',i===cur);b.classList.toggle('past',i<cur);});
+ $('fill').style.width=(cur/(st.length-1)*100)+'%';$('dT').textContent=x.T;$('dB').textContent=x.B;$('dE').textContent=x.E;
+ $('dK').innerHTML=x.K.map(([a,b])=>`<div><span>${esc(a)}</span>${esc(b)}</div>`).join('');};
+const stop=()=>{clearInterval(tm);tm=null;$('play').textContent='Play';};
+line.addEventListener('click',e=>{const b=e.target.closest('.st');if(b){stop();show(+b.dataset.k);}});
+$('next').onclick=()=>{stop();show(cur+1);};$('prev').onclick=()=>{stop();show(cur-1);};
+$('play').onclick=()=>{if(tm){stop();return;}$('play').textContent='Pause';if(cur===st.length-1)show(0);tm=setInterval(()=>{if(cur===st.length-1){stop();return;}show(cur+1);},3200);};
+show(0);
+
+/* transitions */
+const P=(l,c)=>`<span class="pill" style="--c:var(${c})">${l}</span>`;
+$('trans').innerHTML=[
+ [P('Active','--slate'),'A notice with a cancel date appears for the policy',P('NOC issued','--amber'),'NOC heads-up (if switched on)'],
+ [P('NOC issued','--amber'),'Today is a reminder day (default 7, 5, 3, 1 days before) and the invoice is unpaid','stays '+P('NOC issued','--amber'),'Reminder'],
+ [P('NOC issued','--amber'),'Invoice is paid on or before the cancel date',P('Renewed','--green'),'Renewed'],
+ [P('NOC issued','--amber'),'End of the cancel date (23:00) and the invoice is unpaid',P('Cancelled','--red'),'Cancelled (or waits for approval)'],
+ [P('Cancelled','--red'),'Invoice is paid after cancellation',P('Reinstated','--violet'),'Reinstated'],
+ [P('NOC issued','--amber'),'The notice is withdrawn (cancel date removed in the CRM)',P('Active','--slate'),'None; history note only']
+].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+/* edge cases */
+$('edgeT').innerHTML=[
+ ['A customer pays on the morning of a reminder day','The payment check runs before every send, so no reminder goes out; status becomes Renewed.'],
+ ['The job runs twice on the same day','A unique key on notice, email kind and days left blocks duplicate emails.'],
+ ['The job was down yesterday and missed a reminder day','My call: send only the most recent missed reminder, never a burst of several. Confirm with the agency.'],
+ ['The customer has no email address or opted out','Skip, log "skipped: no email", and show the policy on Today as "cannot email" so staff can phone.'],
+ ['An email bounces or fails to send','Retry once, then mark failed in red in the Emails screen for staff follow-up.'],
+ ['The cancel date changes in the CRM','Days left are recalculated; reminders already sent stay in the log; the new date is used from the next run.'],
+ ['The notice is withdrawn','Status returns to Active, reminders stop, history note is written.'],
+ ['One customer has two policies with notices','Separate emails per policy in version 1.'],
+ ['Staff pause reminders for a policy','Morning and evening runs skip it; Today shows "Paused".'],
+ ['A template uses an unknown merge field','Blocked when saving the template, with a message naming the field.'],
+ ['The approval switch is on','The policy still becomes Cancelled in the CRM, but the cancellation email waits in Emails until staff click Approve.'],
+ ['Different time zones','"Today" and run times are always the agency\'s own time zone, stored in agencies.timezone.']
+].map(([a,b])=>`<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td></tr>`).join('');
+
+/* tech */
+$('techB').innerHTML=[
+ ['Next.js + TypeScript','Screens and server code in one project','Current stable version, App Router.'],
+ ['Tailwind CSS','Styling','Use the Evolmatic look from page 2.'],
+ ['Supabase PostgreSQL','All data, Row-Level Security per agency','Free projects pause when idle; wake it before a demo.'],
+ ['Supabase Auth','Logins and two roles (admin, service rep)','Customers never log in.'],
+ ['Scheduled jobs','Morning 8:00 and evening 23:00 runs','Supabase scheduled jobs or Vercel Cron: developer confirms free-plan limits and time zone handling on day 8, then asks.'],
+ ['Email service','Sends the five emails','Developer proposes one free option on day 7 and asks before adding. Needs a verified sending domain (SPF and DKIM) so emails do not land in spam.'],
+ ['Date logic','Days left, reminder days, end-of-day','Store dates, not timestamps, for notice dates; use the agency time zone.'],
+ ['Template merge','Fills {{fields}} in templates','Own small function; validates field names on save.'],
+ ['Vitest','Unit tests for rules and dates','At least 25 tests by day 6.'],
+ ['GitHub + Vercel','Code history and hosting','Commit after every working step. Free hosting plans may be limited to non-commercial use: check before any real agency uses it.'],
+ ['AI','Not in version 1','Possible later: read customer replies and route them to staff.'],
+ ['Connectors','Not in version 1','CSV import first, then one real CRM connector chosen with the first agency.']
+].map(r=>`<tr>${r.map((c,i)=>`<td data-l="${['Technology','What it does','Notes'][i]}">${esc(c)}</td>`).join('')}</tr>`).join('');
+
+/* tables */
+const T=[
+ ['agencies','id, name, timezone, phone, reply_to_email'],
+ ['users','id, agency_id, name, email, role (admin or csr)'],
+ ['customers','id, agency_id, first_name, last_name, email, email_opt_out'],
+ ['policies','id, agency_id, customer_id, policy_no, type (auto or home), status, next_term_end, paused'],
+ ['notices','id, agency_id, policy_id, cancel_date, found_on, withdrawn'],
+ ['invoices','id, agency_id, policy_id, amount, due_date, paid, paid_on'],
+ ['email_templates','id, agency_id, kind (noc, reminder, renewed, cancelled, reinstated), subject, body'],
+ ['agency_settings','agency_id, reminder_days (list of numbers), heads_up, require_cancel_approval, morning_time, evening_time'],
+ ['notifications','id, agency_id, policy_id, notice_id, kind, days_left, state (sent, pending, failed, skipped), to_email, subject, body, sent_at. Unique on notice, kind, days left'],
+ ['status_history','id, agency_id, policy_id, from_status, to_status, reason, actor (system or user), at'],
+ ['job_runs','id, agency_id, kind (morning or evening), run_date, started_at, finished_at, actions, errors'],
+ ['demo_clock','agency_id, today_override (empty in real use)']
+];
+$('tables').innerHTML=T.map(([n,c],i)=>`<details class="tb"><summary>${i+1}. ${esc(n)}</summary><p>${esc(c)}</p></details>`).join('');
+$('c1').textContent=JSON.stringify({policy_id:'P-1001',customer:'Dana Carter',email:'dana.carter@example.com',type:'auto',policy_no:'AU-48213',status:'active',notice:{cancel_date:'2026-12-15',found_on:null,withdrawn:false},invoice:{id:'INV-201',amount:186.4,paid:false},next_term_end:'2027-06-15',paused:false},null,2);
+$('c2').textContent=JSON.stringify({run:'morning',run_date:'2026-12-07',agency_timezone:'America/Chicago',policy_id:'P-1001',days_left:8,invoice_paid:false,decision:'status_noc_issued_and_send_noc_heads_up',notification:{kind:'noc',state:'sent',days_left:null},status_change:{from:'active',to:'noc_issued',actor:'system'}},null,2);
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const t=$(b.dataset.copy).textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500);},()=>{});});
+
+/* sprint */
+const W=[
+ ['Week 1: foundation and the mini CRM',[
+  ['Day 1','Project set up',['Next.js and TypeScript project, GitHub repo','Supabase project, login with two roles','App layout and menu'],'You can sign in as admin and as service rep and see an empty menu.'],
+  ['Day 2','Database and demo data',['Create the 12 tables and Row-Level Security','Seed script: 10 customers, policies, invoices'],'Seed script runs twice without errors; one agency cannot read another\'s rows.'],
+  ['Day 3','Policies and invoices screens',['Policies list with status filter','Invoices list with Mark paid'],'Marking an invoice paid saves and shows after reload.'],
+  ['Day 4','Policy detail',['Facts, invoice, pause reminders','Timeline from status_history'],'Timeline shows every change for one policy.'],
+  ['Day 5','Templates and Settings',['Edit five templates with live preview','Reminder days and the two switches'],'Unknown merge field is rejected; settings survive a reload.']
+ ]],
+ ['Week 2: the engine',[
+  ['Day 6','Date and status rules',['Days-left and reminder-day functions','All status transitions as pure functions','25 or more unit tests'],'Every row of the transitions and edge-case tables has a passing test.'],
+  ['Day 7','Email',['Merge function and send function','Email log screen, failed-send retry','Verified sending domain, test inbox'],'A test email arrives in a real inbox, not spam.'],
+  ['Day 8','Morning job',['Find new notices, send reminders','Unique key stops duplicates','Job run record'],'Running the job twice sends each email once.'],
+  ['Day 9','Evening job and payment',['Renewed, cancelled, reinstated logic','Payment check before every send','Approval switch'],'The three outcomes work end to end for three test policies.'],
+  ['Day 10','Dashboard and reports',['Today screen with counters and list','Emails screen with Approve','Report screen'],'Today matches the database for all five statuses.']
+ ]],
+ ['Week 3: hardening and handover',[
+  ['Day 11','Edge cases',['Time zones, missing email, bounce, withdrawn notice, paused'],'Every edge-case row behaves as written.'],
+  ['Day 12','Demo clock and demo data',['Next day and Reset buttons','60 realistic policies, scripted demo path'],'A full month can be shown in under 5 minutes.'],
+  ['Day 13','Buffer day',['Catch up on anything that slipped','Fix bugs found so far'],'Nothing from days 1 to 12 is left open.'],
+  ['Day 14','Polish',['Empty and error states, mobile layout','Keyboard and contrast check, copy review'],'All screens usable on a phone and with a keyboard.'],
+  ['Day 15','Launch and handover',['Deploy, environment notes, README','3-minute demo video','Final check against the done list'],'Another person can run the demo from the README alone.']
+ ]]
+];
+let n=0;W.forEach(w=>n+=w[1].length);
+let tick={};try{tick=JSON.parse(store.get('pp_sprint')||'{}');}catch(e){}
+const draw=()=>{
+  $('weeks').innerHTML=W.map((w,wi)=>`<div class="wk"><h3>${esc(w[0])}</h3><div class="days">${w[1].map((d,di)=>{const id=wi+'-'+di;return `<div class="day ${d[1]==='Buffer day'?'buf':''} ${tick[id]?'ticked':''}"><span class="dn">${esc(d[0])}</span><label><input type="checkbox" data-id="${id}" ${tick[id]?'checked':''}><span>${esc(d[1])}</span></label><ul>${d[2].map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="done"><b>Done when:</b> ${esc(d[3])}</div></div>`}).join('')}</div></div>`).join('');
+  const c=Object.values(tick).filter(Boolean).length;$('progI').style.width=(c/n*100)+'%';$('progT').textContent=c+' of '+n+' days done';
+};
+$('weeks').addEventListener('change',e=>{const i=e.target.closest('[data-id]');if(!i)return;tick[i.dataset.id]=i.checked;store.set('pp_sprint',JSON.stringify(tick));draw();});
+draw();
+
+/* done, risks, open */
+let dk={};try{dk=JSON.parse(store.get('pp_dod')||'{}');}catch(e){}
+const DOD=['A NOC is found and the heads-up email is sent','Reminders go out on the agency\'s chosen days, once each','A paid invoice always stops further reminders and gives Renewed','An unpaid policy becomes Cancelled at end of day and the email is sent','A late payment on a cancelled policy gives Reinstated','Every email is in the log with full text and time','Staff can pause reminders, mark invoices paid and approve emails','Admin can edit templates and reminder days','The demo clock shows a full month in under 5 minutes','Unit tests pass and the README lets someone else run the demo'];
+$('dod').innerHTML=DOD.map((t,i)=>`<li><input type="checkbox" id="d${i}" data-d="${i}" ${dk[i]?'checked':''}><label for="d${i}">${esc(t)}</label></li>`).join('');
+$('dod').addEventListener('change',e=>{const i=e.target.closest('[data-d]');if(!i)return;dk[i.dataset.d]=i.checked;store.set('pp_dod',JSON.stringify(dk));});
+$('risks').innerHTML=[
+ ['Emails land in spam','Use a verified sending domain, test with real inboxes on day 7.'],
+ ['Notice and wording rules are unknown','The agency supplies and approves its own wording. We do not claim legal compliance.'],
+ ['Free plan limits or idle pausing','Check on days 1 and 8. Wake the database before a demo.'],
+ ['Scope creep (portal, SMS, connectors)','Keep to the "Not in the demo" list on page 1.'],
+ ['Date and time bugs','Unit tests on day 6, edge cases on day 11, always the agency time zone.'],
+ ['Demo data looks fake','Realistic names, dates and amounts; 60 policies on day 12.']
+].map(([a,b])=>`<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td></tr>`).join('');
+$('open').innerHTML=[
+ ['Which day does a NOC reach the file: 10 or 7 days before the cancel date?','The heads-up email is sent the first morning a notice is seen, so both work. Confirm for the sales pitch.'],
+ ['Does the agency want staff approval before the cancellation email?','The switch exists; the default for a real agency is their choice.'],
+ ['How long after cancellation can a policy be reinstated?','Not limited in the demo. A real limit would be a setting.'],
+ ['What exact wording and notice rules apply in the agency\'s state?','Agency compliance contact decides; we only provide editable templates.'],
+ ['Email consent and opt-out rules','Opt-out flag exists on customers; the agency confirms what else is needed.'],
+ ['Which real CRM to connect first','Decide with the first agency; CSV import comes first.']
+].map(([a,b])=>`<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

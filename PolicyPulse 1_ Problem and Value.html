@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PolicyPulse 1: Problem and Value</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE a clear business case for a partner who will build it
+   IDEA a policy's last 10 days, shown day by day: who is told what, and what happens when payment arrives or not
+   PICTURE one timeline you can play, then a payment-day picker that rewrites the story
+   COLOUR white, ink, teal for paid/ok, amber for notice, red for cancelled, violet for reinstated
+   TYPE Source Serif 4 600 + Inter */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f171b);--ink:light-dark(#10151a,#eef2f4);--mute:light-dark(#4a5560,#a9b6bf);--red:light-dark(#c81e1e,#ff6b6b);--green:light-dark(#157a4a,#4ed19a);--amber:light-dark(#b45309,#f0a640);--slate:light-dark(#2e6f8e,#7fb6d1);--violet:light-dark(#6b46c1,#b79cf5);--panel:light-dark(#eaf0f3,#17252d);--line:light-dark(#cdd6dc,#2c3c46);--card:light-dark(#ffffff,#12212a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:20px}
+p{margin:0 0 10px;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.note{font-size:13px;color:var(--mute)}
+.alt{background:var(--panel)}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.btn.main{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.tab{display:inline-block;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;padding:4px 10px;margin-bottom:14px}
+.top{border-bottom:1px solid var(--line)}
+.top h1{font-size:clamp(32px,4.6vw,50px);max-width:24ch}
+.lede{font-size:17px;color:var(--mute);margin-top:12px}
+.docs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.docs a,.docs span{font-size:14px;font-weight:600;padding:8px 12px;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.docs span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px}
+.nav a{color:var(--slate);font-weight:600;text-decoration:none;padding:6px 0}
+/* timeline */
+.tl{position:relative;margin-top:22px;background:var(--card);border:1px solid var(--line);padding:22px 18px 18px}
+.days{position:relative;height:20px;font-size:13px;color:var(--mute);margin-left:150px}
+.days span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.days span:first-child{transform:none}.days span:last-child{transform:translateX(-100%)}
+.s{display:none}
+.lane{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;margin-top:12px}
+.lane b{font-size:14px;padding-right:10px}
+.track{position:relative;height:38px;background:var(--panel)}
+.seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:600;color:var(--bg);white-space:nowrap;overflow:hidden}
+.mark{position:absolute;top:0;bottom:0;width:3px;background:var(--bg);z-index:2}
+.mark span{position:absolute;top:50%;left:9px;transform:translateY(-50%);font-size:13px;font-weight:700;white-space:nowrap;color:var(--bg)}
+.cursor{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);left:150px}
+.story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.story div{border-top:3px solid var(--line);padding-top:8px;font-size:15px;transition:border-color .3s}
+.story div.on{border-color:var(--red)}
+.story b{display:block;font-size:13px;color:var(--mute)}
+.ctrl{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+@media(max-width:720px){.l{display:none}.s{display:inline}.days i{display:none}.days,.lane{margin-left:0}.lane{grid-template-columns:minmax(0,1fr)}.lane b{margin-bottom:4px}.cursor{display:none}.story{grid-template-columns:repeat(2,minmax(0,1fr))}.seg{font-size:12px;padding:0 6px}}
+/* four words */
+.words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.w{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);padding:14px;display:flex;flex-direction:column;gap:6px}
+.w b{font-family:"Source Serif 4",Georgia,serif;font-size:21px}
+.w .mean{font-size:15px}
+.w .pp{margin-top:auto;font-size:14px;border-top:1px solid var(--line);padding-top:8px;color:var(--mute)}
+.w .pp strong{color:var(--ink)}
+@media(max-width:980px){.words{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.words{grid-template-columns:minmax(0,1fr)}}
+/* today */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
+.stp{background:var(--card);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:6px}
+.stp .n{font-weight:700;color:var(--mute);font-size:13px}
+.stp b{font-size:16px;line-height:1.25}
+.stp .pain{margin-top:auto;font-size:14px;color:var(--red);font-weight:600;border-top:1px solid var(--line);padding-top:8px}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+/* simulator */
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pick button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:8px 0 4px;position:relative}
+.rail div{text-align:center;font-size:13px;font-weight:700;color:var(--mute);padding-top:14px;position:relative}
+.rail div::before{content:"";position:absolute;top:0;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--line);z-index:1}
+.rail div::after{content:"";position:absolute;top:6px;left:-50%;width:100%;height:2px;background:var(--line)}
+.rail div:first-child::after{display:none}
+.rail div.hit::before{background:var(--c)}
+.rail div.hit{color:var(--ink)}
+.evs{display:grid;gap:8px;margin-top:16px}
+.ev{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);padding:10px 12px;animation:in .35s both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ev .d{font-weight:700;font-size:14px}
+.ev .d small{display:block;font-weight:500;color:var(--mute)}
+.ev b{display:block;font-size:15px}
+.ev span{font-size:14px;color:var(--mute)}
+.out{margin-top:14px;padding:14px 16px;border:2px solid var(--c);background:var(--card);font-weight:600}
+@media(max-width:560px){.ev{grid-template-columns:minmax(0,1fr)}}
+/* estimator */
+.est{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:18px;align-items:start}
+.sl{margin-bottom:14px}
+.sl label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px}
+.sl input{width:100%;accent-color:var(--slate);min-height:32px}
+.res{background:var(--card);border:1px solid var(--line);padding:18px}
+.res .big{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(30px,4vw,44px);line-height:1;color:var(--green)}
+.res .row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:9px 0;font-size:15px}
+.res .row b{white-space:nowrap}
+@media(max-width:820px){.est{grid-template-columns:minmax(0,1fr)}}
+/* scope */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.cols>div{border:1px solid var(--line);background:var(--card);padding:16px}
+.cols h3{margin-bottom:8px}
+.cols ul{margin:0;padding-left:18px;font-size:15px}
+.cols li{margin-bottom:6px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+  <span class="tab">Evolmatic PolicyPulse · Document 1 of 3</span>
+  <h1>No customer should find out their policy was cancelled after the accident</h1>
+  <p class="lede">PolicyPulse watches every policy in an agency's CRM. When a notice of cancellation (NOC) appears, it emails the customer day by day, checks whether they paid, updates the status, and sends the right final email. This page explains the problem, the solution and the value in plain words.</p>
+  <div class="docs" id="docs"><span>1. Problem and value</span><a href="#" data-doc="2">2. Screens and users</a><a href="#" data-doc="3">3. Pipeline, tech and sprint</a></div>
+  <nav class="nav" aria-label="Sections"><a href="#gap">The problem</a><a href="#words">Four words</a><a href="#today">Done today</a><a href="#solution">The solution</a><a href="#value">Value estimator</a><a href="#scope">Demo scope</a></nav>
+</div></header>
+
+<section class="band alt" id="gap"><div class="wrap">
+  <h2>The problem: the CRM knows, the customer does not</h2>
+  <p style="margin-top:8px">Dana Carter misses a car-insurance payment. A notice of cancellation (NOC) is issued: her policy will end on 15 December unless she pays. The agency's CRM shows the NOC, but nobody has time to email her. She misses the notice. The policy ends. A week later she has an accident.</p>
+  <div class="tl" aria-label="Timeline of one policy">
+    <div class="days" id="days"></div>
+    <div class="lane"><b>Dana's real cover</b><div class="track"><div class="seg" style="left:0;width:50%;background:var(--slate)"><span class="l">Policy active</span><span class="s">Active</span></div><div class="seg" style="left:50%;width:50%;background:var(--red)"><span class="l">Policy ended, unpaid</span><span class="s">Ended</span></div><div class="mark" style="left:73.3%"><span><span class="l">Accident, day 22</span><span class="s">Accident</span></span></div></div></div>
+    <div class="lane"><b>Agency CRM</b><div class="track"><div class="seg" style="left:0;width:16.6%;background:var(--slate)">Active</div><div class="seg" style="left:16.6%;width:33.4%;background:var(--amber)"><span class="l">NOC issued, nobody emails</span><span class="s">NOC</span></div><div class="seg" style="left:50%;width:50%;background:var(--red)">Cancelled</div></div></div>
+    <div class="lane"><b>What Dana believes</b><div class="track"><div class="seg" style="left:0;width:100%;background:color-mix(in srgb,var(--slate) 55%,var(--card));color:var(--ink)">"I am insured"</div></div></div>
+    <div class="cursor" id="cursor" aria-hidden="true"></div>
+  </div>
+  <div class="story" id="story">
+    <div data-at="0"><b>Day 1</b>Dana's payment fails. Nothing visible happens.</div>
+    <div data-at="5"><b>Day 5</b>NOC issued: policy ends on day 15 unless she pays. It sits in the CRM.</div>
+    <div data-at="15"><b>Day 15</b>Policy ends. Dana still thinks she is covered.</div>
+    <div data-at="22"><b>Day 22</b>Accident. No cover. An angry call to the agency.</div>
+  </div>
+  <div class="ctrl"><button class="btn main" id="playGap">Play the story</button><button class="btn" id="resetGap">Reset</button></div>
+  <p class="note" style="margin-top:10px">Illustrative example with a fictional customer and agency.</p>
+</div></section>
+
+<section class="band" id="words"><div class="wrap">
+  <h2>Four words you will see in every screen</h2>
+  <p style="margin-top:8px">These are the exact meanings PolicyPulse uses.</p>
+  <div class="words">
+    <div class="w" style="--c:var(--green)"><b>Renewal</b><span class="mean">The next policy term starts after the customer pays.</span><span class="pp"><strong>PolicyPulse:</strong> sees the payment, sets status Renewed, sends a "you are covered from this date to this date" email.</span></div>
+    <div class="w" style="--c:var(--amber)"><b>NOC</b><span class="mean">Notice of cancellation. The policy is <em>going</em> to end on a set date unless the customer pays. It has not ended yet.</span><span class="pp"><strong>PolicyPulse:</strong> spots the NOC, emails the customer 7, 5, 3 and 1 days before the end date, and checks payment each day.</span></div>
+    <div class="w" style="--c:var(--red)"><b>Cancellation</b><span class="mean">The policy ended because the customer did not pay.</span><span class="pp"><strong>PolicyPulse:</strong> at the end of the last day, sets status Cancelled in its own CRM and emails "your policy is cancelled, please contact customer service". It never cancels anything at the insurer.</span></div>
+    <div class="w" style="--c:var(--violet)"><b>Reinstatement</b><span class="mean">The policy is restored after it lapsed, once payment arrives.</span><span class="pp"><strong>PolicyPulse:</strong> sees a late payment on a cancelled policy, sets status Reinstated, sends a confirmation email.</span></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="today"><div class="wrap">
+  <h2>How an agency handles it today: five manual steps, each one a place to miss someone</h2>
+  <div class="steps" id="todaySteps"></div>
+  <p style="margin-top:16px">The result: reminders depend on one busy person remembering. Some customers get four emails, some get none, and nobody can quickly answer "who was warned, when, and did they pay?"</p>
+</div></section>
+
+<section class="band" id="solution"><div class="wrap">
+  <h2>The solution: try it. Pick when the customer pays.</h2>
+  <p style="margin-top:8px">A policy has a cancel date (day 0). PolicyPulse works backwards from it. Choose when Dana pays and watch what the system does and sends.</p>
+  <div class="pick" id="pick" role="group" aria-label="When does the customer pay?"></div>
+  <div class="rail" id="rail" aria-hidden="true"></div>
+  <div class="evs" id="evs" aria-live="polite"></div>
+  <div class="out" id="out"></div>
+  <p class="note" style="margin-top:10px">The 10, 7, 5, 3 and 1 day points are default settings the agency can change. The agency's own CRM data decides the cancel date.</p>
+</div></section>
+
+<section class="band alt" id="value"><div class="wrap">
+  <h2>Value estimator: change the numbers to match an agency</h2>
+  <p style="margin-top:8px">Every number below is an example you can change. None is a market statistic. Ask the agency for its real figures on the first call.</p>
+  <div class="est">
+    <div id="sliders"></div>
+    <div class="res" aria-live="polite">
+      <div class="note">Premium kept per year because customers were warned in time</div>
+      <div class="big" id="rPrem">$0</div>
+      <div class="row"><span>Policies kept per year</span><b id="rKept">0</b></div>
+      <div class="row"><span>Agency commission kept per year</span><b id="rComm">$0</b></div>
+      <div class="row"><span>Reminder emails sent automatically</span><b id="rMail">0</b></div>
+      <div class="row"><span>Staff hours saved per year</span><b id="rHours">0</b></div>
+      <p class="note" style="margin:10px 0 0">Kept policies = policies × NOC rate × share that lapse today × share PolicyPulse saves.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="scope"><div class="wrap">
+  <h2>Demo scope: what the partner builds in 3 weeks</h2>
+  <div class="cols">
+    <div><h3>In the demo</h3><ul>
+      <li>A small CRM of our own with a fictional US agency: customers, auto and home policies, invoices</li>
+      <li>A daily check that finds NOCs and sends reminders at the agency's set days</li>
+      <li>Payment check from the CRM invoice status</li>
+      <li>5 email templates the agency can edit</li>
+      <li>A "today" dashboard, email log and monthly report</li>
+      <li>A demo clock to jump to any date in a sales meeting</li></ul></div>
+    <div><h3>Not in the demo</h3><ul>
+      <li>Cancelling or renewing anything at the insurer</li>
+      <li>Payment gateways</li>
+      <li>SMS or phone calls</li>
+      <li>A customer portal (customers only get emails)</li>
+      <li>Connectors to real agency systems (later; CSV import first)</li>
+      <li>AI-written emails (fixed templates first)</li></ul></div>
+    <div><h3>To confirm with the first real agency</h3><ul>
+      <li>Which day the NOC reaches the customer's file (10 or 7 days before)</li>
+      <li>Who must approve before a cancellation email goes out</li>
+      <li>How long after cancellation a policy can be reinstated</li>
+      <li>Wording and legal rules for notices in their state</li>
+      <li>Email consent and opt-out rules</li></ul></div>
+  </div>
+  <p class="note" style="margin-top:14px">The legal and consent points are open questions, not facts: the agency's own compliance contact decides them.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LINKS={2:'https://claude.ai/artifact/MVjsberkJrwqww2iLGPF8g',3:'https://claude.ai/artifact/PwmKXXP3huEGLAY4wfeS5m'};
+document.querySelectorAll('#docs a').forEach(a=>{const u=LINKS[a.dataset.doc];if(u){a.href=u;}else{a.removeAttribute('href');a.style.opacity=.6;}});
+
+/* problem timeline */
+$('days').innerHTML=[0,5,10,15,20,25,30].map(d=>`<span style="left:${d/30*100}%"><i>Day </i>${d}</span>`).join('');
+const cur=$('cursor'),story=[...document.querySelectorAll('#story div')];let pos=0,tm=null;
+const setPos=p=>{pos=p;const track=document.querySelector('.track');const left=track.offsetLeft+track.offsetWidth*(p/30);cur.style.left=left+'px';story.forEach(s=>s.classList.toggle('on',p>=+s.dataset.at));};
+const stopG=()=>{clearInterval(tm);tm=null;$('playGap').textContent='Play the story';};
+$('playGap').onclick=()=>{if(tm){stopG();return;}if(pos>=30)setPos(0);$('playGap').textContent='Pause';tm=setInterval(()=>{if(pos>=30){stopG();return;}setPos(pos+.5);},120);};
+$('resetGap').onclick=()=>{stopG();setPos(0);};
+window.addEventListener('resize',()=>setPos(pos));
+setPos(0);story[0].classList.add('on');
+
+/* today steps */
+$('todaySteps').innerHTML=[
+ ['1','Open the CRM and filter policies with a notice of cancellation','Easy to forget on a busy day, or to miss a new one.'],
+ ['2','Write or copy an email to each customer','Different wording each time; some customers never get one.'],
+ ['3','Remember to repeat it on the right days','No one tracks "day 7, 5, 3, 1" by hand for 40 policies.'],
+ ['4','Check each invoice in the CRM for payment','Payment may arrive after the email went out.'],
+ ['5','Update the status and send the final email','Cancelled or renewed emails go out late or not at all.']
+].map(([n,t,p])=>`<div class="stp"><span class="n">Step ${n}</span><b>${esc(t)}</b><span class="pain">${esc(p)}</span></div>`).join('');
+
+/* solution simulator */
+const opts=[['Pays with 7 days left',7],['Pays with 3 days left',3],['Pays on the last day',0],['Does not pay',null],['Pays 2 days after the end',-2]];
+let sel=3;
+$('pick').innerHTML=opts.map(([l],i)=>`<button data-i="${i}" aria-pressed="${i===sel}">${esc(l)}</button>`).join('');
+const dayLabel=d=>d>0?`${d} day${d>1?'s':''} left`:(d===0?'Last day':`${-d} days after`);
+const run=()=>{
+  const pay=opts[sel][1];const ev=[];const hits=new Set();let state='noc';
+  const add=(d,c,t,s)=>{ev.push({d,c,t,s});hits.add(d);};
+  for(const d of [10,7,5,3,1,0]){
+    if(pay!==null&&pay>=0&&pay===d){add(d,'var(--green)','Payment found, status set to Renewed','Email to customer: "Thank you. You are covered from the new start date to the new end date."');state='renewed';break;}
+    if(d===10)add(d,'var(--amber)','NOC found in the CRM, status set to NOC issued','Email to customer: "Your policy will end on the cancel date unless payment is received."');
+    else if(d>0)add(d,'var(--amber)','Reminder email sent','Email to customer: "Your policy ends in '+d+' day'+(d>1?'s':'')+'. Please pay or contact customer service."');
+    else{add(0,'var(--red)','End of day: no payment, status set to Cancelled','Email to customer: "Your policy is cancelled. Please visit customer service." Nothing is cancelled at the insurer by PolicyPulse.');state='cancelled';}
+  }
+  if(state==='cancelled'&&pay!==null&&pay<0){add(-2,'var(--violet)','Late payment found, status set to Reinstated','Email to customer: "Your policy is restored. Thank you."');state='reinstated';}
+  $('rail').innerHTML=[10,7,5,3,1,0].map(d=>{const h=hits.has(d);return `<div class="${h?'hit':''}" style="--c:${(ev.find(e=>e.d===d)||{}).c||'var(--line)'}">${d===0?'End':'Day '+d}</div>`}).join('');
+  $('evs').innerHTML=ev.map((e,i)=>`<div class="ev" style="--c:${e.c};animation-delay:${i*90}ms"><div class="d">${dayLabel(e.d)}<small>${e.d<0?'after cancel date':'before cancel date'}</small></div><div><b>${esc(e.t)}</b><span>${esc(e.s)}</span></div></div>`).join('');
+  const o={renewed:['var(--green)','Result: Renewed. The agency kept the policy and the customer stayed covered, with no one chasing by hand.'],cancelled:['var(--red)','Result: Cancelled, but the customer was told 5 times before it happened, and the log proves it.'],reinstated:['var(--violet)','Result: Reinstated. The customer was warned, lapsed, paid late, and was restored with a confirmation email.']}[state];
+  $('out').style.setProperty('--c',o[0]);$('out').textContent=o[1];
+};
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i;$('pick').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));run();});
+run();
+
+/* estimator */
+const S=[['pol','Policies in the agency',1500,200,10000,100,v=>v.toLocaleString('en-US')],['noc','Share that get a NOC each year',8,1,25,1,v=>v+'%'],['lap','Share of NOCs that lapse today',25,5,60,1,v=>v+'%'],['sav','Share of those lapses PolicyPulse prevents',40,10,80,5,v=>v+'%'],['prem','Average yearly premium per policy',1400,400,5000,50,v=>'$'+v.toLocaleString('en-US')],['com','Agency commission on that premium',12,5,20,1,v=>v+'%'],['min','Minutes per manual reminder',4,1,10,1,v=>v+' min']];
+$('sliders').innerHTML=S.map(([k,l,v,mi,ma,st])=>`<div class="sl"><label for="s_${k}"><span>${esc(l)}</span><b id="v_${k}"></b></label><input id="s_${k}" type="range" min="${mi}" max="${ma}" step="${st}" value="${v}"></div>`).join('');
+const val=k=>+$('s_'+k).value;
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const calc=()=>{
+  S.forEach(([k,,,,,,f])=>{$('v_'+k).textContent=f(val(k));});
+  const nocs=val('pol')*val('noc')/100;
+  const kept=nocs*val('lap')/100*val('sav')/100;
+  const prem=kept*val('prem');
+  const mails=nocs*5;
+  $('rPrem').textContent=money(prem);
+  $('rKept').textContent=Math.round(kept).toLocaleString('en-US');
+  $('rComm').textContent=money(prem*val('com')/100);
+  $('rMail').textContent=Math.round(mails).toLocaleString('en-US');
+  $('rHours').textContent=Math.round(mails*val('min')/60).toLocaleString('en-US');
+};
+$('sliders').addEventListener('input',calc);calc();
+}
+</script>
+</body>
+</html>
