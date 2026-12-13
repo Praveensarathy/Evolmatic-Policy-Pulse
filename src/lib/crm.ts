@@ -18,7 +18,7 @@ function escapeLike(s: string) {
   return s.replace(/[\\%_]/g, (m) => `\\${m}`);
 }
 
-async function addHistory(q: Q, ctx: Ctx, policyId: string, from: PolicyStatus | null, to: PolicyStatus, reason: string) {
+export async function addHistory(q: Q, ctx: Ctx, policyId: string, from: PolicyStatus | null, to: PolicyStatus, reason: string) {
   await q.query(
     `insert into policypulse.status_history (agency_id, policy_id, from_status, to_status, reason, actor, actor_user_id)
      values ($1,$2,$3,$4,$5,'user',$6)`,

@@ -89,6 +89,8 @@ try {
     await addPolicy(ad, { first: "Testb", last: "Beta", no: "T-9001", amount: "10", due: "2030-06-20" });
     await ad.locator("main [role=alert]").first().waitFor();
     assert.match(await ad.locator("main [role=alert]").first().innerText(), /already/i);
+    assert.equal(await ad.getByLabel("Last name").inputValue(), "Beta", "an error must not wipe what was typed");
+    assert.equal(await ad.locator("input[name=policyNo]").inputValue(), "T-9001");
   });
   await check("a customer with no email is flagged 'Cannot email'", async () => {
     await addPolicy(ad, { first: "Testb", last: "Beta", no: "T-9002", amount: "75.00", due: "2030-07-01" });

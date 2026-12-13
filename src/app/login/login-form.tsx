@@ -1,13 +1,13 @@
 "use client";
 
-import { useActionState } from "react";
 import { login } from "../actions-auth";
+import { useKeepForm } from "@/components/use-keep-form";
 import { Button, Field, Notice } from "@/components/ui";
 
 export function LoginForm() {
-  const [state, action, pending] = useActionState(login, undefined);
+  const { state, onSubmit, pending } = useKeepForm(login);
   return (
-    <form action={action} className="mt-8 space-y-4">
+    <form onSubmit={onSubmit} className="mt-8 space-y-4">
       <Field label="Email" name="email" type="email" autoComplete="username" />
       <Field label="Password" name="password" type="password" autoComplete="current-password" />
       {state?.error ? <Notice kind="error">{state.error}</Notice> : null}

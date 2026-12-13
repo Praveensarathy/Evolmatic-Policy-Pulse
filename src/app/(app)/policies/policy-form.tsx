@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { createPolicyAction, updatePolicyAction } from "./actions";
 import { Button, Field, Notice } from "@/components/ui";
+import { useKeepForm } from "@/components/use-keep-form";
 
 type Customer = { id: string; first_name: string; last_name: string; email: string | null };
 export type PolicyDefaults = {
@@ -14,12 +15,12 @@ export type PolicyDefaults = {
 export function PolicyForm({ mode, customers = [], defaults = {}, policyId, customerPolicies = 1, cancelHref }: {
   mode: "create" | "edit"; customers?: Customer[]; defaults?: PolicyDefaults; policyId?: string; customerPolicies?: number; cancelHref: string;
 }) {
-  const [state, action, pending] = useActionState(mode === "create" ? createPolicyAction : updatePolicyAction, undefined);
+  const { state, onSubmit, pending } = useKeepForm(mode === "create" ? createPolicyAction : updatePolicyAction);
   const [customerMode, setCustomerMode] = useState<"new" | "existing">("new");
   const showNew = mode === "edit" || customerMode === "new";
 
   return (
-    <form action={action} className="space-y-8" aria-label={mode === "create" ? "Add a policy" : "Edit the policy"}>
+    <form onSubmit={onSubmit} className="space-y-8" aria-label={mode === "create" ? "Add a policy" : "Edit the policy"}>
       {policyId ? <input type="hidden" name="policyId" value={policyId} /> : null}
 
       <fieldset className="space-y-4">

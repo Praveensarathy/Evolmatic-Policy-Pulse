@@ -21,3 +21,10 @@ export function ctxFor(s: Session): Ctx {
     today: todayIn(s.timezone!),
   };
 }
+
+/** Admin-only screens and actions. A service rep is sent to the screen, which tells them they have no access. */
+export async function requireAdmin(): Promise<Session> {
+  const s = await requireStaff();
+  if (s.role !== "admin") redirect("/import");
+  return s;
+}
