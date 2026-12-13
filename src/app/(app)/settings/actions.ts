@@ -39,7 +39,7 @@ export async function saveSendingAction(_p: FormState, f: FormData): Promise<For
 export async function sendTestEmailAction(): Promise<FormState> {
   const s = await requireAdmin();
   const { profile, settings } = await withUser(s.userId, async (c) => ({ profile: await getProfile(c, s.agencyId!), settings: await getSettings(c, s.agencyId!) }));
-  if (!settings.test_inbox_email) return { error: "Save a review inbox address first, then send the test." };
+  if (!settings.test_inbox_email) return { error: "Save a review inbox address first, then send the check email." };
   const sender = getProvider();
   if (!sender) return { error: "The email service is not set up on the server yet (RESEND_API_KEY and EMAIL_FROM_ADDRESS). Nothing was sent." };
   try {
