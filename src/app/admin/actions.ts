@@ -32,11 +32,11 @@ export async function createAgency(_p: FormState, f: FormData): Promise<FormStat
   try {
     await withService(async (c) => {
       const a = await c.query(
-        "insert into public.agencies (name, timezone, phone, reply_to_email) values ($1,$2,$3,$4) returning id",
+        "insert into policypulse.agencies (name, timezone, phone, reply_to_email) values ($1,$2,$3,$4) returning id",
         [d.agencyName, d.timezone, d.phone || null, d.replyTo || null],
       );
       await c.query(
-        "insert into public.users (id, agency_id, name, email, role) values ($1,$2,$3,$4,'admin')",
+        "insert into policypulse.users (id, agency_id, name, email, role) values ($1,$2,$3,$4,'admin')",
         [userId, a.rows[0].id, d.adminName, d.adminEmail],
       );
     });
@@ -61,7 +61,7 @@ export async function createUser(_p: FormState, f: FormData): Promise<FormState>
   }
   try {
     await withService((c) =>
-      c.query("insert into public.users (id, agency_id, name, email, role) values ($1,$2,$3,$4,$5)", [
+      c.query("insert into policypulse.users (id, agency_id, name, email, role) values ($1,$2,$3,$4,$5)", [
         created.data.user!.id, d.agencyId, d.name, d.email, d.role,
       ]),
     );
@@ -77,7 +77,7 @@ export async function resetPassword(_p: FormState, f: FormData): Promise<FormSta
   await requirePlatformAdmin();
   const parsed = resetPasswordSchema.safeParse(Object.fromEntries(f));
   if (!parsed.success) return { error: firstError(parsed.error) };
-  const exists = await withService((c) => c.query("select 1 from public.users where id=$1", [parsed.data.userId]));
+  const exists = await withService((c) => c.query("select 1 from policypulse.users where id=$1", [parsed.data.userId]));
   if (!exists.rowCount) return { error: "User not found." };
   const r = await supabaseAdmin().auth.admin.updateUserById(parsed.data.userId, { password: parsed.data.password });
   if (r.error) return { error: "Could not change the password." };
@@ -90,7 +90,7 @@ export async function setAgencyActive(f: FormData) {
   await requirePlatformAdmin();
   const id = uuid.parse(String(f.get("agencyId")));
   const active = f.get("active") === "true";
-  await withService((c) => c.query("update public.agencies set active=$2 where id=$1", [id, active]));
+  await withService((c) => c.query("update policypulse.agencies set active=$2 where id=$1", [id, active]));
   revalidatePath("/admin");
   revalidatePath(`/admin/agencies/${id}`);
 }
@@ -100,7 +100,7 @@ export async function setUserActive(f: FormData) {
   const id = uuid.parse(String(f.get("userId")));
   const agencyId = uuid.parse(String(f.get("agencyId")));
   const active = f.get("active") === "true";
-  await withService((c) => c.query("update public.users set active=$2 where id=$1 and role <> 'platform_admin'", [id, active]));
+  await withService((c) => c.query("update policypulse.users set active=$2 where id=$1 and role <> 'platform_admin'", [id, active]));
   revalidatePath(`/admin/agencies/${agencyId}`);
 }
 
@@ -110,6 +110,6 @@ export async function setLiveSending(f: FormData) {
   const agencyId = uuid.parse(String(f.get("agencyId")));
   const on = f.get("live") === "true";
   if (on && f.get("confirm") !== "yes") return; // the confirmation (B7) is required on the server too
-  await withService((c) => c.query("update public.agency_settings set live_sending=$2 where agency_id=$1", [agencyId, on]));
+  await withService((c) => c.query("update policypulse.agency_settings set live_sending=$2 where agency_id=$1", [agencyId, on]));
   revalidatePath(`/admin/agencies/${agencyId}`);
 }

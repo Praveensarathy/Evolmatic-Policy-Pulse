@@ -14,11 +14,11 @@ export default async function AgencyPage({ params }: { params: Promise<{ id: str
   const data = await withService(async (c) => {
     const a = await c.query(
       `select a.id, a.name, a.timezone, a.phone, a.reply_to_email, a.active, s.live_sending, s.test_inbox_email
-         from public.agencies a left join public.agency_settings s on s.agency_id = a.id where a.id = $1`,
+         from policypulse.agencies a left join policypulse.agency_settings s on s.agency_id = a.id where a.id = $1`,
       [id],
     );
     if (!a.rowCount) return null;
-    const u = await c.query("select id, name, email, role, active from public.users where agency_id = $1 order by created_at", [id]);
+    const u = await c.query("select id, name, email, role, active from policypulse.users where agency_id = $1 order by created_at", [id]);
     return { agency: a.rows[0], users: u.rows as { id: string; name: string; email: string; role: Role; active: boolean }[] };
   });
   if (!data) notFound();

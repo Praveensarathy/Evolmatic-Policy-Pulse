@@ -15,7 +15,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   // Safe mode or live: always visible (docs/PRODUCT.md, Today screen).
   const live = await withUser(s.userId, async (c) => {
-    const q = await c.query("select live_sending from public.agency_settings where agency_id = $1", [s.agencyId]);
+    const q = await c.query("select live_sending from policypulse.agency_settings where agency_id = $1", [s.agencyId]);
     return q.rows[0]?.live_sending === true;
   });
 

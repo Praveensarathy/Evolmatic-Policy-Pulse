@@ -29,7 +29,7 @@ export const getSession = cache(async (): Promise<SessionResult> => {
     const r = await c.query(
       `select u.id, u.name, u.email, u.role, u.active as user_active, u.agency_id,
               a.name as agency_name, a.timezone, a.active as agency_active
-         from public.users u left join public.agencies a on a.id = u.agency_id
+         from policypulse.users u left join policypulse.agencies a on a.id = u.agency_id
         where u.id = $1`,
       [data.user.id],
     );

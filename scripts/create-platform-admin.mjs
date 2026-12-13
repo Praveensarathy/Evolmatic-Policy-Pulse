@@ -17,7 +17,7 @@ if (created.error) { console.error("Could not create login:", created.error.mess
 const db = new pg.Client({ connectionString: process.env.DATABASE_URL });
 await db.connect();
 try {
-  await db.query("insert into public.users (id, agency_id, name, email, role) values ($1, null, $2, $3, 'platform_admin')", [
+  await db.query("insert into policypulse.users (id, agency_id, name, email, role) values ($1, null, $2, $3, 'platform_admin')", [
     created.data.user.id, name, email.toLowerCase(),
   ]);
   console.log("Platform admin created:", email.toLowerCase());

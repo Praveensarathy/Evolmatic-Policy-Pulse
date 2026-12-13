@@ -21,15 +21,15 @@ const newPolicy = (over: Record<string, unknown> = {}) =>
 
 async function mkUser(role: string, agency: string, name: string) {
   const u = await c.query("insert into auth.users (email) values ($1) returning id", [`${name}@test.invalid`]);
-  await c.query("insert into public.users (id, agency_id, name, email, role) values ($1,$2,$3,$4,$5)", [u.rows[0].id, agency, name, `${name}@test.invalid`, role]);
+  await c.query("insert into policypulse.users (id, agency_id, name, email, role) values ($1,$2,$3,$4,$5)", [u.rows[0].id, agency, name, `${name}@test.invalid`, role]);
   return u.rows[0].id as string;
 }
 
 beforeAll(async () => {
   c = await createFreshDb(DB);
   await applyMigrations(c);
-  ids.agencyA = (await c.query("insert into public.agencies (name, timezone) values ('Test A','America/Chicago') returning id")).rows[0].id;
-  ids.agencyB = (await c.query("insert into public.agencies (name, timezone) values ('Test B','America/Chicago') returning id")).rows[0].id;
+  ids.agencyA = (await c.query("insert into policypulse.agencies (name, timezone) values ('Test A','America/Chicago') returning id")).rows[0].id;
+  ids.agencyB = (await c.query("insert into policypulse.agencies (name, timezone) values ('Test B','America/Chicago') returning id")).rows[0].id;
   ids.adminA = await mkUser("admin", ids.agencyA, "admin-a");
   ids.csrA = await mkUser("csr", ids.agencyA, "csr-a");
   ids.adminB = await mkUser("admin", ids.agencyB, "admin-b");
@@ -107,7 +107,7 @@ describe("creating policies (security rules on)", () => {
 
   it("a second policy can reuse an existing customer", async () => {
     const d = await asUser(c, ids.csrA, async () => {
-      const second = (await c.query("select id from public.policies where policy_no='T-201' and agency_id=$1", [ids.agencyA])).rows[0].id;
+      const second = (await c.query("select id from policypulse.policies where policy_no='T-201' and agency_id=$1", [ids.agencyA])).rows[0].id;
       return getPolicyDetail(c, second);
     });
     expect(d!.policy.customer_policies).toBe(2);
@@ -120,17 +120,17 @@ describe("creating policies (security rules on)", () => {
         await createPolicy(c, ctxA(ids.adminA), newPolicy({ policyNo: "T-100", lastName: "Dup" }));
       }),
     ).rejects.toThrow(/already exists in your agency/);
-    const n = await c.query("select count(*)::int n from public.customers where last_name='Dup'");
+    const n = await c.query("select count(*)::int n from policypulse.customers where last_name='Dup'");
     expect(n.rows[0].n).toBe(0);
   });
 
   it("the same policy number exists in another agency without clashing", async () => {
-    const r = await c.query("select count(*)::int n from public.policies where policy_no='T-100'");
+    const r = await c.query("select count(*)::int n from policypulse.policies where policy_no='T-100'");
     expect(r.rows[0].n).toBe(2);
   });
 
   it("cannot attach a policy to another agency's customer", async () => {
-    const otherCustomer = (await c.query("select id from public.customers where last_name='OtherAgency'")).rows[0].id;
+    const otherCustomer = (await c.query("select id from policypulse.customers where last_name='OtherAgency'")).rows[0].id;
     await expect(
       asUser(c, ids.adminA, () => createPolicy(c, ctxA(ids.adminA), createPolicySchema.parse({
         customerMode: "existing", customerId: otherCustomer, policyNo: "T-999", type: "auto", nextTermEnd: "2031-01-01", amount: "1", paid: false,
@@ -170,7 +170,7 @@ describe("mark invoice paid, pause, edit (T: milestone 2 done-when)", () => {
   let policyId: string;
   let invoiceId: string;
   beforeAll(async () => {
-    const r = await c.query("select p.id, i.id as inv from public.policies p join public.invoices i on i.policy_id=p.id where p.policy_no='T-100' and p.agency_id=$1", [ids.agencyA]);
+    const r = await c.query("select p.id, i.id as inv from policypulse.policies p join policypulse.invoices i on i.policy_id=p.id where p.policy_no='T-100' and p.agency_id=$1", [ids.agencyA]);
     policyId = r.rows[0].id; invoiceId = r.rows[0].inv;
   });
 
@@ -184,7 +184,7 @@ describe("mark invoice paid, pause, edit (T: milestone 2 done-when)", () => {
   });
   it("marking paid is really saved when committed (survives a reload)", async () => {
     await asUserCommit(c, ids.csrA, () => markInvoicePaid(c, ctxA(ids.csrA, "service rep"), invoiceId));
-    const saved = await c.query("select paid, paid_on from public.invoices where id=$1", [invoiceId]);
+    const saved = await c.query("select paid, paid_on from policypulse.invoices where id=$1", [invoiceId]);
     expect(saved.rows[0]).toMatchObject({ paid: true, paid_on: "2030-06-15" });
   });
   it("marking an already-paid invoice again is refused, not silently repeated", async () => {
@@ -197,12 +197,12 @@ describe("mark invoice paid, pause, edit (T: milestone 2 done-when)", () => {
   });
   it("another agency cannot mark an UNPAID invoice paid (blocked by the security rules, not by 'already paid')", async () => {
     const unpaid = (await c.query(
-      "select i.id from public.invoices i join public.policies p on p.id=i.policy_id where p.policy_no='T-200' and i.agency_id=$1 and not i.paid",
+      "select i.id from policypulse.invoices i join policypulse.policies p on p.id=i.policy_id where p.policy_no='T-200' and i.agency_id=$1 and not i.paid",
       [ids.agencyA])).rows[0].id;
     await expect(
       asUser(c, ids.adminB, () => markInvoicePaid(c, { agencyId: ids.agencyB, userId: ids.adminB, actorLabel: "agency admin", today: "2030-06-15" }, unpaid)),
     ).rejects.toThrow(/not found/);
-    expect((await c.query("select paid from public.invoices where id=$1", [unpaid])).rows[0].paid).toBe(false);
+    expect((await c.query("select paid from policypulse.invoices where id=$1", [unpaid])).rows[0].paid).toBe(false);
   });
   it("pause and resume are saved and logged", async () => {
     const d = await asUser(c, ids.csrA, async () => {
@@ -250,7 +250,7 @@ describe("mark invoice paid, pause, edit (T: milestone 2 done-when)", () => {
     expect(out.some.length).toBe(out.none.length + 1);
   });
   it("editing never changes the status by hand (the engine owns status)", async () => {
-    const r = await c.query("select status from public.policies where id=$1", [policyId]);
+    const r = await c.query("select status from policypulse.policies where id=$1", [policyId]);
     expect(r.rows[0].status).toBe("active");
   });
   it("editing to another policy's number is refused", async () => {
@@ -280,9 +280,9 @@ describe("invoices list", () => {
 
 describe("deleting", () => {
   it("a service rep cannot delete a policy", async () => {
-    const id = (await c.query("select id from public.policies where policy_no='T-101' and agency_id=$1", [ids.agencyA])).rows[0].id;
+    const id = (await c.query("select id from policypulse.policies where policy_no='T-101' and agency_id=$1", [ids.agencyA])).rows[0].id;
     await expect(asUser(c, ids.csrA, () => deletePolicy(c, id))).rejects.toThrow(/Only an agency admin/);
-    expect((await c.query("select 1 from public.policies where id=$1", [id])).rowCount).toBe(1);
+    expect((await c.query("select 1 from policypulse.policies where id=$1", [id])).rowCount).toBe(1);
   });
   it("an admin deletes a policy and its orphaned customer, but keeps a customer who has another policy", async () => {
     await asUser(c, ids.adminA, async () => {
@@ -292,13 +292,13 @@ describe("deleting", () => {
       const b2 = await createPolicy(c, ctxA(ids.adminA), createPolicySchema.parse({ customerMode: "existing", customerId: cust, policyNo: "T-302", type: "home", nextTermEnd: "2031-01-01", amount: "1", paid: false }));
       await deletePolicy(c, a);
       await deletePolicy(c, b2);
-      expect((await c.query("select 1 from public.customers where last_name='Solo'")).rowCount).toBe(0);
-      expect((await c.query("select 1 from public.customers where last_name='Pair'")).rowCount).toBe(1);
+      expect((await c.query("select 1 from policypulse.customers where last_name='Solo'")).rowCount).toBe(0);
+      expect((await c.query("select 1 from policypulse.customers where last_name='Pair'")).rowCount).toBe(1);
       expect(await getPolicyDetail(c, a)).toBeNull();
     });
   });
   it("another agency's admin cannot delete this policy", async () => {
-    const id = (await c.query("select id from public.policies where policy_no='T-101' and agency_id=$1", [ids.agencyA])).rows[0].id;
+    const id = (await c.query("select id from policypulse.policies where policy_no='T-101' and agency_id=$1", [ids.agencyA])).rows[0].id;
     await expect(asUser(c, ids.adminB, () => deletePolicy(c, id))).rejects.toThrow(CrmError);
   });
 });

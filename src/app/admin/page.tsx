@@ -7,8 +7,8 @@ export default async function AdminHome() {
   const agencies = await withService(async (c) => {
     const r = await c.query(
       `select a.id, a.name, a.timezone, a.active, s.live_sending,
-              (select count(*)::int from public.users u where u.agency_id = a.id) as users
-         from public.agencies a left join public.agency_settings s on s.agency_id = a.id
+              (select count(*)::int from policypulse.users u where u.agency_id = a.id) as users
+         from policypulse.agencies a left join policypulse.agency_settings s on s.agency_id = a.id
         order by a.created_at desc`,
     );
     return r.rows as { id: string; name: string; timezone: string; active: boolean; live_sending: boolean; users: number }[];
