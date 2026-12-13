@@ -58,7 +58,7 @@ export function Landing() {
           <div className="pointer-events-none absolute inset-0 -z-0" style={{ background: "radial-gradient(45% 50% at 85% 10%, rgba(11,127,140,.16), transparent 70%), radial-gradient(40% 45% at 10% 20%, rgba(28,86,196,.16), transparent 70%)" }} />
           <div className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(10,33,71,.12)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(180deg,#000,transparent_80%)]" />
           <div className="relative mx-auto max-w-6xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-4 py-1.5 text-sm font-semibold text-navy"><ShieldMark size={18} />Evolmatic PolicyPulse · follow-up for insurance agencies</p>
+            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-4 py-1.5 text-sm font-semibold text-navy"><ShieldMark size={18} />Built for insurance agencies</p>
             <h1 className="mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,5.5vw,4rem)] text-navy">Chase every notice. <span className="grad">Keep every policy covered.</span></h1>
             <p className="mx-auto mt-5 max-w-2xl text-lg text-mute">When a notice of cancellation appears, PolicyPulse emails the customer on the days your agency chooses, checks whether the invoice was paid, updates the status and sends the right final email. Every email is logged.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
