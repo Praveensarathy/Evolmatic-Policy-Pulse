@@ -7,6 +7,7 @@ Test commands are filled in at milestone 1 when the project exists.
 
 | Type | Tool | What it covers |
 |---|---|---|
+| 6 | 17 more tests (`tests/email-send.test.ts`: safe-mode routing and marking, live routing, no test inbox, no address, missing merge value, retry once, failed after two tries, same idempotency key, service not set up, duplicates blocked, payment re-check, held then approved, retry later, From-name safety, Resend request shape) and 9 browser checks (`tests/e2e/emails.e2e.mjs`: log lists, failed in red, both addresses, rep can read, test-email button, mobile). Total 193 unit/database tests. **Not yet tested: a real email arriving in a real inbox** (needs the owner inputs). |
 | 5 | 47 tests in `tests/rules.test.ts` (pure rules, fake dates, five time zones). Every row of the status-rules table and the edge-case table that concerns the daily check has a test: Active to NOC issued (with and without heads-up, already paid, withdrawn notice), each reminder day, paid on a reminder morning, paid in time, unpaid at cancel date, approval switch, reinstated, notice withdrawn, run twice, job down (only the latest missed reminder), no email, cancel date changed, paused, two policies, time zones, 8:00 and 23:00 runs, daylight saving. Total 176 unit/database tests. |
 | Unit | Vitest | Dates, reminder days, status transitions, merge function, import row checks |
 | Database | Vitest against a test database | Row-Level Security, unique key on notifications, migrations run twice |

@@ -16,7 +16,7 @@ Update this table at the end of every milestone and commit it.
 | 3 | Excel import | Review | 2026-12-13 |
 | 4 | Templates and Settings screens | Review | 2026-12-13 |
 | 5 | Rules brain with unit tests | Review | 2026-12-13 |
-| 6 | Real email and safe mode | Not started | |
+| 6 | Real email and safe mode | Review (built; needs owner inputs for the real-inbox test) | 2026-12-13 |
 | 7 | The daily engine | Not started | |
 | 8 | Dashboard, Emails and Reports | Not started | |
 | 9 | Hardening: edge cases and security | Not started | |

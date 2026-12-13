@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { saveProfileAction, saveRemindersAction, saveSendingAction } from "./actions";
+import { useState, useTransition } from "react";
+import { saveProfileAction, saveRemindersAction, saveSendingAction, sendTestEmailAction } from "./actions";
 import { useKeepForm } from "@/components/use-keep-form";
 import { Button, Field, Notice } from "@/components/ui";
 import { REMINDER_CHOICES } from "@/lib/settings-types";
@@ -63,6 +63,23 @@ export function RemindersForm({ days, headsUp, requireApproval }: { days: number
   );
 }
 
+function TestEmail({ disabledReason }: { disabledReason?: string }) {
+  const [msg, setMsg] = useState<{ error?: string; ok?: string }>();
+  const [pending, start] = useTransition();
+  return (
+    <div className="mt-4 border-t border-line pt-4">
+      <Button type="button" variant="ghost" disabled={pending || !!disabledReason} onClick={() => start(async () => setMsg((await sendTestEmailAction()) ?? {}))}>
+        {pending ? "Sending..." : "Send a test email to the test inbox"}
+      </Button>
+      {disabledReason ? <p className="mt-1 text-xs text-mute">{disabledReason}</p> : null}
+      <div className="mt-2" aria-live="polite" data-testid="test-email-result">
+        {msg?.error ? <Notice kind="error">{msg.error}</Notice> : null}
+        {msg?.ok ? <Notice kind="ok">{msg.ok}</Notice> : null}
+      </div>
+    </div>
+  );
+}
+
 export function SendingForm({ live, testInbox }: { live: boolean; testInbox: string }) {
   const [on, setOn] = useState(live);
   return (
@@ -80,6 +97,7 @@ export function SendingForm({ live, testInbox }: { live: boolean; testInbox: str
         </label>
       ) : null}
       <Field label="Test inbox" name="testInbox" type="email" required={false} defaultValue={testInbox} hint="In safe mode, emails go here instead of to customers." />
+      <TestEmail disabledReason={testInbox ? undefined : "Save a test inbox address first."} />
     </Box>
   );
 }
