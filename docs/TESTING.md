@@ -94,6 +94,7 @@ npm run test:e2e        # browser test, see DEVELOPMENT.md for the setup
 
 | Milestone | Tests |
 |---|---|
+| 4 | 19 more tests (`tests/templates.test.ts`: merge fields, unknown field refused and named, standard texts valid and equal to the database defaults, reminder/sending forms, live-sending confirmation, rep and other-agency blocked, preview policies) and 15 browser checks (`tests/e2e/templates-settings.e2e.mjs`: tabs, live preview, save and reload, restore standard text, settings persist, live needs the box, banner, rep blocked, mobile). Total 129 unit/database tests. |
 | 3 | 28 more tests (`tests/import.test.ts`: reading csv/xlsx, mapping, date and value checks; `tests/import-db.test.ts`: saving, re-upload, never un-pay, other agency, rep blocked) and 18 browser checks (`tests/e2e/import.e2e.mjs`: template download, mapping, check summary, confirm, discard, re-upload, rep blocked, mobile). Total 110 unit/database tests. |
 | 2 | 40 more tests (`tests/dates.test.ts`, `tests/crm.test.ts`: lists, add, edit, mark paid, pause, delete, other-agency blocks, history notes) and 17 browser checks (`tests/e2e/crm.e2e.mjs`: admin and rep, search, filters, reload persistence, delete confirmation, isolation, mobile). Total 82 unit/database tests. |
 | 1 | 31 database tests (`tests/db.schema.test.ts`), 11 unit tests (`tests/nav.test.ts`), 23 browser checks (`tests/e2e/foundation.e2e.mjs`) |

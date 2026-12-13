@@ -115,7 +115,7 @@ try {
   await check("agency admin opens an admin-only screen", async () => {
     await ad.goto(`${BASE}/settings`);
     await ad.getByRole("heading", { name: "Settings" }).waitFor();
-    assert.match(await ad.locator("main").innerText(), /milestone 4/);
+    assert.match(await ad.locator("main").innerText(), /Agency details/);
   });
   await check("agency admin cannot open the platform admin pages", async () => {
     await ad.goto(`${BASE}/admin`);

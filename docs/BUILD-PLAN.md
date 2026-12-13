@@ -14,7 +14,7 @@ Update this table at the end of every milestone and commit it.
 | 1 | Foundation: project, database, logins, platform admin | Review | 2026-12-13 |
 | 2 | Mini CRM screens | Review | 2026-12-13 |
 | 3 | Excel import | Review | 2026-12-13 |
-| 4 | Templates and Settings screens | Not started | |
+| 4 | Templates and Settings screens | Review | 2026-12-13 |
 | 5 | Rules brain with unit tests | Not started | |
 | 6 | Real email and safe mode | Not started | |
 | 7 | The daily engine | Not started | |
