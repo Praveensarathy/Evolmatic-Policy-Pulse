@@ -63,3 +63,11 @@ Never commit real values. `.env.local` is ignored by git.
 2. Set the four environment variables on Vercel.
 3. Create the platform admin with `scripts/create-platform-admin.mjs` against the production values.
 4. Check free-plan limits for hosting and scheduled jobs in the official docs.
+
+## Hosted preview (Vercel + Supabase)
+- Vercel project `evolmatic-policypulse` (team Evolmatic) builds every push of every branch as a preview link. No pull request or merge is needed.
+- Database and logins: the Supabase project named `plantsight`, shared on purpose while we are in testing. All our tables are in the `policypulse` schema. We never touch that project's `public` schema.
+- The app connects with the limited database login `policypulse_app` through Supabase's connection pooler (port 6543). It is not the `postgres` superuser.
+- Settings live in Vercel (Project, Settings, Environment Variables): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `DATABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`. No secret is ever committed.
+- New database changes: add a migration file, then apply the same SQL to the hosted project (record it in `docs/ARCHITECTURE.md`).
+- Before the first real agency: move PolicyPulse to its own Pro Supabase project (see the Decision Log).
