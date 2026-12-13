@@ -1,6 +1,7 @@
 import ExcelJS from "exceljs";
 import Papa from "papaparse";
 import { LIMITS } from "./fields";
+import { checkZip } from "./zipcheck";
 
 export type Sheet = { header: string[]; rows: string[][] };
 export class ImportFileError extends Error {}
@@ -38,6 +39,8 @@ export async function parseFile(fileName: string, bytes: Uint8Array): Promise<Sh
   } else if (lower.endsWith(".xlsx")) {
     // an .xlsx is a zip file: check the signature before handing it to the reader
     if (!(bytes[0] === 0x50 && bytes[1] === 0x4b)) throw new ImportFileError("That does not look like a real .xlsx file.");
+    const zipProblem = checkZip(bytes);
+    if (zipProblem) throw new ImportFileError(zipProblem);
     const wb = new ExcelJS.Workbook();
     try {
       await wb.xlsx.load(bytes as unknown as ArrayBuffer);

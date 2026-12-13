@@ -7,6 +7,7 @@ Test commands are filled in at milestone 1 when the project exists.
 
 | Type | Tool | What it covers |
 |---|---|---|
+| 9 | 8 more tests (`tests/hardening.test.ts`: zip bombs, header injection, change log and who can read or write it, reinstating after a withdrawn notice) and 2 more browser checks (change log on Settings and phone required, security headers). Total 238 unit/database tests. See [SECURITY-REVIEW.md](SECURITY-REVIEW.md). |
 | 8 | 14 more tests (`tests/dashboard.test.ts`: follow-up rules, counters equal the database for all five statuses, needs attention order and flags, agency isolation, next and past follow-ups, paid since, 14-day window, failed sends, monthly report) and 12 browser checks (`tests/e2e/dashboard.e2e.mjs`: empty Today, counters after Run check now, attention order, next follow-ups, failed sends, Emails filter and retry, Approve and send blocked after payment, past follow-ups, Reports, rep limits, mobile). Total 230 unit/database tests. |
 | 7 | 23 more tests (`tests/engine.test.ts`, real database, fake dates and a fake email sender): new notice, running twice sends each email once, every reminder day, Renewed, Cancelled, Reinstated end to end, approval switch, withdrawn notice, job down, cancel date moved, no email, paused, heads-up off, custom days, new cycle after renewal, live vs safe, agency isolation, one bad record does not stop the rest, job_runs recorded, time-zone scheduling and disabled agencies) and 3 more browser checks (Run check now, rep cannot see it, scheduler route closed without the secret). Total 216 unit/database tests. |
 | 6 | 17 more tests (`tests/email-send.test.ts`: safe-mode routing and marking, live routing, no test inbox, no address, missing merge value, retry once, failed after two tries, same idempotency key, service not set up, duplicates blocked, payment re-check, held then approved, retry later, From-name safety, Resend request shape) and 9 browser checks (`tests/e2e/emails.e2e.mjs`: log lists, failed in red, both addresses, rep can read, test-email button, mobile). Total 193 unit/database tests. **Not yet tested: a real email arriving in a real inbox** (needs the owner inputs). |
@@ -109,3 +110,22 @@ Covered so far: T-X1 (agency isolation, every table), T-X2 (roles and screens), 
 
 We fix the code or the rule. We never skip or delete a test to get green.
 If a rule in the documents turns out to be wrong, we change the rule in PRODUCT.md and the Decision Log first, then the test, then the code.
+
+## Every edge-case row has a test (docs/PRODUCT.md section 4)
+
+| Situation | Where it is tested |
+|---|---|
+| Pays on the morning of a reminder day | `rules.test.ts` "pays on the morning of a reminder day"; `engine.test.ts` RENEWED end to end |
+| Job runs twice on the same day | `engine.test.ts` RUNNING TWICE; `email-send.test.ts` duplicates blocked; `db.schema.test.ts` unique key |
+| Job was down, missed a reminder | `rules.test.ts` and `engine.test.ts` "job was down" (only the latest) |
+| No email address / opted out | `rules.test.ts`, `engine.test.ts`, `email-send.test.ts` (skipped and logged), `dashboard.e2e.mjs` (Cannot email on Today) |
+| Email bounces or fails | `email-send.test.ts` retry once, then failed; `emails.e2e.mjs` and `dashboard.e2e.mjs` (red, Try again). Late bounces from the service: not built (see SECURITY-REVIEW.md) |
+| Cancel date changes | `rules.test.ts`, `engine.test.ts` "cancel date moves later", `crm.test.ts` history note |
+| Notice withdrawn | `rules.test.ts`, `engine.test.ts`, `hardening.test.ts` |
+| Customer with two policies with notices | `rules.test.ts` "decided separately" |
+| Reminders paused | `rules.test.ts`, `engine.test.ts` PAUSED, `crm.e2e.mjs` |
+| Unknown merge field | `templates.test.ts`, `templates-settings.e2e.mjs` |
+| Approval switch on | `rules.test.ts`, `engine.test.ts`, `dashboard.e2e.mjs` (Approve and send) |
+| Different time zones | `rules.test.ts` (five zones, daylight saving), `engine.test.ts` scheduling |
+| Missing merge value when sending | `email-send.test.ts` |
+| Excel row with a problem | `import.test.ts`, `import.e2e.mjs` |

@@ -19,7 +19,7 @@ Update this table at the end of every milestone and commit it.
 | 6 | Real email and safe mode | Review (built; needs owner inputs for the real-inbox test) | 2026-12-13 |
 | 7 | The daily engine | Review | 2026-12-13 |
 | 8 | Dashboard, Emails and Reports | Review | 2026-12-13 |
-| 9 | Hardening: edge cases and security | Not started | |
+| 9 | Hardening: edge cases and security | Review | 2026-12-13 |
 | 10 | Polish, deploy and handover | Not started | |
 
 Effort is a rough estimate in build sessions. The owner's review time is extra.

@@ -36,7 +36,9 @@ export type Outcome =
 export async function deliver(q: Q, sender: Sender, i: DeliverInput): Promise<Outcome> {
   if (i.stillNeeded && !(await i.stillNeeded())) return { outcome: "not_needed" };
 
+  // A merge value must never be able to add a header line to the email: the subject is always one line.
   const subject = renderTemplate(i.template.subject, i.values);
+  subject.text = subject.text.replace(/[\r\n\u2028\u2029]+/g, " ").trim();
   const body = renderTemplate(i.template.body, i.values);
   const missing = [...new Set([...subject.missing, ...body.missing])];
 

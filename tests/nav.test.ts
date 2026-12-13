@@ -37,7 +37,7 @@ describe("T-X2: who can open which screen (docs/PRODUCT.md section 1)", () => {
 
 describe("platform admin form checks", () => {
   const good = {
-    agencyName: "Test Agency", phone: "", replyTo: "",
+    agencyName: "Test Agency", phone: "(000) 000-0000", replyTo: "",
     adminName: "Test Admin", adminEmail: "Admin@Test.Invalid", adminPassword: "long-enough-pass",
   };
 

@@ -53,10 +53,10 @@ describe("migrations", () => {
     await expect(applyMigrations(c)).resolves.not.toThrow();
   });
 
-  it("create all 13 tables", async () => {
+  it("create all 14 tables", async () => {
     const r = await c.query("select table_name from information_schema.tables where table_schema='policypulse' and table_type='BASE TABLE' order by 1");
     expect(r.rows.map((x) => x.table_name)).toEqual([
-      "agencies", "agency_settings", "customers", "email_templates", "import_batches",
+      "agencies", "agency_settings", "audit_log", "customers", "email_templates", "import_batches",
       "import_column_maps", "invoices", "job_runs", "notices", "notifications",
       "policies", "status_history", "users",
     ]);

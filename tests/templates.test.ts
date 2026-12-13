@@ -55,10 +55,11 @@ describe("merge fields", () => {
 
 describe("settings forms", () => {
   it("checks the details form", () => {
-    expect(profileSchema.safeParse({ name: "T", phone: "" }).success).toBe(false);
-    const ok = profileSchema.parse({ name: "Test Agency", phone: "", replyTo: "" });
-    expect(ok.phone).toBeUndefined();
-    expect(profileSchema.safeParse({ name: "Test Agency", replyTo: "nope" }).success).toBe(false);
+    expect(profileSchema.safeParse({ name: "T", phone: "000-0000" }).success).toBe(false);
+    expect(profileSchema.safeParse({ name: "Test Agency", phone: "", replyTo: "" }).success).toBe(false); // phone is needed: emails use it
+    const ok = profileSchema.parse({ name: "Test Agency", phone: "(000) 000-0000", replyTo: "" });
+    expect(ok.replyTo).toBeUndefined();
+    expect(profileSchema.safeParse({ name: "Test Agency", phone: "(000) 000-0000", replyTo: "nope" }).success).toBe(false);
   });
   it("checks reminder days", () => {
     expect(reminderSchema.safeParse({ days: [], headsUp: true, requireApproval: false }).success).toBe(false);
@@ -116,7 +117,7 @@ describe("settings and templates in the database", () => {
   it("a rep cannot change templates, settings or details", async () => {
     await expect(asUser(c, ids.csrA, () => saveTemplate(c, ids.a, "noc", "Valid subject", "Valid body text here"))).rejects.toThrow(CrmError);
     await expect(asUser(c, ids.csrA, () => updateReminders(c, ids.a, { days: [7], headsUp: true, requireApproval: false }))).rejects.toThrow();
-    await expect(asUser(c, ids.csrA, () => updateProfile(c, ids.a, profileSchema.parse({ name: "Hacked" })))).rejects.toThrow();
+    await expect(asUser(c, ids.csrA, () => updateProfile(c, ids.a, profileSchema.parse({ name: "Hacked", phone: "(000) 000-0000" })))).rejects.toThrow();
     expect((await c.query("select name from policypulse.agencies where id=$1", [ids.a])).rows[0].name).toBe("Test A");
   });
   it("another agency's admin cannot change this agency", async () => {
@@ -126,9 +127,9 @@ describe("settings and templates in the database", () => {
   });
   it("details and reminders are saved (days sorted, duplicates removed)", async () => {
     await asUser(c, ids.adminA, async () => {
-      await updateProfile(c, ids.a, profileSchema.parse({ name: "Test A Renamed", phone: "", replyTo: "reply@test.invalid" }));
+      await updateProfile(c, ids.a, profileSchema.parse({ name: "Test A Renamed", phone: "(000) 000-0002", replyTo: "reply@test.invalid" }));
       await updateReminders(c, ids.a, reminderSchema.parse({ days: ["1", "10", "10", "5"], headsUp: false, requireApproval: true }));
-      expect(await getProfile(c, ids.a)).toEqual({ name: "Test A Renamed", phone: null, reply_to_email: "reply@test.invalid" });
+      expect(await getProfile(c, ids.a)).toEqual({ name: "Test A Renamed", phone: "(000) 000-0002", reply_to_email: "reply@test.invalid" });
       expect(await getSettings(c, ids.a)).toMatchObject({ reminder_days: [10, 5, 1], heads_up: false, require_cancel_approval: true });
     });
   });

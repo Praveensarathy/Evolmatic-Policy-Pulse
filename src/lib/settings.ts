@@ -30,7 +30,7 @@ const emptyToUndef = (v: unknown) => (typeof v === "string" && v.trim() === "" ?
 
 export const profileSchema = z.object({
   name: z.string({ error: "Enter the agency name." }).trim().min(2, "Enter the agency name.").max(120),
-  phone: z.preprocess(emptyToUndef, z.string().trim().max(40).optional()),
+  phone: z.string({ error: "Enter the agency phone number." }).trim().min(5, "Enter the agency phone number (customers see it in emails).").max(40),
   replyTo: z.preprocess(emptyToUndef, optionalEmail),
 });
 export const reminderSchema = z.object({
@@ -54,6 +54,21 @@ export async function updateReminders(q: Q, agencyId: string, i: z.infer<typeof 
   const days = [...new Set(i.days)].sort((a, b) => b - a);
   const r = await q.query("update policypulse.agency_settings set reminder_days=$2, heads_up=$3, require_cancel_approval=$4 where agency_id=$1", [agencyId, days, i.headsUp, i.requireApproval]);
   if (!r.rowCount) throw new CrmError("Only an agency admin can change these settings.");
+  await audit(q, agencyId, "Reminder rules changed", `Days ${days.join(", ")}; heads-up ${i.headsUp ? "on" : "off"}; approve cancellations ${i.requireApproval ? "on" : "off"}`);
+}
+
+async function audit(q: Q, agencyId: string, action: string, detail: string) {
+  await q.query(
+    "insert into policypulse.audit_log (agency_id, user_id, action, detail) values ($1, nullif(current_setting('request.jwt.claim.sub', true), '')::uuid, $2, $3)",
+    [agencyId, action, detail]);
+}
+
+export type AuditRow = { at: Date; action: string; detail: string | null; who: string | null };
+export async function recentAudit(q: Q, agencyId: string, limit = 10): Promise<AuditRow[]> {
+  const r = await q.query(
+    `select a.at, a.action, a.detail, u.name as who from policypulse.audit_log a left join policypulse.users u on u.id = a.user_id
+      where a.agency_id = $1 order by a.at desc, a.id limit $2`, [agencyId, limit]);
+  return r.rows;
 }
 
 /** Turning live sending ON needs the confirmation box (B7). Turning it off never does. */
@@ -62,6 +77,8 @@ export async function updateSending(q: Q, agencyId: string, i: z.infer<typeof se
   if (i.live && !cur.live_sending && !i.confirmLive) throw new CrmError("Tick the box to confirm that real emails will go to customers.");
   const r = await q.query("update policypulse.agency_settings set live_sending=$2, test_inbox_email=$3 where agency_id=$1", [agencyId, i.live, i.testInbox ?? null]);
   if (!r.rowCount) throw new CrmError("Only an agency admin can change these settings.");
+  if (i.live !== cur.live_sending) await audit(q, agencyId, i.live ? "Live sending switched ON" : "Live sending switched OFF", i.live ? "Emails now go to customers" : "Back to safe mode");
+  if ((i.testInbox ?? null) !== cur.test_inbox_email) await audit(q, agencyId, "Test inbox changed", i.testInbox ?? "removed");
 }
 
 export async function listTemplates(q: Q, agencyId: string): Promise<TemplateRow[]> {

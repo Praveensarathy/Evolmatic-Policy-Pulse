@@ -25,7 +25,7 @@ const POLICY_SQL = `
   select p.id, p.status, p.paused, p.type, p.policy_no, p.next_term_end::text as next_term_end,
          c.first_name, c.email, c.email_opt_out,
          n.id as notice_id, n.cancel_date::text as cancel_date, n.found_on::text as found_on,
-         (select id from policypulse.notices x where x.policy_id = p.id and not x.withdrawn order by x.created_at desc limit 1) as last_notice_id,
+         (select id from policypulse.notices x where x.policy_id = p.id order by x.created_at desc limit 1) as last_notice_id,
          i.paid, i.paid_on::text as paid_on, i.amount::text as amount
     from policypulse.policies p
     join policypulse.customers c on c.id = p.customer_id

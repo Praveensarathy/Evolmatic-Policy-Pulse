@@ -30,7 +30,7 @@ export function ProfileForm({ name, phone, replyTo }: { name: string; phone: str
     <Box id="profile" title="Agency details" action={saveProfileAction} label="Save details"
       intro="The name and phone number can appear in emails. Customers who reply write to the reply-to address.">
       <Field label="Agency name" name="name" defaultValue={name} />
-      <Field label="Agency phone" name="phone" required={false} defaultValue={phone} />
+      <Field label="Agency phone" name="phone" defaultValue={phone} hint="Shown to customers in emails." />
       <Field label="Reply-to email" name="replyTo" type="email" required={false} defaultValue={replyTo} hint="Replies from customers go here." />
     </Box>
   );

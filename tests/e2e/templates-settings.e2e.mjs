@@ -176,6 +176,25 @@ try {
     await ad.waitForSelector("text=Safe mode");
   });
 
+  await check("settings: important changes are listed under Recent changes, and the phone number is required", async () => {
+    await ad.goto(`${BASE}/settings`);
+    const t = await ad.getByTestId("audit-list").innerText();
+    assert.match(t, /Live sending switched ON/);
+    assert.match(t, /Live sending switched OFF/);
+    assert.match(t, /Reminder rules changed/);
+    assert.match(t, /Test inbox changed/);
+    const d = ad.getByRole("form", { name: "Agency details" });
+    await d.getByLabel("Agency phone").fill("");
+    await d.getByRole("button", { name: "Save details" }).click();
+    // the browser stops an empty required field
+    assert.equal(await d.getByLabel("Agency phone").evaluate((el) => el.validity.valueMissing), true);
+  });
+  await check("security headers are sent on every page", async () => {
+    const r = await fetch(`${BASE}/login`);
+    assert.equal(r.headers.get("x-frame-options"), "DENY");
+    assert.equal(r.headers.get("x-content-type-options"), "nosniff");
+    assert.equal(r.headers.get("referrer-policy"), "strict-origin-when-cross-origin");
+  });
   await check("a service rep cannot open Templates or Settings", async () => {
     const rp = await fresh();
     await login(rp, CSR.email, CSR.pw);
