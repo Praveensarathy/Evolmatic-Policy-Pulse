@@ -1,6 +1,10 @@
 import "server-only";
-import { Pool, type PoolClient } from "pg";
+import { Pool, types, type PoolClient } from "pg";
 import { env } from "./env";
+
+// Dates stay plain "YYYY-MM-DD" strings. The default would turn them into local-time Dates,
+// which can shift by a day depending on the server's time zone.
+types.setTypeParser(1082, (v: string) => v);
 
 // One pool per server process. Next.js dev reloads modules, so keep it on globalThis.
 const g = globalThis as unknown as { __ppPool?: Pool };

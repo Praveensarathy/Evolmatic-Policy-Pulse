@@ -10,14 +10,16 @@ export function Button({ variant = "primary", className = "", ...p }: ButtonHTML
   return <button className={`${base} ${v} ${className}`} {...p} />;
 }
 
-export function Field({ label, name, type = "text", required = true, hint, defaultValue, autoComplete }: {
+export function Field({ label, name, type = "text", required = true, hint, defaultValue, autoComplete, inputMode, placeholder }: {
   label: string; name: string; type?: string; required?: boolean; hint?: string; defaultValue?: string; autoComplete?: string;
+  inputMode?: "decimal" | "text" | "email" | "numeric"; placeholder?: string;
 }) {
   return (
     <label className="block">
       <span className="mb-1 block text-sm font-medium">{label}</span>
       <input
         name={name} type={type} required={required} defaultValue={defaultValue} autoComplete={autoComplete}
+        inputMode={inputMode} placeholder={placeholder}
         className="w-full rounded-md border border-line bg-white px-3 py-2 text-sm"
       />
       {hint ? <span className="mt-1 block text-xs text-mute">{hint}</span> : null}
@@ -33,4 +35,10 @@ export function Pill({ children, tone }: { children: React.ReactNode; tone: "sla
 export function Notice({ kind, children }: { kind: "error" | "ok"; children: React.ReactNode }) {
   const c = kind === "error" ? "border-red text-red" : "border-green text-green";
   return <p role={kind === "error" ? "alert" : "status"} className={`rounded-md border ${c} bg-white px-3 py-2 text-sm`}>{children}</p>;
+}
+
+import { STATUS_LABEL, STATUS_TONE, type PolicyStatus } from "@/lib/status";
+
+export function StatusPill({ status }: { status: PolicyStatus }) {
+  return <Pill tone={STATUS_TONE[status]}>{STATUS_LABEL[status]}</Pill>;
 }

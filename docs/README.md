@@ -82,6 +82,7 @@ Every decision the owner made, in order. If a decision changes, add a new row. N
 | B10 | The first platform admin is created with a one-time script (`scripts/create-platform-admin.mjs`), not through the website. |
 | B11 | Cache Components in Next.js is switched off, because every screen is per-user and behind a login. |
 | B12 | The `notices` table gets a `resolved_on` date so a policy can have a new notice later. `notifications` also keeps `sent_to_email` (where it really went), `provider_message_id` and `error`. `status_history` keeps `actor_user_id`. `users` has an `active` flag. These are small additions needed by decisions D5 and D9 and by document 3's own notes.
+| B13 | Status is changed only by the daily check (Milestone 7), never by hand in the CRM. Adding a notice in the form leaves the policy Active until that check runs. A new notice cannot be added while an open one exists. Search, paging (25 a page) and an admin-only, confirm-first Delete policy were added to the CRM. Every edit writes a timeline note naming the fields changed (not the values).
 
 ## Open items (not blockers; asked when that step is reached)
 

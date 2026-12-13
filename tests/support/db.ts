@@ -1,6 +1,8 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { Client } from "pg";
+import { Client, types } from "pg";
+
+types.setTypeParser(1082, (v: string) => v); // dates as plain strings, same as the app
 
 const ROOT = join(__dirname, "..", "..");
 export const PG_PORT = Number(process.env.PP_PGPORT ?? 54329);
@@ -49,6 +51,21 @@ export async function asUser<T>(c: Client, userId: string, fn: () => Promise<T>)
     await c.query("select set_config('request.jwt.claim.sub', $1, true)", [userId]);
     const r = await fn();
     await c.query("rollback");
+    return r;
+  } catch (e) {
+    await c.query("rollback");
+    throw e;
+  }
+}
+
+/** Like asUser, but COMMITS. Used to set up shared test data through the real app functions. */
+export async function asUserCommit<T>(c: Client, userId: string, fn: () => Promise<T>): Promise<T> {
+  await c.query("begin");
+  try {
+    await c.query("set local role authenticated");
+    await c.query("select set_config('request.jwt.claim.sub', $1, true)", [userId]);
+    const r = await fn();
+    await c.query("commit");
     return r;
   } catch (e) {
     await c.query("rollback");

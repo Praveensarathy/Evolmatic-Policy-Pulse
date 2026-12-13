@@ -94,6 +94,7 @@ npm run test:e2e        # browser test, see DEVELOPMENT.md for the setup
 
 | Milestone | Tests |
 |---|---|
+| 2 | 40 more tests (`tests/dates.test.ts`, `tests/crm.test.ts`: lists, add, edit, mark paid, pause, delete, other-agency blocks, history notes) and 17 browser checks (`tests/e2e/crm.e2e.mjs`: admin and rep, search, filters, reload persistence, delete confirmation, isolation, mobile). Total 82 unit/database tests. |
 | 1 | 31 database tests (`tests/db.schema.test.ts`), 11 unit tests (`tests/nav.test.ts`), 23 browser checks (`tests/e2e/foundation.e2e.mjs`) |
 
 Covered so far: T-X1 (agency isolation, every table), T-X2 (roles and screens), T-X3 (disabled user and agency), plus migration repeatability, unique key on notifications, safe-mode default, default templates.
