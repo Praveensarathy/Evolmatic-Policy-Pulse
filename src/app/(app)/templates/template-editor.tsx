@@ -32,11 +32,11 @@ export function TemplateEditor({ kind, subject: s0, body: b0, policies }: { kind
         <input type="hidden" name="kind" value={kind} />
         <label className="block">
           <span className="mb-1 block text-sm font-medium">Subject</span>
-          <input name="subject" value={subject} onChange={(e) => setSubject(e.target.value)} required className="w-full rounded-md border border-line bg-white px-3 py-2 text-sm" />
+          <input name="subject" value={subject} onChange={(e) => setSubject(e.target.value)} required className="w-full rounded-xl border-[1.5px] border-line bg-bg px-3.5 py-2.5 transition focus:border-ink focus:bg-white focus:outline-none focus:ring-4 focus:ring-ink/10 text-sm" />
         </label>
         <label className="block">
           <span className="mb-1 block text-sm font-medium">Text</span>
-          <textarea name="body" value={body} onChange={(e) => setBody(e.target.value)} required rows={14} className="w-full rounded-md border border-line bg-white px-3 py-2 font-mono text-sm" />
+          <textarea name="body" value={body} onChange={(e) => setBody(e.target.value)} required rows={14} className="w-full rounded-xl border-[1.5px] border-line bg-bg px-3.5 py-2.5 transition focus:border-ink focus:bg-white focus:outline-none focus:ring-4 focus:ring-ink/10 font-mono text-sm" />
         </label>
         <p className="text-xs text-mute">Fields you can use: {MERGE_FIELDS.map((f) => `{{${f}}}`).join(", ")}</p>
         {problem ? <Notice kind="error">{problem}</Notice> : null}
@@ -56,7 +56,7 @@ export function TemplateEditor({ kind, subject: s0, body: b0, policies }: { kind
         {policies.length ? (
           <label className="block">
             <span className="mb-1 block text-sm font-medium">Fill with this policy</span>
-            <select value={pid} onChange={(e) => setPid(e.target.value)} className="w-full rounded-md border border-line bg-white px-3 py-2 text-sm">
+            <select value={pid} onChange={(e) => setPid(e.target.value)} className="w-full rounded-xl border-[1.5px] border-line bg-bg px-3.5 py-2.5 transition focus:border-ink focus:bg-white focus:outline-none focus:ring-4 focus:ring-ink/10 text-sm">
               {policies.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
             </select>
           </label>

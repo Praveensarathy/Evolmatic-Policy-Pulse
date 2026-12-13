@@ -40,7 +40,7 @@ export function PolicyForm({ mode, customers = [], defaults = {}, policyId, cust
         {mode === "create" && customerMode === "existing" ? (
           <label className="block max-w-md">
             <span className="mb-1 block text-sm font-medium">Customer</span>
-            <select name="customerId" required className="w-full rounded-md border border-line bg-white px-3 py-2 text-sm" defaultValue="">
+            <select name="customerId" required className="w-full rounded-xl border-[1.5px] border-line bg-bg px-3.5 py-2.5 transition focus:border-ink focus:bg-white focus:outline-none focus:ring-4 focus:ring-ink/10 text-sm" defaultValue="">
               <option value="" disabled>Choose a customer</option>
               {customers.map((c) => <option key={c.id} value={c.id}>{c.last_name}, {c.first_name}{c.email ? ` (${c.email})` : ""}</option>)}
             </select>
@@ -69,7 +69,7 @@ export function PolicyForm({ mode, customers = [], defaults = {}, policyId, cust
           <Field label="Policy number" name="policyNo" defaultValue={defaults.policyNo} autoComplete="off" />
           <label className="block">
             <span className="mb-1 block text-sm font-medium">Type</span>
-            <select name="type" required defaultValue={defaults.type ?? "auto"} className="w-full rounded-md border border-line bg-white px-3 py-2 text-sm">
+            <select name="type" required defaultValue={defaults.type ?? "auto"} className="w-full rounded-xl border-[1.5px] border-line bg-bg px-3.5 py-2.5 transition focus:border-ink focus:bg-white focus:outline-none focus:ring-4 focus:ring-ink/10 text-sm">
               <option value="auto">Auto</option>
               <option value="home">Home</option>
             </select>

@@ -32,7 +32,7 @@ export function CreateUserForm({ agencyId }: { agencyId: string }) {
       <Field label="Email" name="email" type="email" autoComplete="off" />
       <label className="block">
         <span className="mb-1 block text-sm font-medium">Role</span>
-        <select name="role" className="w-full rounded-md border border-line bg-white px-3 py-2 text-sm" defaultValue="csr">
+        <select name="role" className="w-full rounded-xl border-[1.5px] border-line bg-bg px-3.5 py-2.5 transition focus:border-ink focus:bg-white focus:outline-none focus:ring-4 focus:ring-ink/10 text-sm" defaultValue="csr">
           <option value="csr">Customer service rep</option>
           <option value="admin">Agency admin</option>
         </select>

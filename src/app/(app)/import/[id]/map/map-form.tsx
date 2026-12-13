@@ -27,7 +27,7 @@ export function MapForm({ batchId, header, fields, initial, sample }: {
       </div>
       <label className="block max-w-sm">
         <span className="mb-1 block text-sm font-medium">Save this matching as (optional)</span>
-        <input name="saveAs" maxLength={60} placeholder="For example: Monthly export" className="w-full rounded-md border border-line bg-white px-3 py-2 text-sm" />
+        <input name="saveAs" maxLength={60} placeholder="For example: Monthly export" className="w-full rounded-xl border-[1.5px] border-line bg-bg px-3.5 py-2.5 transition focus:border-ink focus:bg-white focus:outline-none focus:ring-4 focus:ring-ink/10 text-sm" />
         <span className="mt-1 block text-xs text-mute">Next time a file has the same column names, this step is skipped.</span>
       </label>
       {state?.error ? <Notice kind="error">{state.error}</Notice> : null}
@@ -42,7 +42,7 @@ function MapRow({ f, header, initial, sample }: { f: F; header: string[]; initia
     <tr className="border-t border-line align-top">
       <td className="px-4 py-2"><label htmlFor={`map_${f.key}`} className="font-medium">{f.label}</label>{f.required ? <span className="ml-1 text-xs text-red">required</span> : <span className="ml-1 text-xs text-mute">optional</span>}</td>
       <td className="px-4 py-2">
-        <select id={`map_${f.key}`} name={`map_${f.key}`} value={chosen === null ? "" : String(chosen)} onChange={(e) => setChosen(e.target.value === "" ? null : Number(e.target.value))} className="w-full max-w-xs rounded-md border border-line bg-white px-3 py-2 text-sm">
+        <select id={`map_${f.key}`} name={`map_${f.key}`} value={chosen === null ? "" : String(chosen)} onChange={(e) => setChosen(e.target.value === "" ? null : Number(e.target.value))} className="w-full max-w-xs rounded-xl border-[1.5px] border-line bg-bg px-3.5 py-2.5 transition focus:border-ink focus:bg-white focus:outline-none focus:ring-4 focus:ring-ink/10 text-sm">
           <option value="">{f.required ? "Choose a column" : "Not in my file"}</option>
           {header.map((h, i) => <option key={i} value={i}>{h || `(column ${i + 1}, no name)`}</option>)}
         </select>

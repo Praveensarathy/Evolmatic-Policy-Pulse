@@ -1,10 +1,12 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/session";
 import { withUser } from "@/lib/db";
 import { ROLE_LABEL, screensFor } from "@/lib/nav";
 import { logout } from "../actions-auth";
 import { Button, Pill } from "@/components/ui";
+import { Brand } from "@/components/brand";
+import { NavLinks } from "@/components/nav-links";
+import { Icon } from "@/components/icons";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const r = await getSession();
@@ -19,33 +21,35 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     return q.rows[0]?.live_sending === true;
   });
 
-  const items = screensFor(s.role);
+  const items = screensFor(s.role).map((x) => ({ slug: x.slug, label: x.label }));
+  const initials = s.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
-      <nav aria-label="Screens" className="border-b border-line bg-panel md:min-h-screen md:w-60 md:border-b-0 md:border-r">
-        <div className="px-5 py-5">
-          <p className="font-serif text-xl font-semibold">PolicyPulse</p>
-          <p className="text-xs text-mute">{s.agencyName}</p>
+      <nav aria-label="Screens" className="border-b border-line bg-panel md:sticky md:top-0 md:flex md:h-screen md:w-64 md:flex-none md:flex-col md:border-b-0 md:border-r">
+        <div className="flex items-center justify-between px-5 py-5 md:block">
+          <Brand compact />
+          <p className="max-w-[10rem] truncate text-xs font-medium text-mute md:mt-3 md:max-w-none">{s.agencyName}</p>
         </div>
-        <ul className="flex flex-wrap gap-1 px-3 pb-3 md:block md:space-y-1">
-          {items.map((i) => (
-            <li key={i.slug}>
-              <Link href={`/${i.slug}`} className="block rounded-md px-3 py-2 text-sm font-medium hover:bg-white">{i.label}</Link>
-            </li>
-          ))}
-        </ul>
-        <div className="border-t border-line px-5 py-4 text-xs text-mute md:mt-6">
-          <p className="font-medium text-ink">{s.name}</p>
-          <p>{ROLE_LABEL[s.role]}</p>
-          <form action={logout} className="mt-3"><Button type="submit" variant="ghost" className="w-full">Sign out</Button></form>
+        <NavLinks items={items} />
+        <div className="hidden flex-1 md:block" />
+        <div className="hidden border-t border-line px-4 py-4 md:block">
+          <div className="flex items-center gap-3">
+            <span aria-hidden className="grid h-9 w-9 flex-none place-items-center rounded-full bg-ink text-xs font-bold text-white">{initials}</span>
+            <div className="min-w-0 text-xs">
+              <p className="truncate text-sm font-semibold text-ink">{s.name}</p>
+              <p className="text-mute">{ROLE_LABEL[s.role]}</p>
+            </div>
+          </div>
+          <form action={logout} className="mt-3"><Button type="submit" variant="ghost" className="w-full gap-2"><Icon name="signout" size={16} />Sign out</Button></form>
         </div>
+        <form action={logout} className="px-3 pb-3 md:hidden"><Button type="submit" variant="ghost" className="w-full">Sign out</Button></form>
       </nav>
-      <div className="flex-1">
-        <div className="flex items-center justify-between border-b border-line px-6 py-3 text-sm" data-testid="mode-banner">
-          <span className="text-mute">Emails to customers</span>
-          {live ? <Pill tone="green">Live: emails go to customers</Pill> : <Pill tone="amber">Safe mode: emails go only to the test inbox</Pill>}
+      <div className="min-w-0 flex-1">
+        <div className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-line bg-bg/90 px-5 py-3 text-sm backdrop-blur md:px-8" data-testid="mode-banner">
+          <span className="font-medium text-mute">Emails to customers</span>
+          {live ? <Pill tone="green"><span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-green" />Live: emails go to customers</Pill> : <Pill tone="amber"><span className="live-dot mr-1.5" />Safe mode: emails go only to the test inbox</Pill>}
         </div>
-        <main className="px-6 py-8">{children}</main>
+        <main className="app-main px-5 py-8 md:px-8 md:py-10">{children}</main>
       </div>
     </div>
   );

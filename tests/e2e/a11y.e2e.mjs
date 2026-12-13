@@ -12,6 +12,8 @@ const BASE = process.env.BASE_URL ?? "http://127.0.0.1:3100";
 const run = Date.now().toString(36);
 const ADMIN = { name: "Test Agency Admin", email: `admin-${run}@test.invalid`, pw: "test-admin-pass-12" };
 const browser = await chromium.launch();
+// Animations are switched off so the colour check never sees a half-faded element.
+const RM = { reducedMotion: "reduce" };
 const results = [];
 let step = 0;
 async function check(name, fn) {
@@ -33,7 +35,7 @@ async function axe(page) {
 }
 
 try {
-  const pctx = await browser.newContext();
+  const pctx = await browser.newContext(RM);
   const pa = await pctx.newPage();
   await login(pa, "platform@test.invalid", "test-platform-pass-1");
   await pa.waitForURL("**/admin");
@@ -46,10 +48,10 @@ try {
   await f.getByRole("button", { name: "Create agency" }).click();
   await pa.getByRole("status").waitFor();
 
-  await check("login page", async () => { const p = await (await browser.newContext()).newPage(); await p.goto(`${BASE}/login`); await axe(p); });
+  await check("login page", async () => { const p = await (await browser.newContext(RM)).newPage(); await p.goto(`${BASE}/login`); await axe(p); });
   await check("platform admin page", async () => { await pa.goto(`${BASE}/admin`); await axe(pa); });
 
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const ctx = await browser.newContext({ ...RM, viewport: { width: 1280, height: 900 } });
   const ad = await ctx.newPage();
   await login(ad, ADMIN.email, ADMIN.pw);
   await ad.waitForURL("**/today");
@@ -78,7 +80,7 @@ try {
   await check("not-found page", async () => { await ad.goto(`${BASE}/policies/00000000-0000-4000-8000-000000000000`); await axe(ad); });
 
   await check("keyboard: Tab reaches the navigation links and the sign-in form can be used without a mouse", async () => {
-    const k = await (await browser.newContext()).newPage();
+    const k = await (await browser.newContext(RM)).newPage();
     await k.goto(`${BASE}/login`);
     await k.keyboard.press("Tab");
     await k.keyboard.type(ADMIN.email);
@@ -93,7 +95,7 @@ try {
     assert.equal(outline, true, "focused element must show a focus ring");
   });
   await check("mobile 375px: screens fit and the navigation is reachable", async () => {
-    const m = await (await browser.newContext({ viewport: { width: 375, height: 800 } })).newPage();
+    const m = await (await browser.newContext({ ...RM, viewport: { width: 375, height: 800 } })).newPage();
     await login(m, ADMIN.email, ADMIN.pw);
     await m.waitForURL("**/today");
     for (const p of ["today", "policies", "invoices", "emails", "import", "templates", "settings", "reports"]) {

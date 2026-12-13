@@ -50,7 +50,7 @@ export default async function PoliciesPage({ searchParams }: { searchParams: Pro
       <form method="get" action="/policies" role="search" className="mt-4 flex max-w-md gap-2">
         {status !== "all" ? <input type="hidden" name="status" value={status} /> : null}
         <input name="q" defaultValue={q} aria-label="Search policies" placeholder="Search name, policy number or email"
-          className="w-full rounded-md border border-line bg-white px-3 py-2 text-sm" />
+          className="w-full rounded-xl border-[1.5px] border-line bg-bg px-3.5 py-2.5 transition focus:border-ink focus:bg-white focus:outline-none focus:ring-4 focus:ring-ink/10 text-sm" />
         <button type="submit" className="rounded-md border border-line px-4 py-2 text-sm font-semibold hover:bg-panel">Search</button>
       </form>
 

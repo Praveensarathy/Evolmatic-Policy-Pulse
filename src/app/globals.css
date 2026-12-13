@@ -1,18 +1,24 @@
 @import "tailwindcss";
 
-/* Look taken from source document 2: white, ink, slate/teal, amber, red, violet. */
+/* Look follows the Evolmatic brand (evolmatic.com): cream page, ink text, sand panels, orange gradient only on the
+   main button and the product name, one dark ink band, Inter Tight for headings and Inter for text. */
 :root {
-  --bg: #ffffff;
-  --ink: #10151a;
-  --mute: #4a5560;
-  --panel: #eaf0f3;
-  --line: #cdd6dc;
+  --bg: #fbf8f4;
+  --ink: #151515;
+  --mute: #5b5650;
+  --panel: #f3ede5;
+  --panel2: #e2d9ce;
+  --line: #e6ded4;
   --card: #ffffff;
-  --slate: #2e6f8e;
+  --slate: #151515;      /* selected states and primary text buttons: Evolmatic uses ink for these */
   --green: #157a4a;
   --amber: #b45309;
   --red: #c81e1e;
   --violet: #6b46c1;
+  --o1: #ff5f37;
+  --o2: #ff8a3d;
+  --oink: #c2410f;
+  --grad: linear-gradient(100deg, var(--o1), var(--o2));
 }
 
 @theme inline {
@@ -20,30 +26,75 @@
   --color-ink: var(--ink);
   --color-mute: var(--mute);
   --color-panel: var(--panel);
+  --color-panel2: var(--panel2);
   --color-line: var(--line);
   --color-slate: var(--slate);
   --color-green: var(--green);
   --color-amber: var(--amber);
   --color-red: var(--red);
   --color-violet: var(--violet);
-  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --color-oink: var(--oink);
+  --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-inter-tight), "Inter Tight", Inter, ui-sans-serif, system-ui, sans-serif;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
 }
+
+html { scroll-behavior: smooth; background: var(--bg); }
 
 body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  line-height: 1.55;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
 }
 
 h1, h2, h3 {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
+h1 { font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; }
+h2, h3 { font-weight: 700; }
 
-:focus-visible {
-  outline: 3px solid var(--slate);
-  outline-offset: 2px;
+.grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+:focus-visible { outline: 2px solid var(--oink); outline-offset: 3px; border-radius: 6px; }
+
+::selection { background: rgba(255, 138, 61, 0.3); }
+
+/* Cards lift a little when you point at them (only the ones that are links or buttons) */
+a.lift, button.lift { transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+a.lift:hover, button.lift:hover { transform: translateY(-2px); border-color: var(--ink); }
+
+/* Table rows light up under the pointer */
+tbody tr { transition: background-color 0.12s; }
+tbody tr:hover { background: rgba(243, 237, 229, 0.55); }
+
+/* Screens fade and rise in, one block after another */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+main.app-main > div > * { animation: rise 0.45s ease both; }
+main.app-main > div > *:nth-child(2) { animation-delay: 0.04s; }
+main.app-main > div > *:nth-child(3) { animation-delay: 0.08s; }
+main.app-main > div > *:nth-child(4) { animation-delay: 0.12s; }
+main.app-main > div > *:nth-child(5) { animation-delay: 0.16s; }
+main.app-main > div > *:nth-child(n+6) { animation-delay: 0.2s; }
+
+/* Live dot, as on evolmatic.com */
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255, 95, 55, 0.55); } 70%, 100% { box-shadow: 0 0 0 8px rgba(255, 95, 55, 0); } }
+.live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--o1); animation: ping 1.8s infinite; }
+
+/* Login page lifecycle animation */
+@keyframes flow-on { 0%, 12% { background: var(--panel); color: var(--ink); } 18%, 100% { background: var(--ink); color: #fff; } }
+@keyframes flow-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.life-step { animation: rise 0.6s ease both; }
+.life-bar > i { display: block; height: 100%; width: 100%; transform-origin: left; background: var(--grad); animation: flow-line 5s ease-out infinite; }
+@keyframes float-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+.float-in { animation: float-in 0.7s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
