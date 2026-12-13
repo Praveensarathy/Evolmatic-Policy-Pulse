@@ -37,7 +37,7 @@ describe("T-X2: who can open which screen (docs/PRODUCT.md section 1)", () => {
 
 describe("platform admin form checks", () => {
   const good = {
-    agencyName: "Test Agency", timezone: "America/Chicago", phone: "", replyTo: "",
+    agencyName: "Test Agency", phone: "", replyTo: "",
     adminName: "Test Admin", adminEmail: "Admin@Test.Invalid", adminPassword: "long-enough-pass",
   };
 
@@ -48,7 +48,6 @@ describe("platform admin form checks", () => {
   });
 
   it("rejects an unknown time zone, a short password and a bad email", () => {
-    expect(createAgencySchema.safeParse({ ...good, timezone: "Mars/Base" }).success).toBe(false);
     expect(createAgencySchema.safeParse({ ...good, adminPassword: "short" }).success).toBe(false);
     expect(createAgencySchema.safeParse({ ...good, adminEmail: "not-an-email" }).success).toBe(false);
   });

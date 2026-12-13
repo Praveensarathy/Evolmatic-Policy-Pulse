@@ -48,7 +48,6 @@ try {
   await check("set-up: platform admin creates an agency with a rep", async () => {
     const f = pa.getByRole("form", { name: "Create an agency" });
     await f.getByLabel("Agency name").fill(AGENCY);
-    await f.getByLabel("Time zone").fill("America/Chicago");
     await f.getByLabel("Phone (shown in emails)").fill("(000) 000-0000");
     await f.getByLabel("First admin: name").fill(ADMIN.name);
     await f.getByLabel("First admin: email").fill(ADMIN.email);
@@ -197,7 +196,6 @@ try {
     await pa.goto(`${BASE}/admin`);
     const f = pa.getByRole("form", { name: "Create an agency" });
     await f.getByLabel("Agency name").fill(other);
-    await f.getByLabel("Time zone").fill("America/New_York");
     await f.getByLabel("Phone (shown in emails)").fill("(000) 000-0001");
     await f.getByLabel("First admin: name").fill("Test Other Admin");
     await f.getByLabel("First admin: email").fill(o.email);

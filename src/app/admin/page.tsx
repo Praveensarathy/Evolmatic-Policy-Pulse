@@ -22,7 +22,7 @@ export default async function AdminHome() {
         <div className="mt-5 overflow-x-auto rounded-md border border-line">
           <table className="w-full text-left text-sm">
             <thead className="bg-panel text-xs uppercase tracking-wide text-mute">
-              <tr><th className="px-4 py-2">Agency</th><th className="px-4 py-2">Time zone</th><th className="px-4 py-2">Users</th><th className="px-4 py-2">Emails</th><th className="px-4 py-2">Access</th></tr>
+              <tr><th className="px-4 py-2">Agency</th><th className="px-4 py-2">Users</th><th className="px-4 py-2">Emails</th><th className="px-4 py-2">Access</th></tr>
             </thead>
             <tbody>
               {agencies.length === 0 ? (
@@ -30,7 +30,6 @@ export default async function AdminHome() {
               ) : agencies.map((a) => (
                 <tr key={a.id} className="border-t border-line">
                   <td className="px-4 py-2 font-medium"><Link className="text-slate underline" href={`/admin/agencies/${a.id}`}>{a.name}</Link></td>
-                  <td className="px-4 py-2">{a.timezone}</td>
                   <td className="px-4 py-2">{a.users}</td>
                   <td className="px-4 py-2">{a.live_sending ? <Pill tone="green">Live</Pill> : <Pill tone="amber">Safe mode</Pill>}</td>
                   <td className="px-4 py-2">{a.active ? <Pill tone="green">Active</Pill> : <Pill tone="red">Disabled</Pill>}</td>

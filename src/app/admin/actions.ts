@@ -32,8 +32,8 @@ export async function createAgency(_p: FormState, f: FormData): Promise<FormStat
   try {
     await withService(async (c) => {
       const a = await c.query(
-        "insert into policypulse.agencies (name, timezone, phone, reply_to_email) values ($1,$2,$3,$4) returning id",
-        [d.agencyName, d.timezone, d.phone || null, d.replyTo || null],
+        "insert into policypulse.agencies (name, phone, reply_to_email) values ($1,$2,$3) returning id",
+        [d.agencyName, d.phone || null, d.replyTo || null],
       );
       await c.query(
         "insert into policypulse.users (id, agency_id, name, email, role) values ($1,$2,$3,$4,'admin')",

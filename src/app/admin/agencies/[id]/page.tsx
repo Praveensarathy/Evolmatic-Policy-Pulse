@@ -29,7 +29,7 @@ export default async function AgencyPage({ params }: { params: Promise<{ id: str
       <div>
         <Link href="/admin" className="text-sm text-slate underline">All agencies</Link>
         <h1 className="mt-2 text-3xl">{agency.name}</h1>
-        <p className="mt-1 text-mute">{agency.timezone}{agency.phone ? ` · ${agency.phone}` : ""}{agency.reply_to_email ? ` · replies to ${agency.reply_to_email}` : ""}</p>
+        <p className="mt-1 text-mute">{[agency.phone, agency.reply_to_email ? `replies to ${agency.reply_to_email}` : null].filter(Boolean).join(" · ")}</p>
         <div className="mt-3 flex flex-wrap items-center gap-3">
           {agency.active ? <Pill tone="green">Active</Pill> : <Pill tone="red">Disabled</Pill>}
           {agency.live_sending ? <Pill tone="green">Live sending</Pill> : <Pill tone="amber">Safe mode</Pill>}

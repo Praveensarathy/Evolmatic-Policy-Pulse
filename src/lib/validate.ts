@@ -14,7 +14,6 @@ const password = z.string().min(10, "The password needs at least 10 characters."
 
 export const createAgencySchema = z.object({
   agencyName: z.string().trim().min(2, "Enter the agency name.").max(120),
-  timezone: z.string().trim().refine(isValidTimezone, "Unknown time zone. Use a name like America/Chicago."),
   phone: z.string().trim().max(40).optional(),
   replyTo: z.union([email, z.literal("")]).optional(),
   adminName: z.string().trim().min(2, "Enter the admin's name.").max(120),

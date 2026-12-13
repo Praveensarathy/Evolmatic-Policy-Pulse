@@ -62,7 +62,6 @@ try {
   await check("platform admin creates an agency and its first admin", async () => {
     const f = pa.getByRole("form", { name: "Create an agency" });
     await f.getByLabel("Agency name").fill(AGENCY);
-    await f.getByLabel("Time zone").fill("America/Chicago");
     await f.getByLabel("Phone (shown in emails)").fill("(000) 000-0000");
     await f.getByLabel("First admin: name").fill(ADMIN.name);
     await f.getByLabel("First admin: email").fill(ADMIN.email);
@@ -76,17 +75,6 @@ try {
     const row = pa.getByRole("row", { name: new RegExp(AGENCY) });
     assert.match(await row.innerText(), /Safe mode/);
     assert.match(await row.innerText(), /Active/);
-  });
-  await check("a bad time zone is rejected with a clear message", async () => {
-    const f = pa.getByRole("form", { name: "Create an agency" });
-    await f.getByLabel("Agency name").fill("Test Bad Zone");
-    await f.getByLabel("Time zone").fill("Mars/Base");
-    await f.getByLabel("First admin: name").fill("Test X");
-    await f.getByLabel("First admin: email").fill(`x-${run}@test.invalid`);
-    await f.getByLabel("First admin: password").fill("test-x-pass-12345");
-    await f.getByRole("button", { name: "Create agency" }).click();
-    await pa.locator("main [role=alert]").first().waitFor();
-    assert.match(await pa.locator("main [role=alert]").first().innerText(), /Unknown time zone/);
   });
   await check("platform admin adds a customer service rep to the agency", async () => {
     await pa.reload();

@@ -9,7 +9,6 @@ export function CreateAgencyForm() {
   return (
     <form action={action} className="grid gap-4 md:grid-cols-2" aria-label="Create an agency">
       <Field label="Agency name" name="agencyName" />
-      <Field label="Time zone" name="timezone" hint="For example America/Chicago. All dates and run times use it." />
       <Field label="Phone (shown in emails)" name="phone" required={false} />
       <Field label="Reply-to email (customer replies go here)" name="replyTo" type="email" required={false} />
       <Field label="First admin: name" name="adminName" />
