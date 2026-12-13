@@ -20,7 +20,7 @@ Update this table at the end of every milestone and commit it.
 | 7 | The daily engine | Review | 2026-12-13 |
 | 8 | Dashboard, Emails and Reports | Review | 2026-12-13 |
 | 9 | Hardening: edge cases and security | Review | 2026-12-13 |
-| 10 | Polish, deploy and handover | Not started | |
+| 10 | Polish, deploy and handover | Review (owner steps remain) | 2026-12-13 |
 
 Effort is a rough estimate in build sessions. The owner's review time is extra.
 Source document 3 planned 15 working days for one developer; the day numbers below map to it.
@@ -146,19 +146,21 @@ Build:
 
 From document 3, updated for the owner's decisions:
 
-- [ ] A NOC is found and the heads-up email is sent
-- [ ] Reminders go out on the agency's chosen days, once each
-- [ ] A paid invoice always stops further reminders and gives Renewed
-- [ ] An unpaid policy becomes Cancelled at end of day and the email is sent
-- [ ] A late payment on a cancelled policy gives Reinstated
-- [ ] Every email is in the log with full text and time
-- [ ] Staff can pause reminders, mark invoices paid and approve emails
-- [ ] Admin can edit templates and reminder days
-- [ ] An agency can import its own Excel sheet, with column mapping and a check step
-- [ ] Each agency sees only its own data, and the platform admin can enable or disable agencies
-- [ ] Safe mode is the default, and live sending is a deliberate switch
-- [ ] The dashboard shows next follow-ups and past follow-ups
-- [ ] Unit tests pass and the README lets someone else run the product
+- [x] A NOC is found and the heads-up email is sent (engine.test.ts (sent to the test inbox in safe mode))
+- [x] Reminders go out on the agency's chosen days, once each (engine.test.ts)
+- [x] A paid invoice always stops further reminders and gives Renewed (engine.test.ts RENEWED)
+- [x] An unpaid policy becomes Cancelled at end of day and the email is sent (engine.test.ts CANCELLED)
+- [x] A late payment on a cancelled policy gives Reinstated (engine.test.ts REINSTATED)
+- [x] Every email is in the log with full text and time (emails.e2e.mjs)
+- [x] Staff can pause reminders, mark invoices paid and approve emails (crm.e2e.mjs, dashboard.e2e.mjs)
+- [x] Admin can edit templates and reminder days (templates-settings.e2e.mjs)
+- [x] An agency can import its own Excel sheet, with column mapping and a check step (import.e2e.mjs)
+- [x] Each agency sees only its own data, and the platform admin can enable or disable agencies (db.schema.test.ts, foundation.e2e.mjs)
+- [x] Safe mode is the default, and live sending is a deliberate switch (templates.test.ts, templates-settings.e2e.mjs)
+- [x] The dashboard shows next follow-ups and past follow-ups (dashboard.test.ts, dashboard.e2e.mjs)
+- [x] Unit tests pass and the README lets someone else run the product (238 tests pass; README.md and docs/DEPLOYMENT.md written (not yet tried by another person))
+
+**Not proven yet (needs the owner):** a real email arriving in a real inbox and not in spam (Milestone 6 needs the test inbox, sending domain and Resend approval); the hosted preview signing in to the shared database (not testable from the build environment); the hourly scheduler (needs `CRON_SECRET`, the GitHub secrets and a merge to the default branch).
 
 ## Risks
 
