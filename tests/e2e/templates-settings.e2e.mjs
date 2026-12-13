@@ -118,7 +118,7 @@ try {
     assert.equal(await ad.locator("textarea[name=body]").inputValue(), "short");
   });
 
-  await check("settings: details, reminders and test inbox save and persist", async () => {
+  await check("settings: details, reminders and review inbox save and persist", async () => {
     await ad.goto(`${BASE}/settings`);
     assert.equal(await ad.locator("main").getByText(/time ?zone/i).count(), 0, "no time zone on the screen");
     const d = ad.getByRole("form", { name: "Agency details" });
@@ -134,7 +134,7 @@ try {
     await r.getByRole("button", { name: "Save reminders" }).click();
     await r.getByRole("status").waitFor();
     const s = ad.getByRole("form", { name: "Sending" });
-    await s.getByLabel("Test inbox").fill("inbox@test.invalid");
+    await s.getByLabel("Review inbox").fill("inbox@test.invalid");
     await s.getByRole("button", { name: "Save sending" }).click();
     await s.getByRole("status").waitFor();
     await ad.reload();
@@ -144,7 +144,7 @@ try {
     assert.equal(await ad.getByLabel("1 day", { exact: true }).isChecked(), false);
     assert.equal(await ad.getByLabel(/Send a heads-up/).isChecked(), false);
     assert.equal(await ad.getByLabel(/Ask me before/).isChecked(), true);
-    assert.equal(await ad.getByLabel("Test inbox").inputValue(), "inbox@test.invalid");
+    assert.equal(await ad.getByLabel("Review inbox").inputValue(), "inbox@test.invalid");
     await shot(ad, "settings");
   });
   await check("settings: at least one reminder day is required", async () => {
@@ -182,7 +182,7 @@ try {
     assert.match(t, /Live sending switched ON/);
     assert.match(t, /Live sending switched OFF/);
     assert.match(t, /Reminder rules changed/);
-    assert.match(t, /Test inbox changed/);
+    assert.match(t, /Review inbox changed/);
     const d = ad.getByRole("form", { name: "Agency details" });
     await d.getByLabel("Agency phone").fill("");
     await d.getByRole("button", { name: "Save details" }).click();

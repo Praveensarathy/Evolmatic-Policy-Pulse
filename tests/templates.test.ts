@@ -66,7 +66,7 @@ describe("settings forms", () => {
     expect(reminderSchema.safeParse({ days: ["4"], headsUp: true, requireApproval: false }).success).toBe(false);
     expect(reminderSchema.parse({ days: ["7", "1"], headsUp: true, requireApproval: false }).days).toEqual([7, 1]);
   });
-  it("checks the test inbox address", () => {
+  it("checks the review inbox address", () => {
     expect(sendingSchema.safeParse({ live: false, confirmLive: false, testInbox: "bad" }).success).toBe(false);
     expect(sendingSchema.parse({ live: false, confirmLive: false, testInbox: "" }).testInbox).toBeUndefined();
   });

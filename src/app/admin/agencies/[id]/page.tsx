@@ -43,7 +43,7 @@ export default async function AgencyPage({ params }: { params: Promise<{ id: str
 
       <section>
         <h2 className="text-2xl">Email sending</h2>
-        <p className="mt-2 max-w-2xl text-mute">In safe mode every email is written and logged but sent only to the agency&apos;s test inbox. The agency admin can also change this in their Settings.</p>
+        <p className="mt-2 max-w-2xl text-mute">In safe mode every email is written and logged but sent only to the agency&apos;s review inbox. The agency admin can also change this in their Settings.</p>
         <form action={setLiveSending} className="mt-4 flex flex-wrap items-center gap-4">
           <input type="hidden" name="agencyId" value={agency.id} />
           {agency.live_sending ? (

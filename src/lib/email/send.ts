@@ -1,5 +1,5 @@
 // The send function (Milestone 6). Writes every email to `notifications` first, then sends it.
-//  - Safe mode: sent only to the agency's test inbox; the customer's real address stays in the log.
+//  - Safe mode: sent only to the agency's review inbox; the customer's real address stays in the log.
 //  - Retry once, then failed. The notification id is the idempotency key, so a retry cannot double-send.
 //  - The unique key (notice, kind, reminder day) makes a duplicate impossible.
 // Takes a database client with enough rights to write notifications (the daily engine's service role).
@@ -76,10 +76,10 @@ export async function transmit(q: Q, sender: Sender, id: string): Promise<Outcom
 
   const live: boolean = n.live_sending;
   const recipient: string | null = live ? n.to_email : n.test_inbox_email;
-  if (!recipient) return finish(q, id, "skipped", null, null, "Safe mode: no test inbox is set, so nothing was sent");
+  if (!recipient) return finish(q, id, "skipped", null, null, "Safe mode: no review inbox is set, so nothing was sent");
   if (!sender) return finish(q, id, "failed", recipient, null, "The email service is not set up yet (no API key or sending address on the server)");
 
-  // In safe mode the test inbox shows who the email would really have gone to.
+  // In safe mode the review inbox shows who the email would really have gone to.
   const text = live ? n.body : `[SAFE MODE] This would have gone to ${n.to_email}.\n\n${n.body}`;
   const subject = live ? n.subject : `[Safe mode] ${n.subject}`;
   let lastError = "";

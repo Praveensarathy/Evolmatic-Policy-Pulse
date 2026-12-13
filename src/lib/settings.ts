@@ -78,7 +78,7 @@ export async function updateSending(q: Q, agencyId: string, i: z.infer<typeof se
   const r = await q.query("update policypulse.agency_settings set live_sending=$2, test_inbox_email=$3 where agency_id=$1", [agencyId, i.live, i.testInbox ?? null]);
   if (!r.rowCount) throw new CrmError("Only an agency admin can change these settings.");
   if (i.live !== cur.live_sending) await audit(q, agencyId, i.live ? "Live sending switched ON" : "Live sending switched OFF", i.live ? "Emails now go to customers" : "Back to safe mode");
-  if ((i.testInbox ?? null) !== cur.test_inbox_email) await audit(q, agencyId, "Test inbox changed", i.testInbox ?? "removed");
+  if ((i.testInbox ?? null) !== cur.test_inbox_email) await audit(q, agencyId, "Review inbox changed", i.testInbox ?? "removed");
 }
 
 export async function listTemplates(q: Q, agencyId: string): Promise<TemplateRow[]> {

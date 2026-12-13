@@ -48,9 +48,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <div className="min-w-0 flex-1">
         <div className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-line bg-bg/90 px-5 py-3 text-sm backdrop-blur md:px-8" data-testid="mode-banner">
           <span className="font-medium text-mute">Emails to customers</span>
-          {live ? <Pill tone="green"><span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-green" />Live: emails go to customers</Pill> : <Pill tone="amber"><span className="live-dot mr-1.5" />Safe mode: emails go only to the test inbox</Pill>}
+          {live ? <Pill tone="green"><span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-green" />Live: emails go to customers</Pill> : <Pill tone="amber"><span className="live-dot mr-1.5" />Safe mode: emails go only to the review inbox</Pill>}
         </div>
         <main className="app-main px-5 py-8 md:px-8 md:py-10">{children}</main>
+        <footer className="border-t border-line px-5 py-5 text-xs text-mute md:px-8">&copy; 2026 Evolmatic. PolicyPulse is a product of Evolmatic. Policy data stays inside your agency.</footer>
       </div>
     </div>
   );

@@ -34,7 +34,7 @@ export default async function EmailsPage({ searchParams }: { searchParams: Promi
     <div className="max-w-5xl space-y-4">
       <div>
         <h1 className="text-3xl">Emails</h1>
-        <p className="mt-1 text-mute">Every email PolicyPulse wrote, newest first. In safe mode the email goes to your test inbox and the customer&apos;s real address is shown here. The 100 most recent are listed.</p>
+        <p className="mt-1 text-mute">Every email PolicyPulse wrote, newest first. In safe mode the email goes to your review inbox and the customer&apos;s real address is shown here. The 100 most recent are listed.</p>
       </div>
       {s.role === "admin" ? (
         <section className="rounded-md border border-line p-4">
@@ -63,7 +63,7 @@ export default async function EmailsPage({ searchParams }: { searchParams: Promi
                 </summary>
                 <dl className="mt-3 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[10rem_1fr]">
                   <dt className="text-mute">Customer address</dt><dd>{r.to_email ?? "none"}</dd>
-                  <dt className="text-mute">Actually sent to</dt><dd>{r.sent_to_email ?? "not sent"}{r.sent_to_email && r.sent_to_email !== r.to_email ? " (safe mode: test inbox)" : ""}</dd>
+                  <dt className="text-mute">Actually sent to</dt><dd>{r.sent_to_email ?? "not sent"}{r.sent_to_email && r.sent_to_email !== r.to_email ? " (safe mode: review inbox)" : ""}</dd>
                   {r.error ? <><dt className="text-red">Problem</dt><dd className="text-red">{r.error}</dd></> : null}
                   <dt className="text-mute">Subject</dt><dd className="font-semibold">{r.subject}</dd>
                 </dl>

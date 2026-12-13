@@ -69,7 +69,7 @@ function TestEmail({ disabledReason }: { disabledReason?: string }) {
   return (
     <div className="mt-4 border-t border-line pt-4">
       <Button type="button" variant="ghost" disabled={pending || !!disabledReason} onClick={() => start(async () => setMsg((await sendTestEmailAction()) ?? {}))}>
-        {pending ? "Sending..." : "Send a test email to the test inbox"}
+        {pending ? "Sending..." : "Send a check email to the review inbox"}
       </Button>
       {disabledReason ? <p className="mt-1 text-xs text-mute">{disabledReason}</p> : null}
       <div className="mt-2" aria-live="polite" data-testid="test-email-result">
@@ -84,7 +84,7 @@ export function SendingForm({ live, testInbox }: { live: boolean; testInbox: str
   const [on, setOn] = useState(live);
   return (
     <Box id="sending" title="Sending" action={saveSendingAction} label="Save sending"
-      intro="Safe mode: emails are written to the log and sent only to the test inbox, never to customers. Live: emails go to customers.">
+      intro="Safe mode: emails are written to the log and sent only to the review inbox, never to customers. Live: emails go to customers.">
       <p className="text-sm">Right now: <b>{live ? "Live sending is ON" : "Safe mode (nothing goes to customers)"}</b></p>
       <label className="flex items-start gap-2 text-sm">
         <input type="checkbox" name="live" checked={on} onChange={(e) => setOn(e.target.checked)} className="mt-1" />
@@ -96,8 +96,8 @@ export function SendingForm({ live, testInbox }: { live: boolean; testInbox: str
           <span>I understand that when live sending is on, real emails will go to customers.</span>
         </label>
       ) : null}
-      <Field label="Test inbox" name="testInbox" type="email" required={false} defaultValue={testInbox} hint="In safe mode, emails go here instead of to customers." />
-      <TestEmail disabledReason={testInbox ? undefined : "Save a test inbox address first."} />
+      <Field label="Review inbox" name="testInbox" type="email" required={false} defaultValue={testInbox} hint="In safe mode, emails go here instead of to customers." />
+      <TestEmail disabledReason={testInbox ? undefined : "Save a review inbox address first."} />
     </Box>
   );
 }

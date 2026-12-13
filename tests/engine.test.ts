@@ -41,7 +41,7 @@ beforeAll(async () => { c = await createFreshDb(DB); await applyMigrations(c); }
 afterAll(async () => { await c.end(); await dropDb(DB); });
 
 describe("morning check", () => {
-  it("a new notice: Active -> NOC issued, history row by the system, heads-up sent to the test inbox (safe mode)", async () => {
+  it("a new notice: Active -> NOC issued, history row by the system, heads-up sent to the review inbox (safe mode)", async () => {
     const w = await world(); const f = new Fake();
     const r = await morning(w, f, "2030-06-20");
     expect(r.errors).toEqual([]);
@@ -198,7 +198,7 @@ describe("evening check", () => {
 });
 
 describe("safety", () => {
-  it("live mode sends to the customer, safe mode only to the test inbox", async () => {
+  it("live mode sends to the customer, safe mode only to the review inbox", async () => {
     const live = await world({ live: true }); const safe = await world(); const f = new Fake();
     await morning(live, f, "2030-06-20"); await morning(safe, f, "2030-06-20");
     expect(f.sent).toHaveLength(2);

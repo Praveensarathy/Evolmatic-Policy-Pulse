@@ -51,7 +51,7 @@ describe("send function", () => {
   });
   afterAll(async () => { await c.end(); await dropDb(DB); });
 
-  it("safe mode: goes only to the test inbox, real address kept in the log, safe-mode marking in the text", async () => {
+  it("safe mode: goes only to the review inbox, real address kept in the log, safe-mode marking in the text", async () => {
     await setMode(false, "inbox@test.invalid");
     const f = new Fake();
     const r = await deliver(c, mk(f), await input());
@@ -66,13 +66,13 @@ describe("send function", () => {
     expect(saved.subject).toBe("Reminder Testa"); // the log keeps the clean text
     expect(saved.sent_at).not.toBeNull();
   });
-  it("safe mode with no test inbox: nothing is sent, logged as skipped", async () => {
+  it("safe mode with no review inbox: nothing is sent, logged as skipped", async () => {
     await setMode(false, null);
     const f = new Fake();
     const r = await deliver(c, mk(f), await input());
     expect(r.outcome).toBe("skipped");
     expect(f.calls).toBe(0);
-    expect((await row((r as { id: string }).id)).error).toMatch(/no test inbox/);
+    expect((await row((r as { id: string }).id)).error).toMatch(/no review inbox/);
   });
   it("live: goes to the customer, plain subject and text", async () => {
     await setMode(true, "inbox@test.invalid");

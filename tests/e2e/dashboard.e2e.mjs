@@ -110,10 +110,10 @@ try {
     assert.match(await rows.nth(2).innerText(), /Testb Later[\s\S]*20 days/);
   });
   await check("sends that failed (email service not set up) show in Needs attention and Latest emails", async () => {
-    // safe mode with a test inbox but no service: the sends fail. Set the inbox, reset the log rows, run again.
+    // safe mode with a review inbox but no service: the sends fail. Set the inbox, reset the log rows, run again.
     await ad.goto(`${BASE}/settings`);
     const s = ad.getByRole("form", { name: "Sending" });
-    await s.getByLabel("Test inbox").fill("inbox@test.invalid");
+    await s.getByLabel("Review inbox").fill("inbox@test.invalid");
     await s.getByRole("button", { name: "Save sending" }).click();
     await s.getByRole("status").waitFor();
     sql(`delete from policypulse.notifications where agency_id=(select id from policypulse.agencies where name='${AGENCY}')`);

@@ -1,4 +1,4 @@
-// End-to-end check of Milestone 6 (email log and test email). All names/emails are TEST DATA.
+// End-to-end check of Milestone 6 (email log and check email). All names/emails are TEST DATA.
 // Rows are written straight into the local test database, as the daily check will do later.
 //   BASE_URL=http://127.0.0.1:3100 SHOTS=/some/dir node tests/e2e/emails.e2e.mjs
 import { createRequire } from "node:module";
@@ -103,7 +103,7 @@ try {
     await ad.locator("li[data-state=failed] summary").click();
     const t = await ad.locator("li[data-state=failed]").innerText();
     assert.match(t, /Customer address\s*mailer@test\.invalid/);
-    assert.match(t, /Actually sent to\s*inbox@test\.invalid \(safe mode: test inbox\)/);
+    assert.match(t, /Actually sent to\s*inbox@test\.invalid \(safe mode: review inbox\)/);
     assert.match(t, /boom \(tried twice\)/);
     assert.match(t, /full text/);
     await shot(ad, "emails");
@@ -115,15 +115,15 @@ try {
     await rp.goto(`${BASE}/emails`);
     assert.equal(await rp.locator("li[data-state]").count(), 3);
   });
-  await check("settings: test email needs a saved test inbox, then reports honestly that the service is not set up", async () => {
+  await check("settings: check email needs a saved review inbox, then reports honestly that the service is not set up", async () => {
     await ad.goto(`${BASE}/settings`);
     const s = ad.getByRole("form", { name: "Sending" });
-    assert.equal(await s.getByRole("button", { name: /test email/ }).isDisabled(), true);
-    await s.getByLabel("Test inbox").fill("inbox@test.invalid");
+    assert.equal(await s.getByRole("button", { name: /check email/ }).isDisabled(), true);
+    await s.getByLabel("Review inbox").fill("inbox@test.invalid");
     await s.getByRole("button", { name: "Save sending" }).click();
     await s.getByRole("status").waitFor();
     await ad.reload();
-    await ad.getByRole("button", { name: /Send a test email/ }).click();
+    await ad.getByRole("button", { name: /Send a check email/ }).click();
     await ad.getByTestId("test-email-result").getByRole("alert").waitFor();
     assert.match(await ad.getByTestId("test-email-result").innerText(), /not set up on the server/);
   });

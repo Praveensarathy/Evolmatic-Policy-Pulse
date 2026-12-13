@@ -95,7 +95,7 @@ describe("settings change log", () => {
   });
   afterAll(async () => { await c.end(); await dropDb(DB); });
 
-  it("switching live sending on and off, and changing the test inbox, are logged with who did it", async () => {
+  it("switching live sending on and off, and changing the review inbox, are logged with who did it", async () => {
     await c.query("begin"); await c.query("set local role authenticated"); await c.query("select set_config('request.jwt.claim.sub', $1, true)", [ids.admin]);
     await updateSending(c, ids.a, sendingSchema.parse({ live: true, confirmLive: true, testInbox: "inbox@test.invalid" }));
     await updateSending(c, ids.a, sendingSchema.parse({ live: true, confirmLive: false, testInbox: "inbox@test.invalid" })); // no change: no log
@@ -103,7 +103,7 @@ describe("settings change log", () => {
     await updateReminders(c, ids.a, reminderSchema.parse({ days: ["3", "7"], headsUp: true, requireApproval: false }));
     const log = await recentAudit(c, ids.a);
     await c.query("commit");
-    expect(log.map((l) => l.action).sort()).toEqual(["Live sending switched OFF", "Live sending switched ON", "Reminder rules changed", "Test inbox changed"].sort());
+    expect(log.map((l) => l.action).sort()).toEqual(["Live sending switched OFF", "Live sending switched ON", "Reminder rules changed", "Review inbox changed"].sort());
     expect(log.every((l) => l.who === "Test admin")).toBe(true);
     expect(log.find((l) => l.action === "Reminder rules changed")!.detail).toMatch(/Days 7, 3/);
   });
