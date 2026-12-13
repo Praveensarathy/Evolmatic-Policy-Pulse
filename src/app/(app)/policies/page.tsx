@@ -42,7 +42,7 @@ export default async function PoliciesPage({ searchParams }: { searchParams: Pro
         {chips.map(([k, label, n]) => (
           <Link key={k} href={href({ status: k, q })} aria-current={status === k ? "true" : undefined}
             className={`rounded-full border px-3 py-1 text-sm ${status === k ? "border-slate bg-slate text-white" : "border-line bg-white hover:bg-panel"}`}>
-            {label} <span className={status === k ? "opacity-80" : "text-mute"}>({n})</span>
+            {label} <span className={status === k ? "text-white" : "text-mute"}>({n})</span>
           </Link>
         ))}
       </div>

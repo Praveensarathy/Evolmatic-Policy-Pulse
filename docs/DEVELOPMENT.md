@@ -44,12 +44,14 @@ Open http://localhost:3000 and sign in as the platform admin. Create an agency t
 | `npm run dev` | Run the app with reload |
 | `npm test` | All unit and database tests (needs the local database running) |
 | `npm run typecheck` / `npx eslint .` | Type and style checks |
-| `npm run test:e2e` | Browser test of every role. Needs the stack, the gateway, a built app (`npm run build && npx next start -p 3100`) and a fresh `stack:reset` plus platform admin `platform@test.invalid` / `test-platform-pass-1`. Set `BASE_URL=http://127.0.0.1:3100`. |
+| `npm run test:e2e` | Browser test of every role. Needs the stack, the gateway, a built app (`npm run build && npx next start -p 3100`) and a fresh `stack:reset` plus platform admin `platform@test.invalid` / `test-platform-pass-1`. Set `BASE_URL=http://127.0.0.1:3100`. The other browser tests are `crm`, `import`, `templates-settings`, `emails`, `dashboard` and `a11y` in `tests/e2e/`; `emails` and `dashboard` also write rows straight into the local database with `psql` (port 54329). |
 
 ## Environment variables (see `.env.example`)
 - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`: the project address and public key.
 - `SUPABASE_SERVICE_ROLE_KEY`: server only. Creates logins and runs the platform admin page.
 - `DATABASE_URL`: Postgres connection string. Use Supabase's pooler on hosting.
+- `RESEND_API_KEY`, `EMAIL_FROM_ADDRESS`: the email service key and an address on the verified sending domain. Without them every send is logged as failed ("not set up").
+- `CRON_SECRET`: lets the hourly scheduler call `/api/cron/daily`. Without it that route stays closed.
 
 Never commit real values. `.env.local` is ignored by git.
 
@@ -58,7 +60,8 @@ Never commit real values. `.env.local` is ignored by git.
 - Migrations must be safe to run twice (`if not exists`, `drop policy if exists`). A test checks this.
 - Every new table needs `agency_id`, Row-Level Security on, and tests that prove another agency cannot read it.
 
-## Production setup checklist (done at milestone 10)
+## Production setup checklist
+The full list is in [DEPLOYMENT.md](DEPLOYMENT.md). Short version:
 1. Create the Supabase project. Run the migrations in order.
 2. Set the four environment variables on Vercel.
 3. Create the platform admin with `scripts/create-platform-admin.mjs` against the production values.
@@ -70,6 +73,6 @@ Never commit real values. `.env.local` is ignored by git.
 - The app connects with the limited database login `policypulse_app` through Supabase's connection pooler (port 6543). It is not the `postgres` superuser.
 - Settings live in Vercel (Project, Settings, Environment Variables): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `DATABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`. No secret is ever committed.
 - New database changes: add a migration file, then apply the same SQL to the hosted project (record it in `docs/ARCHITECTURE.md`).
-- Migrations applied to the hosted project so far: `core_schema`, `agency_timezone_default`, `import_flow`, `engine` (same SQL as the files in `supabase/migrations`).
+- Migrations applied to the hosted project so far: `core_schema`, `agency_timezone_default`, `import_flow`, `engine`, `audit_log` (same SQL as the files in `supabase/migrations`).
 - Test data on the hosted project is labelled (`Test Agency (demo data)`).
 - Before the first real agency: move PolicyPulse to its own Pro Supabase project (see the Decision Log).

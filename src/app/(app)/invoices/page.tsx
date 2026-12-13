@@ -28,7 +28,7 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
             className={`rounded-full border px-3 py-1 text-sm capitalize ${filter === f ? "border-slate bg-slate text-white" : "border-line bg-white hover:bg-panel"}`}>{f}</Link>
         ))}
       </div>
-      <div className="mt-5 overflow-x-auto rounded-md border border-line">
+      <div className="relative mt-5 overflow-x-auto rounded-md border border-line">
         <table className="w-full text-left text-sm">
           <thead className="bg-panel text-xs uppercase tracking-wide text-mute">
             <tr><th className="px-4 py-2">Customer</th><th className="px-4 py-2">Policy no.</th><th className="px-4 py-2">Amount</th><th className="px-4 py-2">Due</th><th className="px-4 py-2">Status</th><th className="px-4 py-2"><span className="sr-only">Action</span></th></tr>

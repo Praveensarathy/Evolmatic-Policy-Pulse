@@ -7,7 +7,7 @@ Scope: the code in this repository. Not covered: Supabase, Vercel and Resend the
 
 | # | Area | Check | Result |
 |---|---|---|---|
-| 1 | Row-Level Security | Every table has RLS on; anonymous has no rights; staff see only their own agency (31 + 14 + later tests in `db.schema.test.ts`, `crm.test.ts`, `import-db.test.ts`, `dashboard.test.ts`) | Pass |
+| 1 | Row-Level Security | Every table has RLS on; anonymous has no rights; staff see only their own agency (`db.schema.test.ts`, `crm.test.ts`, `import-db.test.ts`, `dashboard.test.ts`) | Pass |
 | 2 | Roles | A service rep cannot change templates, settings, details, import, reports or the audit log (database tests and browser tests) | Pass |
 | 3 | Every server action checks who is calling | `requireStaff` / `requireAdmin` / `requirePlatformAdmin` at the top of every action. Hiding a page is never the protection. | Pass |
 | 4 | Disabled user or agency | `getSession` checks `active` on every request, and RLS helper functions check it again in the database | Pass |
@@ -22,7 +22,7 @@ Scope: the code in this repository. Not covered: Supabase, Vercel and Resend the
 | 13 | Browser protections | `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` on every page | **Added in M9** |
 | 14 | SQL injection | Every query uses parameters; the only text-built SQL uses fixed constants | Pass |
 | 15 | Passwords and login | Handled by Supabase Auth (hashing, rate limits). One generic error message for every failed login | Pass |
-| 16 | Customer data in logs | Error text saved in `job_runs` holds the policy number and the error message only, never an email address or name | Pass |
+| 16 | Customer data in logs | Error text saved in `job_runs` holds the policy number and the error message (database or email-service text). The code adds no names or addresses, but a service error message could in theory quote one; the log is readable only by the agency admin | Pass |
 
 ## Bugs found by the review and fixed
 
