@@ -4,6 +4,8 @@ import { fmtDateTime } from "@/lib/dates";
 import { EMAIL_KIND_LABEL } from "@/lib/status";
 import { Pill } from "@/components/ui";
 import { RunCheck } from "./run-check";
+import { SendButton } from "./send-button";
+import Link from "next/link";
 
 type Row = {
   id: string; kind: string; state: "sent" | "pending" | "failed" | "skipped"; to_email: string | null; sent_to_email: string | null;
@@ -14,7 +16,9 @@ const STATE: Record<Row["state"], { label: string; tone: "green" | "amber" | "re
   sent: { label: "Sent", tone: "green" }, pending: { label: "Waiting", tone: "amber" }, failed: { label: "Failed", tone: "red" }, skipped: { label: "Skipped", tone: "slate" },
 };
 
-export default async function EmailsPage() {
+export default async function EmailsPage({ searchParams }: { searchParams: Promise<{ state?: string }> }) {
+  const { state: st0 } = await searchParams;
+  const filter = ["sent", "pending", "failed", "skipped"].includes(st0 ?? "") ? st0! : "all";
   const s = await requireStaff();
   const rows = await withUser(s.userId, async (c) =>
     (await c.query(
@@ -23,7 +27,8 @@ export default async function EmailsPage() {
          from policypulse.notifications n
          join policypulse.policies p on p.id = n.policy_id
          join policypulse.customers cu on cu.id = p.customer_id
-        order by n.created_at desc limit 100`)).rows as Row[]);
+        where ($1::text = 'all' or n.state::text = $1)
+        order by n.created_at desc limit 100`, [filter])).rows as Row[]);
 
   return (
     <div className="max-w-5xl space-y-4">
@@ -37,7 +42,13 @@ export default async function EmailsPage() {
           <RunCheck />
         </section>
       ) : null}
-      {rows.length === 0 ? <p className="rounded-md border border-line bg-panel px-3 py-2 text-sm text-mute">No emails yet. They appear here once the daily check runs.</p> : null}
+      <nav aria-label="Filter" className="flex flex-wrap gap-2 text-sm">
+        {[["all", "All"], ["pending", "Waiting"], ["failed", "Failed"], ["sent", "Sent"], ["skipped", "Skipped"]].map(([k, l]) => (
+          <Link key={k} href={k === "all" ? "/emails" : `/emails?state=${k}`} aria-current={filter === k ? "page" : undefined}
+            className={`rounded-md border px-3 py-1 font-semibold ${filter === k ? "border-slate bg-slate text-white" : "border-line hover:bg-panel"}`}>{l}</Link>
+        ))}
+      </nav>
+      {rows.length === 0 ? <p className="rounded-md border border-line bg-panel px-3 py-2 text-sm text-mute">{filter === "all" ? "No emails yet. They appear here once the daily check runs." : "No emails with this state."}</p> : null}
       <ul className="space-y-2">
         {rows.map((r) => {
           const st = STATE[r.state];
@@ -57,6 +68,7 @@ export default async function EmailsPage() {
                   <dt className="text-mute">Subject</dt><dd className="font-semibold">{r.subject}</dd>
                 </dl>
                 <p className="mt-2 whitespace-pre-wrap rounded-md bg-panel p-3 text-sm">{r.body}</p>
+                {r.state === "pending" || r.state === "failed" ? <div className="mt-3"><SendButton id={r.id} label={r.state === "pending" ? "Approve and send" : "Try again"} /></div> : null}
               </details>
             </li>
           );
