@@ -74,6 +74,19 @@ await check("mobile 375px: no sideways scroll, menu buttons usable", async () =>
   assert.equal(await m.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
   if (SHOTS) await m.screenshot({ path: `${SHOTS}/landing-mobile.png`, fullPage: false });
 });
+await check("animations (motion on): sections reveal as you scroll, numbers count up to their final value", async () => {
+  const a = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
+  await a.goto(`${BASE}/`);
+  const before = await a.locator(".reveal:not(.in)").count();
+  assert.ok(before > 5, "reveal blocks start hidden");
+  const h = await a.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < h; y += 500) { await a.evaluate((v) => window.scrollTo(0, v), y); await a.waitForTimeout(120); }
+  await a.waitForTimeout(1600);
+  assert.equal(await a.locator(".reveal:not(.in)").count(), 0, "every block revealed after scrolling");
+  assert.match(await a.locator("section[aria-label='At a glance']").innerText(), /5\s+policy statuses/);
+  assert.match(await a.locator("section[aria-label='At a glance']").innerText(), /100%/);
+  assert.ok((await a.locator(".grad-move").count()) > 0);
+});
 if (SHOTS) { await p.goto(`${BASE}/`); await p.screenshot({ path: `${SHOTS}/landing.png`, fullPage: true }); }
 console.log(results.join("\n"));
 await browser.close();

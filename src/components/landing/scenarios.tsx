@@ -23,8 +23,8 @@ export function Scenarios() {
       <div key={i} role="tabpanel" aria-live="polite" className="grid gap-4 rounded-2xl border border-line bg-white p-5 sm:p-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]" style={{ animation: "rise .35s both" }}>
         <ol className="space-y-3">
           {sc.steps.map((s, n) => (
-            <li key={n} className="flex gap-4 rounded-xl border border-line bg-bg p-4">
-              <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-navy text-sm font-bold text-white">{n + 1}</span>
+            <li key={n} className="flex gap-4 rounded-xl border border-line bg-bg p-4" style={{ animation: "rise .45s both", animationDelay: `${n * 130}ms` }}>
+              <span className="pop grid h-8 w-8 flex-none place-items-center rounded-full bg-navy text-sm font-bold text-white" style={{ animationDelay: `${n * 130 + 100}ms` }}>{n + 1}</span>
               <span className="min-w-0">
                 <span className={`inline-flex rounded-full border bg-white px-2.5 py-0.5 text-xs font-semibold ${TONE[s.status]}`}>{s.status}</span>
                 <span className="mt-1.5 block text-[15px]">{s.text}</span>
