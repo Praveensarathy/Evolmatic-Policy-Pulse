@@ -1,0 +1,93 @@
+# PolicyPulse: Testing Plan
+
+Every rule in [PRODUCT.md](PRODUCT.md) must have a test. This file maps rules to tests and says how to run them.
+Test commands are filled in at milestone 1 when the project exists.
+
+## Test types
+
+| Type | Tool | What it covers |
+|---|---|---|
+| Unit | Vitest | Dates, reminder days, status transitions, merge function, import row checks |
+| Database | Vitest against a test database | Row-Level Security, unique key on notifications, migrations run twice |
+| End to end | Playwright | Logging in per role, screens, import flow, mark paid, safe mode banner |
+| Manual (owner) | Browser | Review at the end of each milestone |
+
+## Data used in tests
+
+Test data lives **only inside the tests**, is clearly labeled as test data, and is never shipped (B6).
+All date logic uses fake "today" values passed into the functions, so there is no clock in the product (D7).
+
+## Rule to test map
+
+### Status rules (milestone 5)
+| Rule | Test |
+|---|---|
+| Active plus notice becomes NOC issued and heads-up queued | T-S1 |
+| Heads-up switch off sends no heads-up | T-S2 |
+| NOC issued on a reminder day, unpaid, sends a reminder | T-S3 |
+| NOC issued not on a reminder day sends nothing | T-S4 |
+| Paid on or before cancel date becomes Renewed | T-S5 |
+| Unpaid at end of cancel date becomes Cancelled | T-S6 |
+| Approval switch on keeps the cancel email pending | T-S7 |
+| Paid after cancellation becomes Reinstated | T-S8 |
+| Notice withdrawn returns to Active, no email | T-S9 |
+| Paused policy is skipped in both runs | T-S10 |
+
+### Edge cases (milestones 5 and 9)
+| Rule | Test |
+|---|---|
+| Customer pays on a reminder day morning, no reminder, Renewed | T-E1 |
+| Job runs twice, each email sent once | T-E2 |
+| Missed reminder days, only the most recent is sent | T-E3 |
+| No email or opted out is skipped and flagged | T-E4 |
+| Failed send retried once, then marked failed | T-E5 |
+| Cancel date changes, days left recalculated, log kept | T-E6 |
+| Two policies with notices get separate emails | T-E7 |
+| Unknown merge field blocked on save | T-E8 |
+| Missing merge value stops the send and logs an error | T-E9 |
+| Different time zones decide "today" and run times | T-E10 |
+| Month ends, year ends, leap day | T-E11 |
+
+### Safe mode (milestone 6)
+| Rule | Test |
+|---|---|
+| New agency has live sending off | T-M1 |
+| In safe mode email goes only to the test inbox, real address stays in the log | T-M2 |
+| Switching live sending on needs the confirmation | T-M3 |
+| Admin and platform admin can switch it, CSR cannot | T-M4 |
+
+### Import (milestone 3)
+| Rule | Test |
+|---|---|
+| Template file imports without mapping | T-I1 |
+| Different column names can be mapped and the mapping is remembered | T-I2 |
+| Bad rows are listed with reasons and not imported | T-I3 |
+| Nothing saved before confirm | T-I4 |
+| Same file twice creates no duplicates | T-I5 |
+| Re-upload updates by policy number | T-I6 |
+
+### Security (milestones 1 and 9)
+| Rule | Test |
+|---|---|
+| One agency cannot read another agency's rows (every table) | T-X1 |
+| CSR cannot open admin-only screens or call their actions | T-X2 |
+| Disabled agency or user cannot log in and gets no daily jobs | T-X3 |
+| Secrets are not in the repository | T-X4 |
+
+### Dashboard (milestone 8)
+| Rule | Test |
+|---|---|
+| Counters match the database for all five statuses | T-D1 |
+| Next follow-ups list the right customer, email and date | T-D2 |
+| Past follow-ups list what was sent and whether they paid | T-D3 |
+
+## How we run tests (filled in at milestone 1)
+
+```
+(commands will be added here once the project exists)
+```
+
+## When a test fails
+
+We fix the code or the rule. We never skip or delete a test to get green.
+If a rule in the documents turns out to be wrong, we change the rule in PRODUCT.md and the Decision Log first, then the test, then the code.
