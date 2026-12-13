@@ -1,24 +1,25 @@
 @import "tailwindcss";
 
-/* Look follows the Evolmatic brand (evolmatic.com): cream page, ink text, sand panels, orange gradient only on the
-   main button and the product name, one dark ink band, Inter Tight for headings and Inter for text. */
+/* PolicyPulse has its own look: an insurance-agency theme in trust blue and teal on a cool light page, deep navy bands,
+   Plus Jakarta Sans headings and Inter text. The Evolmatic logo appears as the maker credit. */
 :root {
-  --bg: #fbf8f4;
-  --ink: #151515;
-  --mute: #5b5650;
-  --panel: #f3ede5;
-  --panel2: #e2d9ce;
-  --line: #e6ded4;
+  --bg: #f4f8fc;
+  --ink: #0c1f3d;
+  --mute: #4f617a;
+  --panel: #e8f0f9;
+  --panel2: #cbd9ea;
+  --line: #d8e3f0;
   --card: #ffffff;
-  --slate: #151515;      /* selected states and primary text buttons: Evolmatic uses ink for these */
-  --green: #157a4a;
+  --navy: #0a2147;
+  --slate: #0c2a56;      /* selected states and strong text buttons */
+  --blue: #1c56c4;
+  --teal: #0b7f8c;
+  --green: #137a3f;
   --amber: #b45309;
   --red: #c81e1e;
   --violet: #6b46c1;
-  --o1: #ff5f37;
-  --o2: #ff8a3d;
-  --oink: #c2410f;
-  --grad: linear-gradient(100deg, var(--o1), var(--o2));
+  --blue: #1c56c4;       /* link colour */
+  --grad: linear-gradient(135deg, #1c56c4, #0b7f8c);
 }
 
 @theme inline {
@@ -28,14 +29,17 @@
   --color-panel: var(--panel);
   --color-panel2: var(--panel2);
   --color-line: var(--line);
+  --color-navy: var(--navy);
   --color-slate: var(--slate);
+  --color-blue: var(--blue);
+  --color-teal: var(--teal);
   --color-green: var(--green);
   --color-amber: var(--amber);
   --color-red: var(--red);
   --color-violet: var(--violet);
-  --color-oink: var(--oink);
+  --color-blue: var(--blue);
   --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-inter-tight), "Inter Tight", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
   --radius-xl: 1.25rem;
@@ -57,14 +61,14 @@ h1, h2, h3 {
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
-h1 { font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; }
+h1 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
 h2, h3 { font-weight: 700; }
 
 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-:focus-visible { outline: 2px solid var(--oink); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
 
-::selection { background: rgba(255, 138, 61, 0.3); }
+::selection { background: rgba(28, 86, 196, 0.22); }
 
 /* Cards lift a little when you point at them (only the ones that are links or buttons) */
 a.lift, button.lift { transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
@@ -72,7 +76,7 @@ a.lift:hover, button.lift:hover { transform: translateY(-2px); border-color: var
 
 /* Table rows light up under the pointer */
 tbody tr { transition: background-color 0.12s; }
-tbody tr:hover { background: rgba(243, 237, 229, 0.55); }
+tbody tr:hover { background: rgba(232, 240, 249, 0.6); }
 
 /* Screens fade and rise in, one block after another */
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -83,15 +87,19 @@ main.app-main > div > *:nth-child(4) { animation-delay: 0.12s; }
 main.app-main > div > *:nth-child(5) { animation-delay: 0.16s; }
 main.app-main > div > *:nth-child(n+6) { animation-delay: 0.2s; }
 
-/* Live dot, as on evolmatic.com */
-@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255, 95, 55, 0.55); } 70%, 100% { box-shadow: 0 0 0 8px rgba(255, 95, 55, 0); } }
-.live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--o1); animation: ping 1.8s infinite; }
+/* Live dot */
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(11, 127, 140, 0.55); } 70%, 100% { box-shadow: 0 0 0 8px rgba(11, 127, 140, 0); } }
+.live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); animation: ping 1.8s infinite; }
 
 /* Login page lifecycle animation */
 @keyframes flow-on { 0%, 12% { background: var(--panel); color: var(--ink); } 18%, 100% { background: var(--ink); color: #fff; } }
 @keyframes flow-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .life-step { animation: rise 0.6s ease both; }
-.life-bar > i { display: block; height: 100%; width: 100%; transform-origin: left; background: var(--grad); animation: flow-line 5s ease-out infinite; }
+.life-bar > i { display: block; height: 100%; width: 100%; transform-origin: left; background: linear-gradient(90deg, #5aa2ff, #2dd4bf); animation: flow-line 5s ease-out infinite; }
+@keyframes draw { 0% { stroke-dashoffset: 700; opacity: 0.2; } 45%, 75% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -700; opacity: 0.2; } }
+.pulse-path { stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 4.5s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.bob { animation: bob 5s ease-in-out infinite; }
 @keyframes float-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
 .float-in { animation: float-in 0.7s ease both; }
 

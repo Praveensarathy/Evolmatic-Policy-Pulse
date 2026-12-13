@@ -4,7 +4,7 @@ import { withUser } from "@/lib/db";
 import { ROLE_LABEL, screensFor } from "@/lib/nav";
 import { logout } from "../actions-auth";
 import { Button, Pill } from "@/components/ui";
-import { Brand } from "@/components/brand";
+import { Brand, MadeBy } from "@/components/brand";
 import { NavLinks } from "@/components/nav-links";
 import { Icon } from "@/components/icons";
 
@@ -32,9 +32,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </div>
         <NavLinks items={items} />
         <div className="hidden flex-1 md:block" />
+        <div className="hidden px-5 pb-4 md:block"><MadeBy /></div>
         <div className="hidden border-t border-line px-4 py-4 md:block">
           <div className="flex items-center gap-3">
-            <span aria-hidden className="grid h-9 w-9 flex-none place-items-center rounded-full bg-ink text-xs font-bold text-white">{initials}</span>
+            <span aria-hidden className="grid h-9 w-9 flex-none place-items-center rounded-full bg-[image:var(--grad)] text-xs font-bold text-white">{initials}</span>
             <div className="min-w-0 text-xs">
               <p className="truncate text-sm font-semibold text-ink">{s.name}</p>
               <p className="text-mute">{ROLE_LABEL[s.role]}</p>

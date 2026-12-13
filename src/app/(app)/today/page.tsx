@@ -6,11 +6,15 @@ import { todayIn, fmtDate, fmtDateTime } from "@/lib/dates";
 import { STATUSES, STATUS_LABEL, STATUS_TONE, EMAIL_KIND_LABEL } from "@/lib/status";
 import { Pill, StatusPill } from "@/components/ui";
 import { RunCheck } from "../emails/run-check";
+import { Icon } from "@/components/icons";
 
 const TEXT = { slate: "text-slate", green: "text-green", amber: "text-amber", red: "text-red", violet: "text-violet" } as const;
 function Empty({ children }: { children: React.ReactNode }) {
   return <p className="rounded-xl border border-dashed border-panel2 bg-white/60 px-4 py-6 text-sm text-mute">{children}</p>;
 }
+const SOFT = { slate: "bg-panel text-navy", green: "bg-green/10 text-green", amber: "bg-amber/10 text-amber", red: "bg-red/10 text-red", violet: "bg-violet/10 text-violet" } as const;
+const BAR = { slate: "bg-navy", green: "bg-green", amber: "bg-amber", red: "bg-red", violet: "bg-violet" } as const;
+const ICON = { active: "shield", noc_issued: "shield-alert", renewed: "shield-check", cancelled: "shield-x", reinstated: "shield-refresh" } as const;
 const STATE_TONE = { sent: "green", pending: "amber", failed: "red", skipped: "slate" } as const;
 
 export default async function TodayPage() {
@@ -20,39 +24,46 @@ export default async function TodayPage() {
   const endsIn = (n: number | null) => (n === null ? "-" : n < 0 ? `${-n} ${-n === 1 ? "day" : "days"} ago` : n === 0 ? "today" : `${n} ${n === 1 ? "day" : "days"}`);
 
   const attentionCount = d.attention.length;
-  const BORDER = { slate: "shadow-[inset_0_4px_0_0_var(--slate)]", green: "shadow-[inset_0_4px_0_0_var(--green)]", amber: "shadow-[inset_0_4px_0_0_var(--amber)]", red: "shadow-[inset_0_4px_0_0_var(--red)]", violet: "shadow-[inset_0_4px_0_0_var(--violet)]" } as const;
+  const total = Math.max(1, Object.values(d.counts).reduce((x, y) => x + y, 0));
 
   return (
     <div className="max-w-6xl space-y-8">
-      <section aria-label="Summary" className="relative overflow-hidden rounded-2xl bg-ink px-6 py-7 text-[#fbf8f4] sm:px-9 sm:py-9">
-        <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(40% 70% at 90% 0%, rgba(255,138,61,.28), transparent 70%), radial-gradient(30% 60% at 0% 100%, rgba(255,95,55,.16), transparent 70%)" }} />
+      <section aria-label="Summary" className="relative overflow-hidden rounded-2xl bg-navy px-6 py-7 text-white sm:px-9 sm:py-9">
+        <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(45% 80% at 95% 0%, rgba(45,212,191,.28), transparent 70%), radial-gradient(40% 70% at 0% 100%, rgba(59,130,246,.30), transparent 70%)" }} />
+        <svg className="pointer-events-none absolute -right-4 bottom-2 hidden h-28 w-[26rem] opacity-80 sm:block" viewBox="0 0 400 100" fill="none" aria-hidden="true">
+          <path className="pulse-path" d="M0 60 H110 L130 60 L150 18 L180 92 L205 38 L222 60 H400" stroke="url(#pl)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <defs><linearGradient id="pl" x1="0" x2="400" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#60a5fa" /><stop offset="1" stopColor="#2dd4bf" /></linearGradient></defs>
+        </svg>
         <div className="relative flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="text-sm font-semibold text-[#ff8a3d]">{fmtDate(today)}</p>
+            <p className="flex items-center gap-2 text-sm font-semibold text-[#5eead4]"><Icon name="shield-check" size={18} />{fmtDate(today)}</p>
             <h1 className="mt-1 text-4xl">Today</h1>
-            <p className="mt-2 max-w-xl text-[#c9c3bb]">
+            <p className="mt-2 max-w-xl text-[#c6d6ee]">
               {d.endsWithin3 > 0 ? `${d.endsWithin3} ${d.endsWithin3 === 1 ? "policy ends" : "policies end"} within 3 days. ` : "No policy ends within 3 days. "}
               {attentionCount > 0 ? `${attentionCount} ${attentionCount === 1 ? "needs" : "need"} a look.` : "All clear."}
             </p>
           </div>
           {s.role === "admin" ? (
-            <div aria-label="Run check" className="max-w-sm space-y-2">
+            <div aria-label="Run check" className="relative max-w-sm space-y-2">
               <RunCheck />
-              <p className="text-xs text-[#c9c3bb]">Runs the morning check now. It never sends the same email twice. PolicyPulse also checks each morning from 8:00 (your time).</p>
+              <p className="text-xs text-[#c6d6ee]">Runs the morning check now. It never sends the same email twice. PolicyPulse also checks each morning from 8:00 (your time).</p>
             </div>
           ) : null}
         </div>
       </section>
 
       <section aria-label="Counters" className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
-        <Link href="/policies?status=noc_issued" className={`lift rounded-xl border border-line ${d.endsWithin3 > 0 ? BORDER.amber : "shadow-[inset_0_4px_0_0_var(--panel2)]"} bg-white p-4 pt-5`} data-testid="count-ends3">
-          <p className={`font-display text-4xl font-extrabold ${d.endsWithin3 > 0 ? "text-amber" : "text-ink"}`}>{d.endsWithin3}</p>
+        <Link href="/policies?status=noc_issued" className="lift rounded-xl border border-line bg-white p-4" data-testid="count-ends3">
+          <span className={`grid h-9 w-9 place-items-center rounded-lg ${d.endsWithin3 > 0 ? "bg-amber/10 text-amber" : "bg-panel text-mute"}`}><Icon name="shield-clock" size={20} /></span>
+          <p className={`mt-3 font-display text-4xl font-extrabold ${d.endsWithin3 > 0 ? "text-amber" : "text-navy"}`}>{d.endsWithin3}</p>
           <p className="mt-1 text-sm font-medium text-mute">End within 3 days</p>
         </Link>
         {STATUSES.filter((x) => x !== "active").map((st) => (
-          <Link key={st} href={`/policies?status=${st}`} className={`lift rounded-xl border border-line ${BORDER[STATUS_TONE[st]]} bg-white p-4 pt-5`} data-testid={`count-${st}`}>
-            <p className={`font-display text-4xl font-extrabold ${TEXT[STATUS_TONE[st]]}`}>{d.counts[st]}</p>
+          <Link key={st} href={`/policies?status=${st}`} className="lift rounded-xl border border-line bg-white p-4" data-testid={`count-${st}`}>
+            <span className={`grid h-9 w-9 place-items-center rounded-lg ${SOFT[STATUS_TONE[st]]}`}><Icon name={ICON[st]} size={20} /></span>
+            <p className={`mt-3 font-display text-4xl font-extrabold ${TEXT[STATUS_TONE[st]]}`}>{d.counts[st]}</p>
             <p className="mt-1 text-sm font-medium text-mute">{STATUS_LABEL[st]}</p>
+            <span className="mt-3 block h-1.5 overflow-hidden rounded-full bg-panel" aria-hidden><i className={`block h-full rounded-full ${BAR[STATUS_TONE[st]]}`} style={{ width: `${Math.round((d.counts[st] / total) * 100)}%` }} /></span>
           </Link>
         ))}
       </section>
@@ -116,7 +127,7 @@ export default async function TodayPage() {
       </div>
 
       <section aria-labelledby="latest">
-        <div className="mb-3 flex items-center justify-between"><h2 id="latest" className="text-2xl">Latest emails</h2><Link className="text-sm font-semibold text-oink underline-offset-4 hover:underline" href="/emails">See all</Link></div>
+        <div className="mb-3 flex items-center justify-between"><h2 id="latest" className="text-2xl">Latest emails</h2><Link className="text-sm font-semibold text-blue underline-offset-4 hover:underline" href="/emails">See all</Link></div>
         {d.latest.length === 0 ? <Empty>No emails yet.</Empty> : (
           <ul className="divide-y divide-line rounded-xl border border-line bg-white text-sm">
             {d.latest.map((e) => (

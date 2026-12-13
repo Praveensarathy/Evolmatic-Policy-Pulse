@@ -1,48 +1,54 @@
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/session";
 import { LoginForm } from "./login-form";
-import { Brand } from "@/components/brand";
+import { Brand, MadeBy, ShieldMark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 
 const STEPS = [
-  { t: "Notice appears", d: "Active becomes NOC issued and the customer gets a heads-up." },
-  { t: "Reminders on your days", d: "Default 7, 5, 3 and 1 days before, only while the invoice is unpaid." },
-  { t: "Paid: Renewed", d: "A payment always stops the reminders and sends the Renewed email." },
-  { t: "Not paid: Cancelled", d: "At the end of the cancel date. Pays later: Reinstated." },
+  { icon: "shield-alert", t: "A notice appears", d: "The policy moves to NOC issued and the customer gets a friendly heads-up." },
+  { icon: "emails", t: "Reminders on your days", d: "Default 7, 5, 3 and 1 days before the cancel date, only while the invoice is unpaid." },
+  { icon: "shield-check", t: "Paid? Renewed", d: "A payment always stops the reminders and sends the Renewed email." },
+  { icon: "shield-refresh", t: "Late payment? Reinstated", d: "If the cancel date passes, the policy is Cancelled. If they pay later, it is Reinstated." },
 ];
 
 export default async function LoginPage() {
   const s = await getSession();
   if (s.status === "ok") redirect("/");
   return (
-    <main className="grid min-h-screen lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-      <section className="flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-20">
+    <main className="grid min-h-screen lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <section className="relative flex flex-col justify-center overflow-hidden bg-[radial-gradient(60%_50%_at_0%_0%,#dbeafe_0%,transparent_70%),radial-gradient(50%_40%_at_100%_100%,#ccfbf1_0%,transparent_70%)] px-6 py-12 sm:px-12 lg:px-20">
         <div className="float-in mx-auto w-full max-w-md">
           <Brand />
-          <h1 className="mt-10 text-4xl">Sign in</h1>
-          <p className="mt-2 text-mute">Use the email and password your agency was given.</p>
-          <div className="mt-8 rounded-2xl border border-line bg-white p-6 shadow-[0_30px_60px_-44px_rgba(60,30,10,0.5)] sm:p-8">
+          <h1 className="mt-10 text-4xl text-navy">Welcome back</h1>
+          <p className="mt-2 text-mute">Sign in with the email and password your agency was given.</p>
+          <div className="mt-8 rounded-2xl border border-line bg-white p-6 shadow-[0_30px_60px_-40px_rgba(10,33,71,0.45)] sm:p-8">
             <LoginForm />
           </div>
-          <p className="mt-6 flex items-center gap-2 text-sm text-mute"><Icon name="shield" size={16} />Each agency sees only its own data.</p>
+          <p className="mt-6 flex items-center gap-2 text-sm text-mute"><Icon name="shield-check" size={18} />Each agency sees only its own data.</p>
+          <div className="mt-10"><MadeBy /></div>
         </div>
       </section>
-      <aside className="relative hidden overflow-hidden bg-ink px-12 py-16 text-[#fbf8f4] lg:flex lg:flex-col lg:justify-center" aria-label="How PolicyPulse works">
-        <div className="pointer-events-none absolute inset-0 opacity-70" style={{ background: "radial-gradient(40% 50% at 85% 15%, rgba(255,138,61,.28), transparent 70%), radial-gradient(35% 45% at 5% 85%, rgba(255,95,55,.18), transparent 70%)" }} />
+      <aside className="relative hidden overflow-hidden bg-navy px-12 py-16 text-white lg:flex lg:flex-col lg:justify-center" aria-label="How PolicyPulse works">
+        <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(45% 55% at 90% 10%, rgba(45,212,191,.28), transparent 70%), radial-gradient(40% 50% at 0% 95%, rgba(59,130,246,.32), transparent 70%)" }} />
+        <div className="bob pointer-events-none absolute -right-10 -top-6 opacity-[0.12]"><ShieldMark size={360} tone="white" /></div>
+        <svg className="pointer-events-none absolute inset-x-0 bottom-8 h-24 w-full opacity-70" viewBox="0 0 800 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <path className="pulse-path" d="M0 60 H260 L290 60 L315 18 L350 92 L378 38 L398 60 H800" stroke="url(#lp)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <defs><linearGradient id="lp" x1="0" x2="800" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#60a5fa" /><stop offset="1" stopColor="#2dd4bf" /></linearGradient></defs>
+        </svg>
         <div className="relative max-w-lg">
-          <p className="text-sm font-semibold text-[#ff8a3d]">Notice of cancellation follow-up</p>
-          <h2 className="mt-3 text-4xl font-extrabold leading-tight">Chase every notice. <span className="grad">Keep every policy.</span></h2>
-          <p className="mt-4 text-[#c9c3bb]">PolicyPulse watches your policies, emails customers on the days you choose, checks payment, and keeps a record of everything it sends.</p>
-          <ol className="mt-10 space-y-3">
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm font-semibold text-[#99f6e4]"><Icon name="shield-check" size={16} />Policy follow-up for insurance agencies</p>
+          <h2 className="mt-4 text-4xl font-extrabold leading-tight">Keep every policy <span className="text-[#5eead4]">covered</span>.</h2>
+          <p className="mt-4 text-[#c6d6ee]">PolicyPulse watches your policies, emails customers on the days you choose, checks payment, and keeps a record of everything it sends.</p>
+          <ol className="mt-9 space-y-3">
             {STEPS.map((x, i) => (
-              <li key={x.t} className="life-step flex gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur" style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
-                <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-[image:var(--grad)] text-sm font-bold text-white">{i + 1}</span>
-                <span><b className="font-display text-lg font-semibold">{x.t}</b><span className="block text-sm text-[#c9c3bb]">{x.d}</span></span>
+              <li key={x.t} className="life-step flex gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur" style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
+                <span className="grid h-10 w-10 flex-none place-items-center rounded-xl bg-[image:var(--grad)] text-white"><Icon name={x.icon} size={20} /></span>
+                <span><b className="font-display text-lg font-semibold">{x.t}</b><span className="block text-sm text-[#c6d6ee]">{x.d}</span></span>
               </li>
             ))}
           </ol>
           <div className="life-bar mt-6 h-1 overflow-hidden rounded bg-white/10" aria-hidden><i /></div>
-          <p className="mt-4 text-sm text-[#c9c3bb]">Safe mode is on by default: nothing reaches a customer until you switch live sending on.</p>
+          <p className="mt-4 text-sm text-[#c6d6ee]">Safe mode is on by default: nothing reaches a customer until you switch live sending on.</p>
         </div>
       </aside>
     </main>

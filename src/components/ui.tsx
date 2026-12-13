@@ -1,10 +1,10 @@
 import type { ButtonHTMLAttributes } from "react";
 
 export function Button({ variant = "primary", className = "", ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "ghost" | "danger" }) {
-  const base = "inline-flex min-h-10 items-center justify-center rounded-full px-5 py-2 text-sm font-semibold transition duration-150 hover:-translate-y-px active:translate-y-0 disabled:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed";
+  const base = "inline-flex min-h-10 items-center justify-center rounded-xl px-5 py-2 text-sm font-semibold transition duration-150 hover:-translate-y-px active:translate-y-0 disabled:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed";
   const v = {
-    primary: "bg-[image:var(--grad)] text-white shadow-[0_10px_24px_-14px_rgba(255,95,55,0.9)] hover:brightness-105",
-    ghost: "border-[1.5px] border-ink/80 bg-transparent text-ink hover:bg-white",
+    primary: "bg-[image:var(--grad)] text-white shadow-[0_10px_24px_-12px_rgba(28,86,196,0.8)] hover:brightness-105",
+    ghost: "border-[1.5px] border-navy/70 bg-transparent text-navy hover:bg-white",
     danger: "border-[1.5px] border-red bg-white text-red hover:bg-red hover:text-white",
   }[variant];
   return <button className={`${base} ${v} ${className}`} {...p} />;

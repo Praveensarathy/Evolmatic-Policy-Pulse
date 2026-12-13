@@ -15,7 +15,7 @@ export function NavLinks({ items }: { items: { slug: string; label: string }[] }
             <Link
               href={`/${i.slug}`}
               aria-current={on ? "page" : undefined}
-              className={`flex items-center gap-3 rounded-full px-3.5 py-2.5 text-sm font-semibold transition ${on ? "bg-ink text-white" : "text-mute hover:bg-white hover:text-ink"}`}
+              className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${on ? "bg-navy text-white shadow-[inset_3px_0_0_0_#2dd4bf]" : "text-mute hover:bg-white hover:text-navy"}`}
             >
               <Icon name={i.slug} size={18} />
               {i.label}
