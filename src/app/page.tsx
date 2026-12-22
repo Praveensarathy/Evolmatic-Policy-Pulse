@@ -5,8 +5,8 @@ import { HOME } from "@/lib/nav";
 import { Landing } from "@/components/landing/landing";
 
 export const metadata: Metadata = {
-  title: "Evolmatic PolicyPulse | Policy follow-up for insurance agencies",
-  description: "Evolmatic PolicyPulse emails customers on the days your agency chooses when a notice of cancellation appears, checks payment, updates the status and keeps a log of every email.",
+  title: "Cancellation Follow-Up Software for Insurance Agencies | PolicyPulse",
+  description: "PolicyPulse follows up every notice of cancellation: customer emails on the days your agency chooses, payment checks, status updates and a full record.",
 };
 
 // Visitors see the landing page. Signed-in staff go straight to their screen. The sign-in form is at /login.

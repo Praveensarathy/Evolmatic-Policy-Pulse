@@ -5,31 +5,31 @@ import { Icon } from "@/components/icons";
 import { Tour } from "./tour";
 import { Scenarios } from "./scenarios";
 import { Reveal, CountUp } from "./reveal";
-import { BOOKING_URL } from "./data";
+import { BOOKING_URL, CALCULATOR_URL } from "./data";
 
 const BTN = "inline-flex min-h-12 items-center justify-center rounded-xl px-6 text-base font-semibold transition hover:-translate-y-px";
 const MAIN = `${BTN} shine bg-[image:var(--grad)] text-white shadow-[0_12px_28px_-14px_rgba(28,86,196,0.9)] hover:brightness-105`;
 const GHOST = `${BTN} border-[1.5px] border-navy/70 text-navy hover:bg-white`;
 
 const FEATURES = [
-  { img: "today", icon: "shield-clock", title: "See what needs a person, today", text: "Every morning the team opens one screen: which policies end soon, which were emailed, which customer has paid since.", points: ["A counter for each of the five policy statuses", "Needs attention, sorted by days left", "Next follow-ups and past follow-ups, with who paid since"] },
-  { img: "emails", icon: "emails", title: "Every email in one log", text: "Nothing is sent without a record. Open any email to see its full text, who it went to and what happened.", points: ["Failed sends in red, with a Try again button", "Cancellation emails can wait for your approval", "Safe mode keeps emails away from customers until you decide"] },
-  { img: "templates", icon: "templates", title: "Your words, checked before they go", text: "Five emails, written in your agency's voice. The preview is filled from a real policy while you type.", points: ["Heads-up, reminder, renewed, cancelled and reinstated", "A wrong field is caught before saving, and named", "Reminder days, switches and agency details in Settings"] },
-  { img: "reports", icon: "reports", title: "Know how many policies you kept", text: "Monthly counts of reminders sent, renewals, reinstatements and cancellations, and the number that matters: policies kept.", points: ["Renewed plus reinstated, month by month", "Counted in your agency's own time zone", "Built from the same history your team sees"] },
-  { img: "policies", icon: "import", title: "Bring your policies in your way", text: "Use the built-in policy list, or upload an Excel or CSV file. You check the result before anything is saved.", points: ["Download a template, or map your own columns", "A check step: rows read, rows good, rows to fix", "Re-uploading updates policies by policy number"] },
+  { img: "today", icon: "shield-clock", title: "See what needs attention today", text: "One screen shows your team which policies are close to cancellation, which customers have been contacted and who has paid.", points: ["A counter for each of the five policy statuses", "Urgent policies listed first, by days remaining", "Upcoming and past follow-ups, with payment status"] },
+  { img: "emails", icon: "emails", title: "A record of every email", text: "Open any email to see its full text, its recipient and its delivery status.", points: ["Failed emails highlighted, with an option to send again", "Cancellation emails can wait for your approval", "Safe mode keeps emails away from customers until you decide"] },
+  { img: "templates", icon: "templates", title: "Emails in your agency's own wording", text: "Edit all five emails to match how your agency communicates, and preview each one with policy details as you type.", points: ["Heads-up, reminder, renewed, cancelled and reinstated", "Errors identified before you save", "Reminder days, switches and agency details in Settings"] },
+  { img: "reports", icon: "reports", title: "Measure how many policies you retain", text: "Monthly figures for reminders, renewals, reinstatements and cancellations, with the total number of policies retained.", points: ["Renewed plus reinstated, month by month", "Counted in your agency's own time zone", "Built from the same history your team sees"] },
+  { img: "policies", icon: "import", title: "Add your policies without re-typing", text: "Upload an Excel or CSV file, or use the built-in policy list. You review the result before anything is saved.", points: ["Use our template or match your own columns", "A clear summary of rows accepted and rows to correct", "Later uploads update existing policies by policy number"] },
 ] as const;
 
 const STEPS = [
-  { n: "1", t: "A notice is entered", d: "The cancel date is added to a policy, by hand or from an upload. PolicyPulse moves it to NOC issued and sends a heads-up." },
-  { n: "2", t: "Reminders go out on your days", d: "Default 7, 5, 3 and 1 days before the cancel date, only while the invoice is unpaid. Payment is checked again right before each send." },
-  { n: "3", t: "The outcome is recorded", d: "Paid: Renewed. Not paid by the end of the cancel date: Cancelled. Pays later: Reinstated. Each with the right email and a history entry." },
+  { n: "1", t: "A notice is entered", d: "Your team adds the cancel date to a policy, or uploads it from a file. PolicyPulse marks the notice of cancellation (NOC) as issued and sends the customer a first email." },
+  { n: "2", t: "Reminders are sent on the days you choose", d: "The standard schedule is 7, 5, 3 and 1 days before the cancel date, and only while the invoice is unpaid. Payment is checked again before each email." },
+  { n: "3", t: "The outcome is recorded", d: "If the customer pays, the policy is marked Renewed. If not, it is marked Cancelled after the cancel date, and Reinstated if payment arrives later. Each outcome has its own email and record." },
 ];
 
 const TRUST = [
-  { t: "Safe mode by default", d: "Emails are written and logged but go only to your review inbox until an admin deliberately switches live sending on." },
-  { t: "Your data stays yours", d: "Each agency sees only its own policies, customers and emails. Access is checked in the database, not only on the screen." },
-  { t: "Every action on record", d: "A full history of status changes and emails, and a change log for the settings that matter." },
-  { t: "Never touches the insurer", d: "PolicyPulse changes status only inside PolicyPulse. It does not cancel, renew or reinstate anything at the carrier." },
+  { t: "Safe mode by default", d: "Emails go only to your review inbox until an administrator turns on live sending." },
+  { t: "Your data stays private", d: "Each agency sees only its own policies, customers and emails. Access rules are enforced where the data is stored, not only on the screen." },
+  { t: "Every action on record", d: "A full history of status changes and emails, and a record of changes to important settings." },
+  { t: "No changes at the carrier", d: "PolicyPulse changes status only inside PolicyPulse. It does not cancel, renew or reinstate anything at the carrier." },
 ];
 
 export function Landing() {
@@ -49,7 +49,7 @@ export function Landing() {
           </nav>
           <div className="ml-auto flex items-center gap-2">
             <Link href="/login" className="inline-flex min-h-10 items-center rounded-xl border-[1.5px] border-navy/70 px-4 text-sm font-semibold text-navy transition hover:bg-white">Log in</Link>
-            <a href={BOOKING_URL} target="_blank" rel="noopener" className="hidden min-h-10 items-center rounded-xl bg-[image:var(--grad)] px-4 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(28,86,196,0.8)] transition hover:brightness-105 sm:inline-flex">Schedule a consultation</a>
+            <a href={BOOKING_URL} target="_blank" rel="noopener" className="hidden min-h-10 items-center rounded-xl bg-[image:var(--grad)] px-4 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(28,86,196,0.8)] transition hover:brightness-105 sm:inline-flex">Book a free review</a>
           </div>
         </div>
       </header>
@@ -64,12 +64,12 @@ export function Landing() {
           <div className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(10,33,71,.12)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(180deg,#000,transparent_80%)]" />
           <div className="relative mx-auto max-w-6xl">
             <div className="hero-in">
-              <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-4 py-1.5 text-sm font-semibold text-navy"><ShieldMark size={18} />Built for insurance agencies</p>
-              <h1 className="mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,5.5vw,4rem)] text-navy">Chase every notice. <span className="grad-move">Keep every policy covered.</span></h1>
-              <p className="mx-auto mt-5 max-w-2xl text-lg text-mute">When a notice of cancellation appears, PolicyPulse emails the customer on the days your agency chooses, checks whether the invoice was paid, updates the status and sends the right final email. Every email is logged.</p>
+              <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-4 py-1.5 text-sm font-semibold text-navy"><ShieldMark size={18} />Evolmatic PolicyPulse</p>
+              <h1 className="mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,5.5vw,4rem)] text-navy">Cancellation follow-up software <span className="grad-move">for insurance agencies</span></h1>
+              <p className="mx-auto mt-5 max-w-2xl text-lg text-mute">When a notice of cancellation arrives, PolicyPulse emails the customer on the days your agency chooses, checks whether the invoice was paid and updates the policy status. Your team sees every step.</p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <Link href="/login" className={MAIN}>Log in</Link>
-                <a href={BOOKING_URL} target="_blank" rel="noopener" className={GHOST}>Schedule a consultation</a>
+                <a href={CALCULATOR_URL} className={MAIN}>See what manual follow-up costs you</a>
+                <a href={BOOKING_URL} target="_blank" rel="noopener" className={GHOST}>Book a free 30-minute review</a>
               </div>
             </div>
             <Reveal from="zoom" delay={250} className="mt-12 text-left"><Tour /></Reveal>
@@ -79,7 +79,7 @@ export function Landing() {
 
         <section aria-label="At a glance" className="border-y border-line bg-white">
           <div className="mx-auto grid max-w-6xl gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {[[<CountUp key="a" to={5} />, "policy statuses tracked"], ["7 · 5 · 3 · 1", "default reminder days, yours to change"], ["Safe mode", "on by default for every agency"], [<CountUp key="d" to={100} suffix="%" />, "of emails kept in a log"]].map(([a, b], n) => (
+            {[[<CountUp key="a" to={5} />, "policy statuses tracked"], ["7 · 5 · 3 · 1", "days before the cancel date, or choose your own"], ["Safe mode", "on by default for every agency"], [<CountUp key="d" to={100} suffix="%" />, "of emails recorded"]].map(([a, b], n) => (
               <Reveal key={String(b)} delay={n * 90} className="bg-white px-6 py-6"><p className="font-display text-3xl font-extrabold text-navy">{a}</p><p className="mt-1 text-sm text-mute">{b}</p></Reveal>
             ))}
           </div>
@@ -89,7 +89,7 @@ export function Landing() {
           <div className="mx-auto max-w-6xl">
             <Reveal className="mb-10 grid gap-4 md:grid-cols-2 md:gap-14">
               <h2 className="text-[clamp(1.8rem,3vw,2.4rem)] text-navy">How it works</h2>
-              <p className="text-lg text-mute">Your team stops chasing notices by hand. PolicyPulse does the checking every day, in your agency&apos;s own time zone, and leaves a record of everything it does.</p>
+              <p className="text-lg text-mute">PolicyPulse checks every policy each day in your agency&apos;s time zone, so your team no longer follows up notices by hand.</p>
             </Reveal>
             <ol className="grid gap-4 md:grid-cols-3">
               {STEPS.map((s, n) => (
@@ -105,7 +105,7 @@ export function Landing() {
 
         <section id="features" className="bg-panel/60 px-5 py-20">
           <div className="mx-auto max-w-6xl">
-            <Reveal><h2 className="mb-12 max-w-2xl text-[clamp(1.8rem,3vw,2.4rem)] text-navy">Everything an agency needs to follow up, nothing it has to do twice</h2></Reveal>
+            <Reveal><h2 className="mb-12 max-w-2xl text-[clamp(1.8rem,3vw,2.4rem)] text-navy">Everything your agency needs to follow up on time</h2></Reveal>
             <div className="space-y-16">
               {FEATURES.map((f, n) => (
                 <div key={f.img} className={`grid items-center gap-8 lg:grid-cols-2 lg:gap-14 ${n % 2 ? "lg:[&>div:first-child]:order-2" : ""}`}>
@@ -131,8 +131,8 @@ export function Landing() {
         <section className="px-5 py-20">
           <div className="mx-auto max-w-6xl">
             <Reveal className="mb-8 grid gap-4 md:grid-cols-2 md:gap-14">
-              <h2 className="text-[clamp(1.8rem,3vw,2.4rem)] text-navy">What happens next?</h2>
-              <p className="text-lg text-mute">Pick a situation and see how PolicyPulse handles it, step by step.</p>
+              <h2 className="text-[clamp(1.8rem,3vw,2.4rem)] text-navy">How each situation is handled</h2>
+              <p className="text-lg text-mute">Choose a situation to see what PolicyPulse does at each step.</p>
             </Reveal>
             <Reveal delay={100}><Scenarios /></Reveal>
           </div>
@@ -141,12 +141,12 @@ export function Landing() {
         <section className="bg-panel/60 px-5 py-20">
           <div className="mx-auto max-w-6xl">
             <div className="mb-10 grid gap-4 md:grid-cols-2 md:gap-14">
-              <h2 className="text-[clamp(1.8rem,3vw,2.4rem)] text-navy">Bring it to your agency</h2>
-              <p className="text-lg text-mute">We set PolicyPulse up around your reminder days, your wording and your policy data, then start in safe mode.</p>
+              <h2 className="text-[clamp(1.8rem,3vw,2.4rem)] text-navy">Set up for your agency</h2>
+              <p className="text-lg text-mute">We set up PolicyPulse with your reminder days, your wording and your policy data, and begin in safe mode.</p>
             </div>
             <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
               <Reveal from="zoom"><ol className="grid overflow-hidden rounded-2xl border border-line bg-white md:grid-cols-4">
-                {[["Step 1", "Consultation", "Your agency, your current process and who needs to see what."], ["Step 2", "Connect", "Bring your policies in by Excel or CSV. Connecting your agency system is available as a project."], ["Step 3", "Set up", "Reminder days, the five emails in your words, reply-to address and users."], ["Step 4", "Go live", "Check the log in safe mode, then switch live sending on when you are ready."]].map(([w, t, d], n) => (
+                {[["Step 1", "Free review", "A 30-minute call about your agency and how you follow up notices today."], ["Step 2", "Connect", "We import your policies from Excel or CSV. A direct connection to your agency system is available as a separate project."], ["Step 3", "Set up", "Reminder days, email wording, reply address and user accounts."], ["Step 4", "Launch", "Review the emails in safe mode, then turn on live sending when you are ready."]].map(([w, t, d], n) => (
                   <li key={t} className={`relative p-6 ${n ? "md:border-l md:border-line" : ""}`}>
                     <span className={`absolute inset-x-0 top-0 h-1 ${n === 0 ? "bg-[image:var(--grad)]" : "bg-panel2"}`} />
                     <span className="text-sm font-semibold text-blue">{w}</span>
@@ -157,11 +157,11 @@ export function Landing() {
               </ol></Reveal>
               <Reveal from="right" delay={150} className="rounded-2xl bg-navy p-6 text-white"><div>
                 <b className="font-display text-lg">You receive</b>
-                <ul className="mt-3 space-y-1.5 text-[15px] text-[#c6d6ee]"><li>A follow-up system for your agency</li><li>Your five emails in your words</li><li>A dashboard and a full email log</li><li>Support from Evolmatic</li></ul>
+                <ul className="mt-3 space-y-1.5 text-[15px] text-[#c6d6ee]"><li>A follow-up system for your agency</li><li>Five emails in your own wording</li><li>A dashboard and a full email record</li><li>Support from Evolmatic</li></ul>
               </div></Reveal>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href={BOOKING_URL} target="_blank" rel="noopener" className={MAIN}>Schedule a consultation</a>
+              <a href={BOOKING_URL} target="_blank" rel="noopener" className={MAIN}>Book a free 30-minute review</a>
               <Link href="/login" className="font-semibold text-blue underline-offset-4 hover:underline">Log in</Link>
             </div>
           </div>
@@ -170,8 +170,8 @@ export function Landing() {
         <section id="security" className="bg-navy px-5 py-20 text-white">
           <div className="mx-auto max-w-6xl">
             <div className="mb-10 grid gap-4 md:grid-cols-2 md:gap-14">
-              <div><p className="text-sm font-semibold text-[#5eead4]">Built for real customers</p><h2 className="mt-2 text-[clamp(1.8rem,3vw,2.4rem)]">Careful by design</h2></div>
-              <p className="text-lg text-[#c6d6ee]">An agency&apos;s customers should never get an email by mistake. PolicyPulse is built so that setting up and testing are safe.</p>
+              <div><p className="text-sm font-semibold text-[#5eead4]">Security and control</p><h2 className="mt-2 text-[clamp(1.8rem,3vw,2.4rem)]">Your agency stays in control</h2></div>
+              <p className="text-lg text-[#c6d6ee]">Your customers should never receive an email by mistake. PolicyPulse keeps setup and testing separate from live sending.</p>
             </div>
             <div className="grid gap-px overflow-hidden rounded-2xl bg-white/15 sm:grid-cols-2 lg:grid-cols-4">
               {TRUST.map((t, n) => (<Reveal key={t.t} delay={n * 110} className="bg-navy p-6"><h3 className="text-lg">{t.t}</h3><p className="mt-2 text-[15px] text-[#c6d6ee]">{t.d}</p></Reveal>))}
@@ -182,8 +182,8 @@ export function Landing() {
 
         <section className="bg-panel px-5 py-16">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6">
-            <div><h2 className="max-w-xl text-[clamp(1.6rem,2.6vw,2.2rem)] text-navy">Talk to us about your agency</h2><p className="mt-3 max-w-xl text-lg text-mute">A complimentary 30-minute consultation. We listen first, then show you how PolicyPulse would work for your policies.</p></div>
-            <div className="flex flex-wrap items-center gap-4"><a href={BOOKING_URL} target="_blank" rel="noopener" className={MAIN}>Schedule a consultation</a><a href="https://evolmatic.com/contact" className="font-semibold text-blue underline-offset-4 hover:underline">Send us your requirements</a></div>
+            <div><h2 className="max-w-xl text-[clamp(1.6rem,2.6vw,2.2rem)] text-navy">See what manual follow-up costs your agency</h2><p className="mt-3 max-w-xl text-lg text-mute">Enter three figures and see the yearly cost. If you would like to discuss it, book a free 30-minute review and we will show you how PolicyPulse would work for your policies.</p></div>
+            <div className="flex flex-wrap items-center gap-4"><a href={CALCULATOR_URL} className={MAIN}>Calculate your cost</a><a href={BOOKING_URL} target="_blank" rel="noopener" className="font-semibold text-blue underline-offset-4 hover:underline">Book a free 30-minute review</a></div>
           </div>
         </section>
       </main>

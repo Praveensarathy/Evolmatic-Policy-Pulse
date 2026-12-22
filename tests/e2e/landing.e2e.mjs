@@ -24,9 +24,9 @@ await check("the landing page is public at / (no redirect) and has the headline 
   assert.equal(r.status(), 200);
   assert.equal(new URL(p.url()).pathname, "/");
   await p.getByRole("heading", { level: 1 }).waitFor();
-  assert.match(await p.getByRole("heading", { level: 1 }).innerText(), /Chase every notice/);
+  assert.match(await p.getByRole("heading", { level: 1 }).innerText(), /Cancellation follow-up software/);
   assert.equal(await p.getByRole("link", { name: "Log in" }).first().getAttribute("href"), "/login");
-  assert.match(await p.getByRole("link", { name: "Schedule a consultation" }).first().getAttribute("href"), /calendly\.com\/evolmatic\/30min/);
+  assert.match(await p.getByRole("link", { name: "Book a free 30-minute review" }).first().getAttribute("href"), /calendly\.com\/evolmatic\/30min/);
 });
 await check("the Evolmatic logo and the product name are in the header", async () => {
   assert.equal(await p.locator("header img[alt=Evolmatic]").count() > 0, true);

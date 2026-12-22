@@ -7,7 +7,7 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakart
 
 export const metadata: Metadata = {
   title: "PolicyPulse by Evolmatic",
-  description: "Automatic follow-up for policies that have a notice of cancellation.",
+  description: "Cancellation follow-up software for insurance agencies, by Evolmatic.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

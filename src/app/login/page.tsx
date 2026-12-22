@@ -5,10 +5,10 @@ import { Brand, MadeBy, ShieldMark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 
 const STEPS = [
-  { icon: "shield-alert", t: "A notice appears", d: "The policy moves to NOC issued and the customer gets a friendly heads-up." },
-  { icon: "emails", t: "Reminders on your days", d: "Default 7, 5, 3 and 1 days before the cancel date, only while the invoice is unpaid." },
-  { icon: "shield-check", t: "Paid? Renewed", d: "A payment always stops the reminders and sends the Renewed email." },
-  { icon: "shield-refresh", t: "Late payment? Reinstated", d: "If the cancel date passes, the policy is Cancelled. If they pay later, it is Reinstated." },
+  { icon: "shield-alert", t: "A notice arrives", d: "The policy is marked NOC issued and the customer receives a first email." },
+  { icon: "emails", t: "Reminders on the days you choose", d: "The standard schedule is 7, 5, 3 and 1 days before the cancel date, only while the invoice is unpaid." },
+  { icon: "shield-check", t: "Paid: marked Renewed", d: "Payment stops the reminders and the customer receives a confirmation." },
+  { icon: "shield-refresh", t: "Paid late: marked Reinstated", d: "After the cancel date the policy is marked Cancelled. If payment arrives later, it is marked Reinstated." },
 ];
 
 export default async function LoginPage() {
@@ -20,7 +20,7 @@ export default async function LoginPage() {
         <div className="float-in mx-auto w-full max-w-md">
           <Brand />
           <h1 className="mt-10 text-4xl text-navy">Welcome back</h1>
-          <p className="mt-2 text-mute">Sign in with the email and password your agency was given.</p>
+          <p className="mt-2 text-mute">Sign in with the email and password provided to your agency.</p>
           <div className="mt-8 rounded-2xl border border-line bg-white p-6 shadow-[0_30px_60px_-40px_rgba(10,33,71,0.45)] sm:p-8">
             <LoginForm />
           </div>
@@ -36,9 +36,9 @@ export default async function LoginPage() {
           <defs><linearGradient id="lp" x1="0" x2="800" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#60a5fa" /><stop offset="1" stopColor="#2dd4bf" /></linearGradient></defs>
         </svg>
         <div className="relative max-w-lg">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm font-semibold text-[#99f6e4]"><Icon name="shield-check" size={16} />Policy follow-up for insurance agencies</p>
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm font-semibold text-[#99f6e4]"><Icon name="shield-check" size={16} />Cancellation follow-up for insurance agencies</p>
           <h2 className="mt-4 text-4xl font-extrabold leading-tight">Keep every policy <span className="text-[#5eead4]">covered</span>.</h2>
-          <p className="mt-4 text-[#c6d6ee]">PolicyPulse watches your policies, emails customers on the days you choose, checks payment, and keeps a record of everything it sends.</p>
+          <p className="mt-4 text-[#c6d6ee]">PolicyPulse checks your policies, emails customers on the days you choose, confirms payment and keeps a record of every email.</p>
           <ol className="mt-9 space-y-3">
             {STEPS.map((x, i) => (
               <li key={x.t} className="life-step flex gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur" style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
@@ -48,7 +48,7 @@ export default async function LoginPage() {
             ))}
           </ol>
           <div className="life-bar mt-6 h-1 overflow-hidden rounded bg-white/10" aria-hidden><i /></div>
-          <p className="mt-4 text-sm text-[#c6d6ee]">Safe mode is on by default: nothing reaches a customer until you switch live sending on.</p>
+          <p className="mt-4 text-sm text-[#c6d6ee]">Safe mode is on by default: nothing reaches a customer until you turn on live sending.</p>
         </div>
       </aside>
     </main>
