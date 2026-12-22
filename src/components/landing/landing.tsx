@@ -68,7 +68,7 @@ export function Landing() {
               <h1 className="mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,5.5vw,4rem)] text-navy">Cancellation <span className="whitespace-nowrap">follow-up</span> software <span className="grad-move">for insurance agencies</span></h1>
               <p className="mx-auto mt-5 max-w-2xl text-lg text-mute">When a notice of cancellation arrives, PolicyPulse emails the customer on the days your agency chooses, checks whether the invoice was paid and updates the policy status. Your team sees every step.</p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <a href={CALCULATOR_URL} className={MAIN}>See what manual follow-up costs you</a>
+                <a href={CALCULATOR_URL} className={`${MAIN} whitespace-nowrap max-sm:px-4! max-sm:text-[15px]!`}>See what manual follow-up costs you</a>
                 <a href={BOOKING_URL} target="_blank" rel="noopener" className={GHOST}>Book a free 30-minute review</a>
               </div>
             </div>
