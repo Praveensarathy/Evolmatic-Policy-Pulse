@@ -64,8 +64,8 @@ export function Landing() {
           <div className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(10,33,71,.12)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(180deg,#000,transparent_80%)]" />
           <div className="relative mx-auto max-w-6xl">
             <div className="hero-in">
-              <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-4 py-1.5 text-sm font-semibold text-navy"><ShieldMark size={18} />Evolmatic PolicyPulse</p>
-              <h1 className="mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,5.5vw,4rem)] text-navy">Cancellation <span className="whitespace-nowrap">follow-up</span> software <span className="grad-move">for insurance agencies</span></h1>
+              <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-4 py-1.5 text-sm font-semibold text-navy"><ShieldMark size={18} />PolicyPulse for insurance agencies</p>
+              <h1 className="mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,5.5vw,4rem)] text-navy">Stop losing policies to <span className="grad-move">missed cancellation notices</span></h1>
               <p className="mx-auto mt-5 max-w-2xl text-lg text-mute">When a notice of cancellation arrives, PolicyPulse emails the customer on the days your agency chooses, checks whether the invoice was paid and updates the policy status. Your team sees every step.</p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <a href={CALCULATOR_URL} className={`${MAIN} whitespace-nowrap max-sm:px-4! max-sm:text-[15px]!`}>See what manual follow-up costs you</a>
