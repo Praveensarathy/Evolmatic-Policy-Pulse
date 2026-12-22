@@ -65,7 +65,7 @@ export function Landing() {
           <div className="relative mx-auto max-w-6xl">
             <div className="hero-in">
               <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-4 py-1.5 text-sm font-semibold text-navy"><ShieldMark size={18} />Evolmatic PolicyPulse</p>
-              <h1 className="mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,5.5vw,4rem)] text-navy">Cancellation follow-up software <span className="grad-move">for insurance agencies</span></h1>
+              <h1 className="mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,5.5vw,4rem)] text-navy">Cancellation <span className="whitespace-nowrap">follow-up</span> software <span className="grad-move">for insurance agencies</span></h1>
               <p className="mx-auto mt-5 max-w-2xl text-lg text-mute">When a notice of cancellation arrives, PolicyPulse emails the customer on the days your agency chooses, checks whether the invoice was paid and updates the policy status. Your team sees every step.</p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <a href={CALCULATOR_URL} className={MAIN}>See what manual follow-up costs you</a>
@@ -182,7 +182,7 @@ export function Landing() {
 
         <section className="bg-panel px-5 py-16">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6">
-            <div><h2 className="max-w-xl text-[clamp(1.6rem,2.6vw,2.2rem)] text-navy">See what manual follow-up costs your agency</h2><p className="mt-3 max-w-xl text-lg text-mute">Enter three figures and see the yearly cost. If you would like to discuss it, book a free 30-minute review and we will show you how PolicyPulse would work for your policies.</p></div>
+            <div><h2 className="max-w-xl text-[clamp(1.6rem,2.6vw,2.2rem)] text-navy">See what manual <span className="whitespace-nowrap">follow-up</span> costs your agency</h2><p className="mt-3 max-w-xl text-lg text-mute">Enter three figures and see the yearly cost. If you would like to discuss it, book a free 30-minute review and we will show you how PolicyPulse would work for your policies.</p></div>
             <div className="flex flex-wrap items-center gap-4"><a href={CALCULATOR_URL} className={MAIN}>Calculate your cost</a><a href={BOOKING_URL} target="_blank" rel="noopener" className="font-semibold text-blue underline-offset-4 hover:underline">Book a free 30-minute review</a></div>
           </div>
         </section>
