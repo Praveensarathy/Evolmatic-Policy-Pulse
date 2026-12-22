@@ -24,7 +24,7 @@ await check("the landing page is public at / (no redirect) and has the headline 
   assert.equal(r.status(), 200);
   assert.equal(new URL(p.url()).pathname, "/");
   await p.getByRole("heading", { level: 1 }).waitFor();
-  assert.match(await p.getByRole("heading", { level: 1 }).innerText(), /Stop losing policies to missed cancellation notices/);
+  assert.match(await p.getByRole("heading", { level: 1 }).innerText(), /Keep more policies in force, with every notice followed up/);
   assert.equal(await p.getByRole("link", { name: "Log in" }).first().getAttribute("href"), "/login");
   assert.match(await p.getByRole("link", { name: "Book a free 30-minute review" }).first().getAttribute("href"), /calendly\.com\/evolmatic\/30min/);
 });

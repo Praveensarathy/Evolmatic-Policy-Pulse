@@ -16,7 +16,7 @@ const FEATURES = [
   { img: "emails", icon: "emails", title: "A record of every email", text: "Open any email to see its full text, its recipient and its delivery status.", points: ["Failed emails highlighted, with an option to send again", "Cancellation emails can wait for your approval", "Safe mode keeps emails away from customers until you decide"] },
   { img: "templates", icon: "templates", title: "Emails in your agency's own wording", text: "Edit all five emails to match how your agency communicates, and preview each one with policy details as you type.", points: ["Heads-up, reminder, renewed, cancelled and reinstated", "Errors identified before you save", "Reminder days, switches and agency details in Settings"] },
   { img: "reports", icon: "reports", title: "Measure how many policies you retain", text: "Monthly figures for reminders, renewals, reinstatements and cancellations, with the total number of policies retained.", points: ["Renewed plus reinstated, month by month", "Counted in your agency's own time zone", "Built from the same history your team sees"] },
-  { img: "policies", icon: "import", title: "Add your policies without re-typing", text: "Upload an Excel or CSV file, or use the built-in policy list. You review the result before anything is saved.", points: ["Use our template or match your own columns", "A clear summary of rows accepted and rows to correct", "Later uploads update existing policies by policy number"] },
+  { img: "policies", icon: "import", title: "Add your policies in one upload", text: "Upload an Excel or CSV file, or use the built-in policy list. You review the result before anything is saved.", points: ["Use our template or match your own columns", "A clear summary of rows accepted and rows to correct", "Later uploads update existing policies by policy number"] },
 ] as const;
 
 const STEPS = [
@@ -65,10 +65,10 @@ export function Landing() {
           <div className="relative mx-auto max-w-6xl">
             <div className="hero-in">
               <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-4 py-1.5 text-sm font-semibold text-navy"><ShieldMark size={18} />PolicyPulse for insurance agencies</p>
-              <h1 className="mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,5.5vw,4rem)] text-navy">Stop losing policies to <span className="grad-move">missed cancellation notices</span></h1>
+              <h1 className="mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,5.5vw,4rem)] text-navy">Keep more policies in force, <span className="grad-move">with every notice followed up</span></h1>
               <p className="mx-auto mt-5 max-w-2xl text-lg text-mute">When a notice of cancellation arrives, PolicyPulse emails the customer on the days your agency chooses, checks whether the invoice was paid and updates the policy status. Your team sees every step.</p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <a href={CALCULATOR_URL} className={`${MAIN} whitespace-nowrap max-sm:px-4! max-sm:text-[15px]!`}>See what manual follow-up costs you</a>
+                <a href={CALCULATOR_URL} className={`${MAIN} whitespace-nowrap max-sm:px-4! max-sm:text-[15px]!`}>See the time you could save</a>
                 <a href={BOOKING_URL} target="_blank" rel="noopener" className={GHOST}>Book a free 30-minute review</a>
               </div>
             </div>
@@ -89,7 +89,7 @@ export function Landing() {
           <div className="mx-auto max-w-6xl">
             <Reveal className="mb-10 grid gap-4 md:grid-cols-2 md:gap-14">
               <h2 className="text-[clamp(1.8rem,3vw,2.4rem)] text-navy">How it works</h2>
-              <p className="text-lg text-mute">PolicyPulse checks every policy each day in your agency&apos;s time zone, so your team no longer follows up notices by hand.</p>
+              <p className="text-lg text-mute">PolicyPulse checks every policy each day in your agency&apos;s time zone, so your team has that time back for customers.</p>
             </Reveal>
             <ol className="grid gap-4 md:grid-cols-3">
               {STEPS.map((s, n) => (
@@ -171,7 +171,7 @@ export function Landing() {
           <div className="mx-auto max-w-6xl">
             <div className="mb-10 grid gap-4 md:grid-cols-2 md:gap-14">
               <div><p className="text-sm font-semibold text-[#5eead4]">Security and control</p><h2 className="mt-2 text-[clamp(1.8rem,3vw,2.4rem)]">Your agency stays in control</h2></div>
-              <p className="text-lg text-[#c6d6ee]">Your customers should never receive an email by mistake. PolicyPulse keeps setup and testing separate from live sending.</p>
+              <p className="text-lg text-[#c6d6ee]">Your customers receive only the emails you intend. PolicyPulse keeps setup and testing separate from live sending.</p>
             </div>
             <div className="grid gap-px overflow-hidden rounded-2xl bg-white/15 sm:grid-cols-2 lg:grid-cols-4">
               {TRUST.map((t, n) => (<Reveal key={t.t} delay={n * 110} className="bg-navy p-6"><h3 className="text-lg">{t.t}</h3><p className="mt-2 text-[15px] text-[#c6d6ee]">{t.d}</p></Reveal>))}
@@ -182,8 +182,8 @@ export function Landing() {
 
         <section className="bg-panel px-5 py-16">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6">
-            <div><h2 className="max-w-xl text-[clamp(1.6rem,2.6vw,2.2rem)] text-navy">See what manual <span className="whitespace-nowrap">follow-up</span> costs your agency</h2><p className="mt-3 max-w-xl text-lg text-mute">Enter three figures and see the yearly cost. If you would like to discuss it, book a free 30-minute review and we will show you how PolicyPulse would work for your policies.</p></div>
-            <div className="flex flex-wrap items-center gap-4"><a href={CALCULATOR_URL} className={MAIN}>Calculate your cost</a><a href={BOOKING_URL} target="_blank" rel="noopener" className="font-semibold text-blue underline-offset-4 hover:underline">Book a free 30-minute review</a></div>
+            <div><h2 className="max-w-xl text-[clamp(1.6rem,2.6vw,2.2rem)] text-navy">See how much time your agency could win back</h2><p className="mt-3 max-w-xl text-lg text-mute">Enter three figures and see what follow-up time you could give back to your team. If you would like to discuss it, book a free 30-minute review and we will show you how PolicyPulse would work for your policies.</p></div>
+            <div className="flex flex-wrap items-center gap-4"><a href={CALCULATOR_URL} className={MAIN}>Calculate your time savings</a><a href={BOOKING_URL} target="_blank" rel="noopener" className="font-semibold text-blue underline-offset-4 hover:underline">Book a free 30-minute review</a></div>
           </div>
         </section>
       </main>

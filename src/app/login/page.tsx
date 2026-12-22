@@ -37,7 +37,7 @@ export default async function LoginPage() {
         </svg>
         <div className="relative max-w-lg">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm font-semibold text-[#99f6e4]"><Icon name="shield-check" size={16} />PolicyPulse for insurance agencies</p>
-          <h2 className="mt-4 text-4xl font-extrabold leading-tight">Keep every policy <span className="text-[#5eead4]">covered</span>.</h2>
+          <h2 className="mt-4 text-4xl font-extrabold leading-tight">Keep more policies <span className="text-[#5eead4]">in force</span>.</h2>
           <p className="mt-4 text-[#c6d6ee]">PolicyPulse checks your policies, emails customers on the days you choose, confirms payment and keeps a record of every email.</p>
           <ol className="mt-9 space-y-3">
             {STEPS.map((x, i) => (
